@@ -4,7 +4,7 @@ from typing import Any
 
 MODEL_NAME = "gpt-4o-mini"
 
-
+# Mark that done 
 def investigate_customer(ticket: dict[str, Any], repository: Any) -> dict[str, Any]:
     """Return customer identity and at most five related order IDs.
 

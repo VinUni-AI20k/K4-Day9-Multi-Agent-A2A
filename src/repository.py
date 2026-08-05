@@ -6,7 +6,7 @@ from typing import Any
 
 MODEL_NAME = "gpt-4o-mini"
 
-
+# Mark that done 
 class OlistRepository:
     """Load and index Olist CSV data once per batch run."""
 
