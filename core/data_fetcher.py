@@ -91,14 +91,13 @@ class DataFetcher:
                 if not p_rows.empty:
                     products_data.append(p_rows.iloc[0].to_dict())
 
-        # Unique categories (in order of first appearance), translated to English
+        # Unique categories in order of appearance (raw Portuguese category names from products CSV)
         categories: list[str] = []
         for p in products_data:
             cat_pt = p.get("product_category_name", "")
             if cat_pt and not _is_nan(cat_pt):
-                cat_en = self._cat_translation.get(cat_pt, cat_pt)
-                if cat_en not in categories:
-                    categories.append(cat_en)
+                if cat_pt not in categories:
+                    categories.append(cat_pt)
 
         # Unique seller_ids (in order of appearance)
         seller_ids_seen: list[str] = []
