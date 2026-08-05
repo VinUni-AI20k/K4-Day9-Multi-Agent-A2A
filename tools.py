@@ -32,9 +32,11 @@ def get_customer_orders(customer_unique_id: str) -> List[str]:
     customers_df = get_df("olist_customers_dataset.csv")
     orders_df = get_df("olist_orders_dataset.csv")
     
-    # Merge to find all orders for a unique customer
-    merged = pd.merge(customers_df, orders_df, on="customer_id")
-    customer_orders = merged[merged['customer_unique_id'] == customer_unique_id]
+    # Get all customer_ids associated with this customer_unique_id
+    customer_ids = customers_df[customers_df['customer_unique_id'] == customer_unique_id]['customer_id']
+    
+    # Get all orders that belong to these customer_ids
+    customer_orders = orders_df[orders_df['customer_id'].isin(customer_ids)]
     return customer_orders['order_id'].tolist()
 
 def get_order_items(order_id: str) -> List[Dict[str, Any]]:
