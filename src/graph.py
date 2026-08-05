@@ -13,7 +13,7 @@ from src.datastore import datastore
 from src.agents.base import BaseAgent
 from src.trace import tracer
 from src.llm import llm_client
-from src.config import MAX_REPAIR_ROUNDS
+from src.config import MAX_REPAIR_ROUNDS, OUTPUT_DIR, PROMPTS_DIR
 
 # =====================================================================
 # Stub Domain Agents (A10: allow e2e execution from day 1)
@@ -208,16 +208,28 @@ def node_load(state: CaseState) -> Dict[str, Any]:
     payload = state.get("input_payload", {})
     claimed_order_id = payload.get("customer_request", {}).get("claimed_order_id", "")
     bundle = datastore.get_bundle(claimed_order_id)
-    tracer.emit("data_loaded", case_id=state.get("case_id"), order_id=claimed_order_id, found=bundle.found)
+    tracer.emit(
+        "datastore_load",
+        case_id=state.get("case_id", "EC_000"),
+        order_id=claimed_order_id,
+        found=bundle.found,
+    )
     return {"bundle": bundle}
 
 def node_coordinator(state: CaseState) -> Dict[str, Any]:
-    payload = state.get("input_payload", {})
+    payload = dict(state.get("input_payload", {}))
     customer_msg = payload.get("customer_request", {}).get("message", "")
     scope = payload.get("investigation_scope", {})
     
-    system_prompt = "You are Coordinator. Output JSON with questions for 4 agents."
-    user_prompt = f"Message: {customer_msg}\nScope: {scope}"
+    prompt_template = (PROMPTS_DIR / "coordinator.md").read_text(encoding="utf-8")
+    system_prompt = prompt_template.format(
+        customer_message=customer_msg,
+        investigation_scope=json.dumps(scope, ensure_ascii=False),
+    )
+    user_prompt = "Generate the four domain questions as one JSON object."
+    verifier_errors = payload.get("_verifier_errors", [])
+    if verifier_errors:
+        user_prompt += f" Address these verifier errors: {verifier_errors}."
     
     fallback = {
         "customer_question": "Check customer history",
@@ -226,29 +238,34 @@ def node_coordinator(state: CaseState) -> Dict[str, Any]:
         "delivery_question": "Check delivery dates"
     }
     questions, _, _, _ = llm_client.generate_json(system_prompt, user_prompt, fallback_response=fallback)
-    return {"coordinator_questions": questions}
+    payload["_coordinator_questions"] = questions
+    return {"input_payload": payload}
 
 def node_customer(state: CaseState) -> Dict[str, Any]:
     agent = CustomerStubAgent()
-    q = state.get("coordinator_questions", {}).get("customer_question", "") or "Analyze customer history"
+    questions = state.get("input_payload", {}).get("_coordinator_questions", {})
+    q = questions.get("customer_question", "") or "Analyze customer history"
     facts, handoff = agent.run(state, question=q)
     return {"customer": CustomerContext(**facts), "handoffs": [handoff]}
 
 def node_order_product(state: CaseState) -> Dict[str, Any]:
     agent = OrderProductStubAgent()
-    q = state.get("coordinator_questions", {}).get("order_product_question", "") or "Analyze order items"
+    questions = state.get("input_payload", {}).get("_coordinator_questions", {})
+    q = questions.get("order_product_question", "") or "Analyze order items"
     facts, handoff = agent.run(state, question=q)
     return {"order_facts": OrderFacts(**facts), "handoffs": [handoff]}
 
 def node_payment(state: CaseState) -> Dict[str, Any]:
     agent = PaymentStubAgent()
-    q = state.get("coordinator_questions", {}).get("payment_question", "") or "Reconcile payments"
+    questions = state.get("input_payload", {}).get("_coordinator_questions", {})
+    q = questions.get("payment_question", "") or "Reconcile payments"
     facts, handoff = agent.run(state, question=q)
     return {"payment": PaymentReconciliation(**facts), "handoffs": [handoff]}
 
 def node_delivery(state: CaseState) -> Dict[str, Any]:
     agent = DeliveryStubAgent()
-    q = state.get("coordinator_questions", {}).get("delivery_question", "") or "Check delivery variance"
+    questions = state.get("input_payload", {}).get("_coordinator_questions", {})
+    q = questions.get("delivery_question", "") or "Check delivery variance"
     facts, handoff = agent.run(state, question=q)
     return {"delivery": DeliveryAnalysis(**facts), "handoffs": [handoff]}
 
@@ -260,12 +277,17 @@ def node_policy(state: CaseState) -> Dict[str, Any]:
     return {"decision": decision}
 
 def node_verifier(state: CaseState) -> Dict[str, Any]:
+    bundle = state.get("bundle")
+    case_id = state.get("case_id", "EC_001")
+
+    if not bundle or not bundle.found:
+        case_out = build_empty_case_output(case_id)
+        tracer.emit("verify_pass", case_id=case_id)
+        return {"verifier_errors": [], "final_output": case_out.model_dump()}
+
     agent = VerifierStubAgent()
     res, _, _, _ = agent.process(state)
     errors = res.get("errors", [])
-    
-    bundle = state.get("bundle")
-    case_id = state.get("case_id", "EC_001")
 
     cust = state.get("customer", CustomerContext(
         customer_unique_id=None,
@@ -318,9 +340,10 @@ def node_verifier(state: CaseState) -> Dict[str, Any]:
     ))
 
     # Combine evidence IDs from handoffs
-    ev_set = set()
+    evidence_ids = []
     for h in state.get("handoffs", []):
-        ev_set.update(h.evidence_ids)
+        evidence_ids.extend(h.evidence_ids)
+    evidence_ids = list(dict.fromkeys(evidence_ids))[:20]
 
     seller_handoffs = [
         SellerHandoffOutput(
@@ -375,7 +398,7 @@ def node_verifier(state: CaseState) -> Dict[str, Any]:
             ranked_causes=dec.ranked_causes,
             responsible_parties=dec.responsible_parties
         ),
-        evidence_ids=sorted(list(ev_set))[:20],
+        evidence_ids=evidence_ids,
         financial_resolution=FinancialResolution(
             currency="BRL",
             recommended_refund_brl=dec.recommended_refund_brl
@@ -383,7 +406,96 @@ def node_verifier(state: CaseState) -> Dict[str, Any]:
         resolution_actions=dec.resolution_actions
     )
 
+    tracer.emit(
+        "verify_fail" if errors else "verify_pass",
+        case_id=case_id,
+        missing_or_conflicting=errors,
+    )
     return {"verifier_errors": errors, "final_output": case_out.model_dump()}
+
+
+def build_empty_case_output(case_id: str) -> CaseOutput:
+    """Contracted no-evidence output for missing orders or exhausted repairs."""
+    return CaseOutput(
+        case_id=case_id,
+        case_assessment=CaseAssessment(
+            primary_issue="unsupported_late_claim",
+            secondary_issues=[],
+            case_status="no_action",
+            confidence=0.1,
+        ),
+        affected_entities=AffectedEntities(
+            order_ids=[], item_ids=[], seller_ids=[], payment_ids=[]
+        ),
+        customer_context=CustomerOutputContext(
+            customer_unique_id=None, related_order_ids=[]
+        ),
+        product_context=ProductContext(product_ids=[], category_names=[]),
+        delivery_analysis=DeliveryOutput(
+            delivered_at=None,
+            estimated_delivery_at=None,
+            carrier_handoff_at=None,
+            delivery_variance_hours=None,
+            seller_handoff_analysis=[],
+            late_handoff_seller_ids=[],
+        ),
+        payment_reconciliation=PaymentReconciliationOutput(
+            currency="BRL",
+            item_total_brl=None,
+            freight_total_brl=None,
+            expected_total_brl=None,
+            payment_total_brl=0.0,
+            difference_brl=None,
+            reconciled=None,
+            payment_types=[],
+        ),
+        root_cause_analysis=RootCauseAnalysis(
+            ranked_causes=[], responsible_parties=[]
+        ),
+        evidence_ids=[],
+        financial_resolution=FinancialResolution(
+            currency="BRL", recommended_refund_brl=0.0
+        ),
+        resolution_actions=[],
+    )
+
+
+def node_repair(state: CaseState) -> Dict[str, Any]:
+    repair_round = state.get("repair_round", 0) + 1
+    payload = dict(state.get("input_payload", {}))
+    payload["_verifier_errors"] = list(state.get("verifier_errors", []))
+    tracer.emit(
+        "repair",
+        case_id=state.get("case_id", "EC_000"),
+        repair_round=repair_round,
+        missing_or_conflicting=state.get("verifier_errors", []),
+    )
+    return {"repair_round": repair_round, "input_payload": payload}
+
+
+def node_safe_failure(state: CaseState) -> Dict[str, Any]:
+    case_id = state.get("case_id", "EC_000")
+    errors = state.get("verifier_errors", [])
+    tracer.emit(
+        "error",
+        case_id=case_id,
+        error=f"Verification failed after {MAX_REPAIR_ROUNDS} repairs: {errors}",
+    )
+    return {"final_output": build_empty_case_output(case_id).model_dump()}
+
+
+def node_write(state: CaseState) -> Dict[str, Any]:
+    case_id = state.get("case_id", "EC_000")
+    output = CaseOutput.model_validate(state.get("final_output", {}))
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_file = OUTPUT_DIR / f"{case_id}.json"
+    temporary_file = output_file.with_suffix(".json.tmp")
+    temporary_file.write_text(
+        json.dumps(output.model_dump(), indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary_file.replace(output_file)
+    return {"final_output": output.model_dump()}
 
 def route_after_load(state: CaseState) -> str:
     bundle = state.get("bundle")
@@ -391,12 +503,14 @@ def route_after_load(state: CaseState) -> str:
         return "verifier"
     return "coordinator"
 
-def route_repair(state: CaseState) -> str:
+def route_after_verifier(state: CaseState) -> str:
     errors = state.get("verifier_errors", [])
     repair_round = state.get("repair_round", 0)
-    if errors and repair_round < MAX_REPAIR_ROUNDS:
-        return "policy"  # Loop back to policy for repair
-    return END
+    if not errors:
+        return "write"
+    if repair_round < MAX_REPAIR_ROUNDS:
+        return "repair"
+    return "safe_failure"
 
 # =====================================================================
 # LangGraph Workflow Construction
@@ -413,6 +527,9 @@ def build_graph():
     workflow.add_node("delivery", node_delivery)
     workflow.add_node("policy", node_policy)
     workflow.add_node("verifier", node_verifier)
+    workflow.add_node("repair", node_repair)
+    workflow.add_node("safe_failure", node_safe_failure)
+    workflow.add_node("write", node_write)
 
     workflow.set_entry_point("load")
     workflow.add_conditional_edges("load", route_after_load)
@@ -431,8 +548,10 @@ def build_graph():
 
     workflow.add_edge("policy", "verifier")
 
-    # Conditional repair loop
-    workflow.add_conditional_edges("verifier", route_repair)
+    workflow.add_conditional_edges("verifier", route_after_verifier)
+    workflow.add_edge("repair", "coordinator")
+    workflow.add_edge("safe_failure", "write")
+    workflow.add_edge("write", END)
 
     return workflow.compile()
 

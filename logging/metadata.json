@@ -1,17 +1,40 @@
 {
-  "repo_name": "K4-3HQN-Multi-Agent-A2A",
-  "commit_hash": "152b476e64680d1d8178c0c22a0b4312350cfd17",
-  "timestamp": "2026-08-05T08:38:37.817172+00:00",
-  "model_name": "gpt-4o-mini",
-  "parameter_size": "<=10B",
-  "framework": "LangGraph + Pydantic v2",
-  "runtime": "Python 3.11/3.12",
+  "cohort": "K4",
+  "starter_repo": "K4-3HQN-Multi-Agent-A2A",
   "policy_version": "EC_POLICY_V2",
-  "system_design_version": "v1.0",
-  "seats": {
-    "M1": "Platform & Runtime",
-    "M2": "Evidence I + Verifier",
-    "M3": "Evidence II (Math)",
-    "M4": "Policy Engine"
+  "framework": "langgraph",
+  "framework_version": "1.2.10",
+  "runtime": {
+    "language": "python",
+    "version": "3.14.0",
+    "os": "Windows-11-10.0.26200-SP0"
+  },
+  "models": [
+    {
+      "role": "all_agents",
+      "model_name": "Qwen/Qwen2.5-7B-Instruct",
+      "parameter_size_b": 7.6,
+      "provider": "openai-compatible",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 42
+    }
+  ],
+  "agents": [
+    "coordinator",
+    "customer",
+    "order_product",
+    "payment",
+    "delivery",
+    "policy",
+    "verifier"
+  ],
+  "run": {
+    "run_id": "default_run",
+    "started_at": "2026-08-05T08:36:51.101727+00:00",
+    "finished_at": "2026-08-05T08:37:08.899229+00:00",
+    "cases_total": 1,
+    "cases_passed": 1,
+    "repair_rounds": 0
   }
 }

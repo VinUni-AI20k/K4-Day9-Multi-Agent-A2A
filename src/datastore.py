@@ -1,8 +1,24 @@
 import pandas as pd
-from typing import Dict, List, Optional
+import threading
 from pathlib import Path
+from typing import Dict, List, Optional
+
 from src.config import DATA_DIR, CATEGORY_TRANSLATE_TO_ENGLISH
 from src.contracts import ItemRow, PaymentRow, OrderRow, OrderBundle
+
+
+def _optional_text(value) -> Optional[str]:
+    if not pd.notna(value):
+        return None
+    text = str(value).strip()
+    return text or None
+
+
+def _required_text(value, field_name: str) -> str:
+    text = _optional_text(value)
+    if text is None:
+        raise ValueError(f"{field_name} must not be null or empty")
+    return text
 
 class DataStore:
     _instance: Optional['DataStore'] = None
@@ -15,11 +31,20 @@ class DataStore:
         self.customer_id_to_unique: Dict[str, str] = {}
         self.unique_to_orders: Dict[str, List[tuple[str, str]]] = {} # unique_id -> list of (timestamp, order_id)
         self.product_categories: Dict[str, Optional[str]] = {}
+        self.seller_ids: set[str] = set()
+        self.review_order_ids: set[str] = set()
+        self.geolocation_zip_prefixes: set[str] = set()
         self._loaded = False
+        self._load_lock = threading.Lock()
 
     def load_data(self) -> None:
-        if self._loaded:
-            return
+        """Load and index source data exactly once, including under batch concurrency."""
+        with self._load_lock:
+            if self._loaded:
+                return
+            self._load_data()
+
+    def _load_data(self) -> None:
 
         # 1. Product category translation (BOM encoding)
         trans_file = self.data_dir / "product_category_name_translation.csv"
@@ -27,8 +52,8 @@ class DataStore:
         if trans_file.exists():
             df_trans = pd.read_csv(trans_file, encoding="utf-8-sig")
             for _, row in df_trans.iterrows():
-                pt = str(row['product_category_name']).strip() if pd.notna(row['product_category_name']) else None
-                en = str(row['product_category_name_english']).strip() if pd.notna(row['product_category_name_english']) else None
+                pt = _optional_text(row['product_category_name'])
+                en = _optional_text(row['product_category_name_english'])
                 if pt and en:
                     pt_to_en[pt] = en
 
@@ -37,8 +62,8 @@ class DataStore:
         if prod_file.exists():
             df_prod = pd.read_csv(prod_file)
             for _, row in df_prod.iterrows():
-                pid = str(row['product_id'])
-                cat_pt = str(row['product_category_name']) if pd.notna(row['product_category_name']) else None
+                pid = _required_text(row['product_id'], "product_id")
+                cat_pt = _optional_text(row['product_category_name'])
                 cat_val = pt_to_en.get(cat_pt, cat_pt) if (cat_pt and CATEGORY_TRANSLATE_TO_ENGLISH) else cat_pt
                 self.product_categories[pid] = cat_val
 
@@ -47,23 +72,24 @@ class DataStore:
         if cust_file.exists():
             df_cust = pd.read_csv(cust_file)
             for _, row in df_cust.iterrows():
-                cid = str(row['customer_id'])
-                uid = str(row['customer_unique_id'])
-                self.customer_id_to_unique[cid] = uid
+                cid = _required_text(row['customer_id'], "customer_id")
+                uid = _optional_text(row['customer_unique_id'])
+                if uid is not None:
+                    self.customer_id_to_unique[cid] = uid
 
         # 4. Orders dataset
         orders_file = self.data_dir / "olist_orders_dataset.csv"
         if orders_file.exists():
             df_orders = pd.read_csv(orders_file)
             for _, row in df_orders.iterrows():
-                oid = str(row['order_id'])
-                cid = str(row['customer_id'])
-                status = str(row['order_status']) if pd.notna(row['order_status']) else ""
-                purchase_ts = str(row['order_purchase_timestamp']) if pd.notna(row['order_purchase_timestamp']) else None
-                approved_at = str(row['order_approved_at']) if pd.notna(row['order_approved_at']) else None
-                carrier_date = str(row['order_delivered_carrier_date']) if pd.notna(row['order_delivered_carrier_date']) else None
-                customer_date = str(row['order_delivered_customer_date']) if pd.notna(row['order_delivered_customer_date']) else None
-                est_date = str(row['order_estimated_delivery_date']) if pd.notna(row['order_estimated_delivery_date']) else None
+                oid = _required_text(row['order_id'], "order_id")
+                cid = _required_text(row['customer_id'], "customer_id")
+                status = _required_text(row['order_status'], "order_status")
+                purchase_ts = _optional_text(row['order_purchase_timestamp'])
+                approved_at = _optional_text(row['order_approved_at'])
+                carrier_date = _optional_text(row['order_delivered_carrier_date'])
+                customer_date = _optional_text(row['order_delivered_customer_date'])
+                est_date = _optional_text(row['order_estimated_delivery_date'])
 
                 order_row = OrderRow(
                     order_id=oid,
@@ -95,13 +121,15 @@ class DataStore:
         if items_file.exists():
             df_items = pd.read_csv(items_file)
             for _, row in df_items.iterrows():
-                oid = str(row['order_id'])
+                oid = _required_text(row['order_id'], "order_id")
                 item_row = ItemRow(
                     order_id=oid,
                     order_item_id=int(row['order_item_id']),
-                    product_id=str(row['product_id']),
-                    seller_id=str(row['seller_id']),
-                    shipping_limit_date=str(row['shipping_limit_date']),
+                    product_id=_required_text(row['product_id'], "product_id"),
+                    seller_id=_required_text(row['seller_id'], "seller_id"),
+                    shipping_limit_date=_required_text(
+                        row['shipping_limit_date'], "shipping_limit_date"
+                    ),
                     price=float(row['price']),
                     freight_value=float(row['freight_value'])
                 )
@@ -118,11 +146,11 @@ class DataStore:
         if payments_file.exists():
             df_pay = pd.read_csv(payments_file)
             for _, row in df_pay.iterrows():
-                oid = str(row['order_id'])
+                oid = _required_text(row['order_id'], "order_id")
                 pay_row = PaymentRow(
                     order_id=oid,
                     payment_sequential=int(row['payment_sequential']),
-                    payment_type=str(row['payment_type']),
+                    payment_type=_required_text(row['payment_type'], "payment_type"),
                     payment_installments=int(row['payment_installments']),
                     payment_value=float(row['payment_value'])
                 )
@@ -134,7 +162,33 @@ class DataStore:
         for oid in self.order_payments:
             self.order_payments[oid].sort(key=lambda x: x.payment_sequential)
 
+        # 7-9. Remaining source indexes. They are not joined into OrderBundle,
+        # but loading them once makes the complete nine-file source inventory
+        # available for verifier lookups without retaining large DataFrames.
+        self.seller_ids = self._load_unique_column(
+            "olist_sellers_dataset.csv", "seller_id"
+        )
+        self.review_order_ids = self._load_unique_column(
+            "olist_order_reviews_dataset.csv", "order_id"
+        )
+        self.geolocation_zip_prefixes = self._load_unique_column(
+            "olist_geolocation_dataset.csv", "geolocation_zip_code_prefix"
+        )
+
         self._loaded = True
+
+    def _load_unique_column(self, filename: str, column: str) -> set[str]:
+        source_file = self.data_dir / filename
+        if not source_file.exists():
+            return set()
+        values = pd.read_csv(source_file, usecols=[column], dtype={column: "string"})[
+            column
+        ]
+        return {
+            text
+            for value in values
+            if (text := _optional_text(value)) is not None
+        }
 
     def get_bundle(self, order_id: str) -> OrderBundle:
         """Lay OrderBundle theo order_id voi độ phức tạp O(1)"""
@@ -158,8 +212,8 @@ class DataStore:
         cid = order_row.customer_id
         uid = self.customer_id_to_unique.get(cid)
 
-        items = self.order_items.get(order_id, [])
-        payments = self.order_payments.get(order_id, [])
+        items = list(self.order_items.get(order_id, []))
+        payments = list(self.order_payments.get(order_id, []))
 
         # Gather product categories
         prod_cats = {}
