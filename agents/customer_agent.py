@@ -1,82 +1,57 @@
 """
-agents/customer_agent.py  (optimized)
-──────────────────────────────────────────────────────────────────
-ROLE: Customer Relations Officer
-LLM role: xác nhận customer identity, đánh giá rủi ro, tóm tắt lịch sử.
-Impact on score: customer_context.related_order_ids, secondary_issue repeat_customer
+Customer Agent — resolves customer identity and order history.
+Input:  order_id (from claimed_order_id)
+Output: customer_unique_id, related_order_ids (other orders by same customer)
 """
-from __future__ import annotations
-import json, time
-from core.llm_client import get_client
 
-SYSTEM = """Bạn là Chuyên viên Quan hệ Khách hàng tại Olist.
-Nhiệm vụ: xác nhận danh tính khách hàng và tóm tắt lịch sử mua hàng.
-
-Trả về JSON (không thêm text khác):
-{
-  "customer_unique_id": "<string hoặc null>",
-  "is_repeat_customer": <true nếu có related_order_ids, ngược lại false>,
-  "order_history_count": <số đơn trong related_order_ids>,
-  "related_order_ids": ["<id>", ...],
-  "customer_risk_profile": "<low|medium|high>",
-  "assessment": "<1 câu tóm tắt>"
-}"""
-
-def _build_user(raw: dict) -> str:
-    related = raw.get("related_order_ids", [])
-    customer = raw.get("customer", {})
-    return json.dumps({
-        "customer_unique_id":  raw.get("customer_unique_id"),
-        "customer_city":       customer.get("customer_city"),
-        "customer_state":      customer.get("customer_state"),
-        "related_order_ids":   related[:5],
-        "related_order_count": len(related),
-        "current_order_id":    raw["order"].get("order_id"),
-        "current_order_status": raw["order"].get("order_status"),
-    }, ensure_ascii=False, indent=2)
+from agents.base_agent import BaseAgent
 
 
-class CustomerAgent:
-    """LLM Agent — Customer Relations Officer."""
+class CustomerAgent(BaseAgent):
+    """Identifies customer and finds their order history."""
 
-    def run(self, raw: dict, trace: list) -> dict:
-        t0 = time.time()
+    def __init__(self, data_loader):
+        super().__init__("customer_agent", data_loader)
 
-        # Python-authoritative values (LLM must not override these)
-        customer_unique_id = raw.get("customer_unique_id") or None
-        related_order_ids  = raw.get("related_order_ids", [])[:5]
+    def process(self, context: dict) -> dict:
+        order_id = context["order_id"]
+        case_id = context.get("case_id", "")
 
-        user_prompt = _build_user(raw)
-        llm_out: dict = {}
-        try:
-            llm_out = get_client().chat_json(SYSTEM, user_prompt,
-                                              max_tokens=300, temperature=0.0)
-        except Exception as e:
-            _log(trace, "customer_agent", user_prompt, f"ERROR: {e}", t0)
-            return _result(customer_unique_id, related_order_ids, fallback=True)
+        self.log_action(case_id, "lookup_customer", {"order_id": order_id})
 
-        _log(trace, "customer_agent", user_prompt, llm_out, t0)
+        # Step 1: Get order to find customer_id
+        order = self.data_loader.get_order(order_id)
+        if not order:
+            self.log_action(case_id, "error", {"message": f"Order {order_id} not found"})
+            return {"customer_unique_id": None, "related_order_ids": []}
 
-        # Python IDs are authoritative; only take qualitative fields from LLM
-        return _result(
-            customer_unique_id=customer_unique_id,
-            related_order_ids=related_order_ids,
-            risk_profile=llm_out.get("customer_risk_profile", "low"),
-            assessment=llm_out.get("assessment", ""),
-        )
+        customer_id = order.get("customer_id", "")
+        self.log_action(case_id, "found_customer_id", {"customer_id": customer_id})
 
+        # Step 2: Get customer_unique_id
+        customer = self.data_loader.get_customer(customer_id)
+        if not customer:
+            self.log_action(case_id, "error", {"message": f"Customer {customer_id} not found"})
+            return {"customer_unique_id": None, "related_order_ids": []}
 
-def _result(customer_unique_id, related_order_ids,
-            risk_profile="low", assessment="", fallback=False) -> dict:
-    return {
-        "customer_unique_id":    customer_unique_id,
-        "is_repeat_customer":    len(related_order_ids) > 0,
-        "related_order_ids":     related_order_ids,
-        "customer_risk_profile": risk_profile,
-        "assessment":            assessment if not fallback else "Fallback: LLM unavailable.",
-    }
+        customer_unique_id = customer.get("customer_unique_id", "")
+        self.log_action(case_id, "resolved_unique_id", {"customer_unique_id": customer_unique_id})
 
-def _log(trace, agent, prompt, response, t0):
-    trace.append({"agent": agent, "model": "llama-3.1-8b-instant",
-                  "input": prompt[:500], "output": response,
-                  "elapsed_ms": round((time.time()-t0)*1000)})
+        # Step 3: Find all orders by this customer_unique_id (excluding the current one)
+        all_order_ids = self.data_loader.get_order_ids_by_customer_unique_id(customer_unique_id)
+        # DataLoader preserves olist_orders_dataset.csv row order. Keep that
+        # stable source order instead of introducing an unrelated lexical sort.
+        related_order_ids = [oid for oid in all_order_ids if oid != order_id]
+
+        # Limit to 5 as per schema
+        related_order_ids = related_order_ids[:5]
+
+        self.log_action(case_id, "found_related_orders", {
+            "count": len(related_order_ids),
+            "related_order_ids": related_order_ids
+        })
+
+        return {
+            "customer_unique_id": customer_unique_id,
+            "related_order_ids": related_order_ids
+        }

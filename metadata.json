@@ -1,0 +1,31 @@
+{
+  "model": "llama-3.1-8b-instant",
+  "provider": "groq",
+  "parameter_size": "8B",
+  "framework": "Custom multi-agent Python system (no LangChain orchestration)",
+  "runtime": "Python 3.12",
+  "policy_version": "EC_POLICY_V2",
+  "agent_roles": {
+    "coordinator": "Case Manager — orchestrates all agents, assembles output",
+    "customer_agent": "Customer Relations Officer — LLM: customer identity & risk",
+    "order_audit_agent": "Order Audit Specialist — LLM: order/product/seller analysis",
+    "billing_agent": "Billing Auditor — LLM: payment reconciliation assessment",
+    "logistics_agent": "Logistics Investigator — LLM: delivery timeline & culprit",
+    "policy_adjudicator": "Chief Claims Adjudicator — LLM: applies EC_POLICY_V2",
+    "verifier": "QA Controller — Python: schema validation & array caps"
+  },
+  "llm_agents": [
+    "customer_agent",
+    "order_audit_agent",
+    "billing_agent",
+    "logistics_agent",
+    "policy_adjudicator"
+  ],
+  "python_only": [
+    "coordinator (data fetch)",
+    "verifier",
+    "all arithmetic calculations"
+  ],
+  "handoff_pattern": "Each LLM agent produces a structured report → coordinator passes reports to next agent → policy_adjudicator synthesizes all 4 reports → verifier validates final JSON",
+  "generated_at": "2026-08-05T10:11:46.967476+00:00"
+}

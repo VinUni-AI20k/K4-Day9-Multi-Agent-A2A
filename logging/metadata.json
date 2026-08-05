@@ -1,31 +1,14 @@
 {
-  "model": "llama-3.1-8b-instant",
-  "provider": "groq",
-  "parameter_size": "8B",
-  "framework": "Custom multi-agent Python system (no LangChain orchestration)",
-  "runtime": "Python 3.12",
+  "model": "none",
+  "parameter_size": "0",
+  "provider": "none",
+  "framework": "custom Python multi-agent pipeline",
+  "runtime": "Python 3.12.10",
   "policy_version": "EC_POLICY_V2",
-  "agent_roles": {
-    "coordinator": "Case Manager — orchestrates all agents, assembles output",
-    "customer_agent": "Customer Relations Officer — LLM: customer identity & risk",
-    "order_audit_agent": "Order Audit Specialist — LLM: order/product/seller analysis",
-    "billing_agent": "Billing Auditor — LLM: payment reconciliation assessment",
-    "logistics_agent": "Logistics Investigator — LLM: delivery timeline & culprit",
-    "policy_adjudicator": "Chief Claims Adjudicator — LLM: applies EC_POLICY_V2",
-    "verifier": "QA Controller — Python: schema validation & array caps"
-  },
-  "llm_agents": [
-    "customer_agent",
-    "order_audit_agent",
-    "billing_agent",
-    "logistics_agent",
-    "policy_adjudicator"
-  ],
-  "python_only": [
-    "coordinator (data fetch)",
-    "verifier",
-    "all arithmetic calculations"
-  ],
-  "handoff_pattern": "Each LLM agent produces a structured report → coordinator passes reports to next agent → policy_adjudicator synthesizes all 4 reports → verifier validates final JSON",
-  "generated_at": "2026-08-05T09:46:20.545864+00:00"
+  "input_source": "Kyanlulw/K4-Day09-A2A-MultiAgent",
+  "assignment_readme_blob_sha": "8c42ac001f34c3e06cc9fb70c6751da39846863c",
+  "processed_cases": 50,
+  "trace_entries": 1550,
+  "elapsed_seconds": 4.12,
+  "last_run_utc": "2026-08-05T10:22:19Z"
 }

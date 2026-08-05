@@ -1,250 +1,260 @@
 """
-agents/policy_agent.py
-----------------------
-Policy Agent: applies EC_POLICY_V2 rules (Python) and asks the LLM
-to produce a `confidence` score with reasoning.
+Policy Agent — applies EC_POLICY_V2 business rules.
+Determines: primary issue, secondary issues, root cause, responsible parties,
+            recommended refund, case status, and resolution actions.
 
-Python handles ALL deterministic logic.
-LLM (llama-3.1-8b-instant via Groq, ≤ 10B) is used ONLY for:
-  - Assessing confidence (0.0–1.0) based on data completeness
-  - Providing qualitative reasoning (logged, not in output schema)
-
-If the LLM call fails the system falls back to a rule-based confidence.
+Priority order for primary issues:
+  1. canceled_order_paid
+  2. unavailable_order_paid
+  3. late_delivery_seller
+  4. late_delivery_logistics
+  5. valid_split_payment
+  6. unsupported_late_claim
 """
 
-from __future__ import annotations
-import json
-
-from core.policy_engine import (
-    determine_primary_issue,
-    determine_secondary_issues,
-    determine_actions,
-    build_evidence_ids,
-    build_responsible_parties,
-    CASE_STATUS_MAP,
-)
-from core.llm_client import get_llm_client
+from agents.base_agent import BaseAgent
 
 
-# ------------------------------------------------------------------
-# LLM prompt templates
-# ------------------------------------------------------------------
+# Mapping: primary issue -> root cause code
+PRIMARY_TO_ROOT_CAUSE = {
+    "canceled_order_paid": "ORDER_CANCELED_AFTER_PAYMENT",
+    "unavailable_order_paid": "ORDER_UNAVAILABLE_AFTER_PAYMENT",
+    "late_delivery_seller": "SELLER_HANDOFF_AFTER_LIMIT",
+    "late_delivery_logistics": "CARRIER_DELIVERED_AFTER_ESTIMATE",
+    "valid_split_payment": "MULTIPLE_PAYMENTS_RECONCILED",
+    "unsupported_late_claim": "DELIVERY_WITHIN_ESTIMATE",
+}
 
-SYSTEM_PROMPT = """You are a quality-assurance agent for an e-commerce dispute resolution system.
-Your only job is to assess the CONFIDENCE level (0.0 to 1.0) in a policy decision based on data completeness.
-
-Rules:
-- 0.95–1.0 : All key timestamps present, payment reconciled, policy unambiguous.
-- 0.80–0.94: Minor data gaps (e.g., missing category or review).
-- 0.60–0.79: Significant gaps (e.g., carrier date missing, unreconciled payment).
-- 0.40–0.59: Multiple missing fields; decision uncertain.
-- < 0.40   : Critical fields missing; decision highly uncertain.
-
-Respond ONLY with valid JSON: {"confidence": <float 0-1>, "reasoning": "<one sentence>"}
-Do NOT add any other text."""
-
-
-def _build_user_prompt(
-    order_status: str,
-    delivery_variance: float | None,
-    reconciled: bool | None,
-    primary_issue: str,
-    has_carrier_date: bool,
-    has_delivered_date: bool,
-    num_items: int,
-    num_payments: int,
-) -> str:
-    return json.dumps(
-        {
-            "order_status":        order_status,
-            "delivery_variance_hours": delivery_variance,
-            "payment_reconciled":  reconciled,
-            "primary_issue":       primary_issue,
-            "has_carrier_date":    has_carrier_date,
-            "has_delivered_date":  has_delivered_date,
-            "num_items":           num_items,
-            "num_payments":        num_payments,
-        },
-        ensure_ascii=False,
-        indent=2,
-    )
+# Mapping: primary issue -> main action
+PRIMARY_TO_ACTION = {
+    "canceled_order_paid": "issue_full_refund",
+    "unavailable_order_paid": "issue_full_refund",
+    "late_delivery_seller": "refund_freight",
+    "late_delivery_logistics": "refund_freight",
+    "valid_split_payment": "explain_valid_split_payment",
+    "unsupported_late_claim": "reject_late_refund",
+}
 
 
-# ------------------------------------------------------------------
-# Rule-based fallback confidence
-# ------------------------------------------------------------------
+class PolicyAgent(BaseAgent):
+    """Applies EC_POLICY_V2 to determine issue taxonomy, responsibility, and actions."""
 
-def _fallback_confidence(
-    delivery_variance: float | None,
-    reconciled: bool | None,
-    has_carrier_date: bool,
-    has_delivered_date: bool,
-) -> float:
-    score = 1.0
-    if not has_delivered_date:
-        score -= 0.25
-    if not has_carrier_date:
-        score -= 0.15
-    if reconciled is None:
-        score -= 0.10
-    if delivery_variance is None:
-        score -= 0.15
-    return round(max(0.0, min(1.0, score)), 2)
+    def __init__(self, data_loader):
+        super().__init__("policy_agent", data_loader)
 
+    def process(self, context: dict) -> dict:
+        case_id = context.get("case_id", "")
+        order_status = context.get("order_status", "")
+        payment_result = context.get("payment_result", {})
+        delivery_result = context.get("delivery_result", {})
+        order_product_result = context.get("order_product_result", {})
 
-# ------------------------------------------------------------------
-# PolicyAgent
-# ------------------------------------------------------------------
+        self.log_action(case_id, "apply_policy", {"order_status": order_status})
 
-class PolicyAgent:
-    def __init__(self, use_llm: bool = True):
-        self.use_llm = use_llm
+        items = order_product_result.get("items", [])
+        seller_ids = order_product_result.get("seller_ids", [])
+        category_names = order_product_result.get("category_names", [])
 
-    def run(
-        self,
-        order: dict,
-        items: list[dict],
-        payments: list[dict],
-        seller_ids: list[str],
-        related_order_ids: list[str],
-        categories: list[str],
-        delivery_analysis: dict,
-        payment_reconciliation: dict,
-    ) -> dict:
+        payment_total = payment_result.get("payment_total_brl", 0) or 0
+        payment_count = payment_result.get("payment_count", 0)
+        freight_total = payment_result.get("freight_total_brl", 0) or 0
+        reconciled = payment_result.get("reconciled")
 
-        order_id     = order.get("order_id", "")
-        order_status = order.get("order_status", "")
-        payment_total = payment_reconciliation.get("payment_total_brl") or 0.0
-        reconciled    = payment_reconciliation.get("reconciled")
+        delivery_variance = delivery_result.get("delivery_variance_hours")
+        late_handoff_seller_ids = delivery_result.get("late_handoff_seller_ids", [])
 
-        # ── 1. Determine primary issue (Python only) ─────────────────
-        (
-            primary_issue,
-            root_cause_code,
-            responsible_party_type,
-            refund_amount,
-        ) = determine_primary_issue(
-            order_status=order_status,
-            payment_total=payment_total,
-            delivery_analysis=delivery_analysis,
-            payment_reconciliation=payment_reconciliation,
-            payments=payments,
+        # --- Determine primary issue (priority order) ---
+        primary_issue = self._determine_primary_issue(
+            order_status, payment_total, delivery_variance,
+            late_handoff_seller_ids, payment_count, reconciled
         )
 
-        # ── 2. Secondary issues (Python only) ────────────────────────
-        secondary_issues = determine_secondary_issues(
-            items=items,
-            payments=payments,
-            related_order_ids=related_order_ids,
-            categories=categories,
-            seller_ids=seller_ids,
+        self.log_action(case_id, "primary_issue_determined", {"primary_issue": primary_issue})
+
+        # --- Determine secondary issues (in order) ---
+        secondary_issues = self._determine_secondary_issues(
+            items, seller_ids, payment_count,
+            context.get("customer_result", {}),
+            category_names
         )
 
-        # ── 3. Actions (Python only) ──────────────────────────────────
-        actions = determine_actions(primary_issue, secondary_issues)
+        self.log_action(case_id, "secondary_issues_determined", {"secondary_issues": secondary_issues})
 
-        # ── 4. Evidence IDs (Python only) ────────────────────────────
-        late_seller_ids = delivery_analysis.get("late_handoff_seller_ids", [])
-        responsible_sellers = (
-            late_seller_ids if responsible_party_type == "seller" else []
-        )
-        evidence_ids = build_evidence_ids(
-            order_id=order_id,
-            items=items,
-            payments=payments,
-            responsible_seller_ids=responsible_sellers,
-            root_cause_code=root_cause_code,
+        # --- Root cause ---
+        root_cause_code = PRIMARY_TO_ROOT_CAUSE.get(primary_issue, "")
+        ranked_causes = [{"cause_code": root_cause_code, "rank": 1}] if root_cause_code else []
+
+        # --- Responsible parties ---
+        responsible_parties = self._determine_responsible_parties(
+            primary_issue, late_handoff_seller_ids
         )
 
-        # ── 5. Responsible parties (Python only) ─────────────────────
-        responsible_parties = build_responsible_parties(
-            primary_issue=primary_issue,
-            responsible_party_type=responsible_party_type,
-            late_seller_ids=late_seller_ids,
+        # --- Financial resolution ---
+        refund = self._calculate_refund(primary_issue, payment_total, freight_total)
+
+        # --- Case status ---
+        case_status = "action_required" if refund > 0 else "no_action"
+
+        # --- Confidence ---
+        confidence = self._calculate_confidence(primary_issue, reconciled, delivery_variance)
+
+        # --- Resolution actions ---
+        actions = self._determine_actions(
+            primary_issue, secondary_issues, late_handoff_seller_ids, refund
         )
 
-        # ── 6. Responsible party ID string for financial_resolution ──
-        if responsible_party_type == "platform":
-            responsible_party_id = "OLIST_PLATFORM"
-        elif responsible_party_type == "logistics_provider":
-            responsible_party_id = "LOGISTICS_PROVIDER"
-        elif responsible_party_type == "seller" and late_seller_ids:
-            responsible_party_id = late_seller_ids[0]
-        else:
-            responsible_party_id = None
-
-        # ── 7. Confidence via LLM (or fallback) ──────────────────────
-        delivery_variance = delivery_analysis.get("delivery_variance_hours")
-        has_carrier_date  = delivery_analysis.get("carrier_handoff_at") is not None
-        has_delivered_date = delivery_analysis.get("delivered_at") is not None
-
-        confidence = self._get_confidence(
-            order_status=order_status,
-            delivery_variance=delivery_variance,
-            reconciled=reconciled,
-            primary_issue=primary_issue,
-            has_carrier_date=has_carrier_date,
-            has_delivered_date=has_delivered_date,
-            num_items=len(items),
-            num_payments=len(payments),
-        )
+        self.log_action(case_id, "policy_resolution_complete", {
+            "primary_issue": primary_issue,
+            "case_status": case_status,
+            "refund": refund,
+            "actions": actions
+        })
 
         return {
-            "primary_issue":        primary_issue,
-            "secondary_issues":     secondary_issues,
-            "case_status":          CASE_STATUS_MAP[primary_issue],
-            "confidence":           confidence,
-            "root_cause_code":      root_cause_code,
-            "responsible_party_type": responsible_party_type,
-            "responsible_party_id": responsible_party_id,
-            "responsible_parties":  responsible_parties,
-            "refund_amount":        refund_amount,
-            "evidence_ids":         evidence_ids,
-            "actions":              actions,
+            "primary_issue": primary_issue,
+            "secondary_issues": secondary_issues,
+            "case_status": case_status,
+            "confidence": confidence,
+            "ranked_causes": ranked_causes,
+            "responsible_parties": responsible_parties,
+            "recommended_refund_brl": refund,
+            "resolution_actions": actions,
         }
 
-    # ------------------------------------------------------------------
-    # LLM confidence assessment
-    # ------------------------------------------------------------------
+    def _determine_primary_issue(self, order_status, payment_total,
+                                  delivery_variance, late_handoff_seller_ids,
+                                  payment_count, reconciled):
+        """Check conditions in priority order and return first match."""
 
-    def _get_confidence(
-        self,
-        order_status: str,
-        delivery_variance: float | None,
-        reconciled: bool | None,
-        primary_issue: str,
-        has_carrier_date: bool,
-        has_delivered_date: bool,
-        num_items: int,
-        num_payments: int,
-    ) -> float:
+        # 1. canceled_order_paid
+        if order_status == "canceled" and payment_total > 0:
+            return "canceled_order_paid"
 
-        fallback = _fallback_confidence(
-            delivery_variance, reconciled, has_carrier_date, has_delivered_date
-        )
+        # 2. unavailable_order_paid
+        if order_status == "unavailable" and payment_total > 0:
+            return "unavailable_order_paid"
 
-        if not self.use_llm:
-            return fallback
+        # 3. late_delivery_seller
+        if (delivery_variance is not None and delivery_variance > 0
+                and len(late_handoff_seller_ids) > 0):
+            return "late_delivery_seller"
 
-        try:
-            client = get_llm_client()
-            user_prompt = _build_user_prompt(
-                order_status=order_status,
-                delivery_variance=delivery_variance,
-                reconciled=reconciled,
-                primary_issue=primary_issue,
-                has_carrier_date=has_carrier_date,
-                has_delivered_date=has_delivered_date,
-                num_items=num_items,
-                num_payments=num_payments,
-            )
-            result = client.chat_json(SYSTEM_PROMPT, user_prompt)
-            raw_conf = result.get("confidence")
-            if raw_conf is not None:
-                conf = float(raw_conf)
-                conf = max(0.0, min(1.0, conf))
-                return round(conf, 2)
-        except Exception:
-            pass  # Silently fall back to rule-based confidence
+        # 4. late_delivery_logistics
+        if (delivery_variance is not None and delivery_variance > 0
+                and len(late_handoff_seller_ids) == 0):
+            return "late_delivery_logistics"
 
-        return fallback
+        # 5. valid_split_payment
+        if payment_count >= 2 and reconciled is True:
+            return "valid_split_payment"
+
+        # 6. unsupported_late_claim (fallback for on-time delivered orders)
+        if (delivery_variance is None or delivery_variance <= 0) and reconciled is not False:
+            return "unsupported_late_claim"
+
+        # Fallback
+        return "unsupported_late_claim"
+
+    def _determine_secondary_issues(self, items, seller_ids, payment_count,
+                                     customer_result, category_names):
+        """Check secondary issue conditions in the specified order."""
+        secondary = []
+
+        # 1. multi_item_order: >= 2 item rows
+        if len(items) >= 2:
+            secondary.append("multi_item_order")
+
+        # 2. multi_seller_order: >= 2 different sellers
+        all_sellers = set()
+        for item in items:
+            sid = item.get("seller_id", "")
+            if sid:
+                all_sellers.add(sid)
+        if len(all_sellers) >= 2:
+            secondary.append("multi_seller_order")
+
+        # 3. split_payment: >= 2 payment rows
+        if payment_count >= 2:
+            secondary.append("split_payment")
+
+        # 4. repeat_customer: same customer_unique_id has other orders
+        related = customer_result.get("related_order_ids", [])
+        if len(related) > 0:
+            secondary.append("repeat_customer")
+
+        # 5. multiple_categories: >= 2 different categories
+        if len(category_names) >= 2:
+            secondary.append("multiple_categories")
+
+        return secondary
+
+    def _determine_responsible_parties(self, primary_issue, late_handoff_seller_ids):
+        """Determine who is responsible based on primary issue."""
+        parties = []
+
+        if primary_issue in ("canceled_order_paid", "unavailable_order_paid"):
+            parties.append({"party_type": "platform", "party_id": "OLIST_PLATFORM"})
+
+        elif primary_issue == "late_delivery_seller":
+            for sid in late_handoff_seller_ids[:3]:  # max 3
+                parties.append({"party_type": "seller", "party_id": sid})
+
+        elif primary_issue == "late_delivery_logistics":
+            parties.append({"party_type": "logistics_provider", "party_id": "LOGISTICS_PROVIDER"})
+
+        # valid_split_payment and unsupported_late_claim: no responsible party
+
+        return parties
+
+    def _calculate_refund(self, primary_issue, payment_total, freight_total):
+        """Calculate recommended refund based on primary issue."""
+        if primary_issue in ("canceled_order_paid", "unavailable_order_paid"):
+            return round(payment_total, 2)
+        elif primary_issue in ("late_delivery_seller", "late_delivery_logistics"):
+            return round(freight_total, 2)
+        else:
+            return 0.0
+
+    def _calculate_confidence(self, primary_issue, reconciled, delivery_variance):
+        """Heuristic confidence based on data completeness."""
+        conf = 0.95
+        if reconciled is None:
+            conf -= 0.05
+        if delivery_variance is None and primary_issue in (
+            "late_delivery_seller", "late_delivery_logistics",
+            "unsupported_late_claim"
+        ):
+            conf -= 0.05
+        return round(conf, 2)
+
+    def _determine_actions(self, primary_issue, secondary_issues,
+                           late_handoff_seller_ids, refund):
+        """Build resolution actions list in the specified order."""
+        actions = []
+
+        # Main action
+        main_action = PRIMARY_TO_ACTION.get(primary_issue, "")
+        if main_action:
+            actions.append(main_action)
+
+        # Additional actions in order:
+        # 1. review_seller_handoff OR review_carrier_delay
+        if primary_issue == "late_delivery_seller":
+            actions.append("review_seller_handoff")
+        elif primary_issue == "late_delivery_logistics":
+            actions.append("review_carrier_delay")
+
+        # 2. verify_refund_completion (when refund > 0)
+        if refund > 0:
+            actions.append("verify_refund_completion")
+
+        # 3. coordinate_multi_seller_case
+        if "multi_seller_order" in secondary_issues:
+            actions.append("coordinate_multi_seller_case")
+
+        # 4. verify_payment_allocation (NOT when primary is valid_split_payment)
+        if "split_payment" in secondary_issues and primary_issue != "valid_split_payment":
+            actions.append("verify_payment_allocation")
+
+        # Limit to 5 actions
+        return actions[:5]
