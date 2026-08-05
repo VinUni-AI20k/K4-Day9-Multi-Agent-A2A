@@ -1,1 +1,1 @@
-# src.agents package
+"""Agent wrappers."""

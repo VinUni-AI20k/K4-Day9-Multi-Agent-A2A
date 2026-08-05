@@ -1,1 +1,1 @@
-# src package
+"""E-commerce dispute resolution package."""
