@@ -1,0 +1,23 @@
+{
+  "system_name": "Olist Multi-Agent Dispute Resolution",
+  "policy_version": "EC_POLICY_V2",
+  "framework": "Python deterministic multi-agent workflow",
+  "runtime": "Python 3.12.3",
+  "model": {
+    "name": "qwen3:8b",
+    "parameter_size_billion": 8.0,
+    "execution": "local",
+    "runtime_backend": "ollama",
+    "enabled": true,
+    "usage": "Explanation/trace summary only; never policy, money, IDs or evidence"
+  },
+  "case_count": 50,
+  "primary_issue_counts": {
+    "canceled_order_paid": 8,
+    "late_delivery_logistics": 10,
+    "late_delivery_seller": 10,
+    "unavailable_order_paid": 6,
+    "unsupported_late_claim": 8,
+    "valid_split_payment": 8
+  }
+}

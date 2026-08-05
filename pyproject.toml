@@ -1,0 +1,22 @@
+[project]
+name = "olist-multi-agent-dispute-resolution"
+version = "1.0.0"
+description = "Deterministic A2A pipeline for EC_POLICY_V2"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.0",
+  "pydantic>=2.0",
+  "python-dotenv>=1.0",
+  "pytest>=8.0",
+]
+
+[project.scripts]
+resolve-disputes = "src.runner:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

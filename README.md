@@ -1,5 +1,38 @@
 # K4 Day 09 - Multi-Agent E-commerce Dispute Resolution
 
+## Quick start (implemented project)
+
+The repository includes a deterministic, local-only multi-agent pipeline for
+`EC_POLICY_V2`. Run it from the repository root:
+
+```bash
+python scripts/check_data.py
+python -m src.runner --case EC_001
+python -m src.runner --all --zip output.zip
+python -m src.runner --validate-only
+python -m pytest -v
+```
+
+The batch run recreates all 50 case results in `output/`, writes one trace line
+per case to `trace.jsonl`, refreshes `metadata.json`, and creates a verified ZIP
+whose members are `output/EC_001.json` through `output/EC_050.json`.
+
+Main implementation modules:
+
+- `src/coordinator.py`: orchestration and handoff routing.
+- `src/agents/`: customer, order/product, payment, delivery, and policy agents.
+- `src/verifier.py`: independent source-backed output verifier.
+- `src/policies/ec_policy_v2.py`: pure business decision table.
+- `src/output_builder.py`: construction of the required public schema.
+- `src/data_repository.py`: read-only indexed CSV access.
+- `src/schemas.py`: strict Pydantic contracts for inputs, agents, outputs and trace.
+- `scripts/check_data.py`: local data/header/input validation.
+- `tests/`: module-level and source-backed integration checks.
+
+No API key or cloud API is used. Qwen3-8B is configured through local Ollama for
+optional trace explanations only; all business decisions and calculations remain
+deterministic and reproducible from local CSV files.
+
 ## 1. Bài toán
 
 Xây dựng một hệ thống multi-agent để điều tra 50 yêu cầu hỗ trợ của khách hàng trên dữ liệu Olist. Với mỗi case, hệ thống phải đối chiếu nhiều nguồn dữ liệu, xác định vấn đề chính và vấn đề phụ, bên chịu trách nhiệm, bằng chứng, khoản hoàn đề xuất và các hành động xử lý.
@@ -266,7 +299,7 @@ Trong repo phải có thêm:
 
 ## 9. Lưu ý
 
-1. Mỗi agent chỉ được sử dụng model dưới hoặc bằng **10B parameters**, chạy local hoặc qua provider tùy ý.
+1. Nếu dùng model, mỗi agent chỉ được sử dụng model chạy local dưới hoặc bằng **10B parameters**; không gọi cloud provider.
 2. Khi nộp bài, chỉ nén folder `output/` thành file zip; không đưa source code, `.env` hoặc các file audit vào zip này.
 3. Luôn commit toàn bộ source code lên repo trước khi nộp file output zip để chấm điểm.
-4. API key và secret phải đặt trong file `.env` và không được commit. Tên model sử dụng phải được khai báo rõ trong source code, đồng thời ghi lại trong `metadata.json` (Tức là model name không ghi vào .env, cho vào code để chấm)
+4. Core flow không cần API key. `.env` không được commit; model name phải khai báo trong source code và `metadata.json`, không đặt trong `.env`.
