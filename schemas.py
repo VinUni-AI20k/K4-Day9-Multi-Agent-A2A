@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional, Literal
 from pydantic import BaseModel, Field
 
 class CustomerGuardrail(BaseModel):
@@ -21,7 +21,7 @@ class DeliveryGuardrail(BaseModel):
 class RootCauseGuardrail(BaseModel):
     primary_issue: str = Field(description="The primary issue code (e.g. late_delivery_seller, unsupported_late_claim)")
     root_cause_code: str = Field(description="The root cause code (e.g. SELLER_HANDOFF_AFTER_LIMIT)")
-    responsible_party: str = Field(description="Who is responsible? (e.g., 'seller', 'platform', 'logistics_provider', 'none')")
+    responsible_party: Literal['seller', 'platform', 'logistics_provider', 'none'] = Field(description="Who is responsible?")
 
 class ResolutionGuardrail(BaseModel):
     refund_brl: float = Field(description="Refund amount in BRL. 0.0 if no refund.")
