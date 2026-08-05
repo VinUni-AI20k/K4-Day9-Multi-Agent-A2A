@@ -181,9 +181,13 @@ def delivery_agent(state: CaseState) -> CaseState:
     estimated_at = parse_date(order_data.get('order_estimated_delivery_date')) if order_data else None
     carrier_at = parse_date(order_data.get('order_delivered_carrier_date')) if order_data else None
     
+    from datetime import datetime
+    
     delivery_var = None
     if delivered_at and estimated_at:
         delivery_var = round((delivered_at - estimated_at).total_seconds() / 3600.0, 2)
+    elif not delivered_at and estimated_at:
+        delivery_var = round((datetime.now() - estimated_at).total_seconds() / 3600.0, 2)
         
     seller_analysis = []
     
