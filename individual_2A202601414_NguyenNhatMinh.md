@@ -7,7 +7,7 @@
 | Họ và tên       | Nguyễn Nhật Minh  |
 | MSSV            | 2A202601414       |
 | Khóa/Lớp        | K4         |
-| Vai trò chính   | AI Engineer    |
+| Vai trò chính   | Data Flow & Agent Logic Lead (Nhóm 3 người)    |
 | Ngày hoàn thành | 2026-08-05 |
 
 ## 2. Vai trò và phạm vi công việc
