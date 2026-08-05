@@ -1,0 +1,67 @@
+{
+  "order_id": "cccccccccccccccccccccccccccccccc",
+  "found": true,
+  "order": {
+    "order_id": "cccccccccccccccccccccccccccccccc",
+    "customer_id": "cust_multi_seller",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-06-01 10:00:00",
+    "order_approved_at": "2018-06-01 10:30:00",
+    "order_delivered_carrier_date": "2018-06-05 16:00:00",
+    "order_delivered_customer_date": "2018-06-10 11:00:00",
+    "order_estimated_delivery_date": "2018-06-15 00:00:00"
+  },
+  "customer_id": "cust_multi_seller",
+  "customer_unique_id": "unique_multi_seller",
+  "items": [
+    {
+      "order_id": "cccccccccccccccccccccccccccccccc",
+      "order_item_id": 1,
+      "product_id": "prod_ms_001",
+      "seller_id": "seller_alpha_001",
+      "shipping_limit_date": "2018-06-04 10:30:00",
+      "price": 50.00,
+      "freight_value": 10.00
+    },
+    {
+      "order_id": "cccccccccccccccccccccccccccccccc",
+      "order_item_id": 2,
+      "product_id": "prod_ms_002",
+      "seller_id": "seller_beta_002",
+      "shipping_limit_date": "2018-06-04 10:30:00",
+      "price": 75.00,
+      "freight_value": 12.50
+    },
+    {
+      "order_id": "cccccccccccccccccccccccccccccccc",
+      "order_item_id": 3,
+      "product_id": "prod_ms_003",
+      "seller_id": "seller_gamma_003",
+      "shipping_limit_date": "2018-06-04 10:30:00",
+      "price": 120.00,
+      "freight_value": 18.00
+    }
+  ],
+  "payments": [
+    {
+      "order_id": "cccccccccccccccccccccccccccccccc",
+      "payment_sequential": 1,
+      "payment_type": "credit_card",
+      "payment_installments": 3,
+      "payment_value": 200.00
+    },
+    {
+      "order_id": "cccccccccccccccccccccccccccccccc",
+      "payment_sequential": 2,
+      "payment_type": "voucher",
+      "payment_installments": 1,
+      "payment_value": 85.50
+    }
+  ],
+  "product_categories": {
+    "prod_ms_001": "informatica_acessorios",
+    "prod_ms_002": "telefonia",
+    "prod_ms_003": "informatica_acessorios"
+  },
+  "sibling_order_ids": []
+}

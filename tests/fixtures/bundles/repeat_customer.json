@@ -1,0 +1,44 @@
+{
+  "order_id": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+  "found": true,
+  "order": {
+    "order_id": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "customer_id": "cust_repeat_001",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-03-01 09:00:00",
+    "order_approved_at": "2018-03-01 09:30:00",
+    "order_delivered_carrier_date": "2018-03-03 14:00:00",
+    "order_delivered_customer_date": "2018-03-08 10:00:00",
+    "order_estimated_delivery_date": "2018-03-15 00:00:00"
+  },
+  "customer_id": "cust_repeat_001",
+  "customer_unique_id": "unique_repeat_abc123",
+  "items": [
+    {
+      "order_id": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+      "order_item_id": 1,
+      "product_id": "prod_aaa111",
+      "seller_id": "seller_xxx001",
+      "shipping_limit_date": "2018-03-05 09:30:00",
+      "price": 100.00,
+      "freight_value": 15.50
+    }
+  ],
+  "payments": [
+    {
+      "order_id": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+      "payment_sequential": 1,
+      "payment_type": "credit_card",
+      "payment_installments": 3,
+      "payment_value": 115.50
+    }
+  ],
+  "product_categories": {
+    "prod_aaa111": "informatica_acessorios"
+  },
+  "sibling_order_ids": [
+    "sib_order_001",
+    "sib_order_002",
+    "sib_order_003"
+  ]
+}

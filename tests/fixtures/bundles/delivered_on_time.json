@@ -1,0 +1,40 @@
+{
+  "order_id": "e481f51cbdc54678b7cc49136f2d6af7",
+  "found": true,
+  "order": {
+    "order_id": "e481f51cbdc54678b7cc49136f2d6af7",
+    "customer_id": "9ef432eb6251297304e76186b10a928d",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-10-02 10:56:33",
+    "order_approved_at": "2017-10-02 11:07:18",
+    "order_delivered_carrier_date": "2017-10-04 19:55:00",
+    "order_delivered_customer_date": "2017-10-10 21:25:13",
+    "order_estimated_delivery_date": "2017-10-18 00:00:00"
+  },
+  "customer_id": "9ef432eb6251297304e76186b10a928d",
+  "customer_unique_id": "7c396fd4830fd04c85f4a4c32b55e4cb",
+  "items": [
+    {
+      "order_id": "e481f51cbdc54678b7cc49136f2d6af7",
+      "order_item_id": 1,
+      "product_id": "87285b34884572647811a353c7ac498a",
+      "seller_id": "3442f8959a84dea7ee197c632cb2df15",
+      "shipping_limit_date": "2017-10-06 11:07:18",
+      "price": 29.99,
+      "freight_value": 8.72
+    }
+  ],
+  "payments": [
+    {
+      "order_id": "e481f51cbdc54678b7cc49136f2d6af7",
+      "payment_sequential": 1,
+      "payment_type": "credit_card",
+      "payment_installments": 1,
+      "payment_value": 38.71
+    }
+  ],
+  "product_categories": {
+    "87285b34884572647811a353c7ac498a": "beleza_saude"
+  },
+  "sibling_order_ids": []
+}
