@@ -21,6 +21,8 @@ DELIVERY_PROMPT = ChatPromptTemplate.from_messages([
 ])
 
 POLICY_RULES_STR = """
+CORE PRINCIPLE: Do not trust the customer's initial complaint message immediately. Always verify facts by checking joined data from order, payment, and item records before determining issues or resolving.
+
 POLICY RULES (Apply exactly in this order to find primary_issue):
 1. canceled_order_paid: If order_status='canceled' AND payment_total_brl > 0. Root cause: ORDER_CANCELED_AFTER_PAYMENT. Party: platform / OLIST_PLATFORM. Refund: payment_total_brl. Action: issue_full_refund.
 2. unavailable_order_paid: If order_status='unavailable' AND payment_total_brl > 0. Root cause: ORDER_UNAVAILABLE_AFTER_PAYMENT. Party: platform / OLIST_PLATFORM. Refund: payment_total_brl. Action: issue_full_refund.

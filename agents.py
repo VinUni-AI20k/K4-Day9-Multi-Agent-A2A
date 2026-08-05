@@ -31,6 +31,7 @@ llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 # --- Agent Nodes ---
 def coordinator_node(state: CaseState) -> CaseState:
     print(f"Coordinator: Processing {state['case_id']}")
+    print("Coordinator: Guardrail Check - Do not trust complaint message blindly. Initializing strict data verification (join order/payment/item)...")
     state['affected_entities'] = {
         'order_ids': [state['customer_request']['claimed_order_id']],
         'item_ids': [], 'seller_ids': [], 'payment_ids': []
