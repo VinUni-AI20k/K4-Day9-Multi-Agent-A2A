@@ -56,7 +56,7 @@ async def test_customer_agent_returns_handoff_with_unchanged_repository_facts(
 
     expected_facts = context.repository.get_customer_context(ORDER_ID)
     assert handoff.from_agent == "customer_agent"
-    assert handoff.to_agent == "policy_agent"
+    assert handoff.to_agent == "coordinator_router"
     assert handoff.run_id == "run-test"
     assert handoff.case_id == "EC_001"
     assert handoff.facts == expected_facts
