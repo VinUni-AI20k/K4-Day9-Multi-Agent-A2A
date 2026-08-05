@@ -1,5 +1,12 @@
-import pytest
+import sys
 from pathlib import Path
+
+# Ensure root project directory is in sys.path
+root_dir = Path(__file__).resolve().parent.parent
+if str(root_dir) not in sys.path:
+    sys.path.insert(0, str(root_dir))
+
+import pytest
 from src.datastore import datastore
 from src.contracts import OrderBundle
 from src.config import FIXTURES_DIR
