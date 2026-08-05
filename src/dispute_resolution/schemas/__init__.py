@@ -6,6 +6,7 @@ from .handoffs import (
     OrderHandoff,
     PaymentHandoff,
     PolicyHandoff,
+    RouterHandoff,
     VerificationHandoff,
 )
 
@@ -18,5 +19,6 @@ __all__ = [
     "OrderHandoff",
     "PaymentHandoff",
     "PolicyHandoff",
+    "RouterHandoff",
     "VerificationHandoff",
 ]

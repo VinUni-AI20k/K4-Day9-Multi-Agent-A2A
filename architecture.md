@@ -10,30 +10,37 @@ the model receives verified facts and returns a concise, auditable rationale.
 ```mermaid
 flowchart TD
     S([START]) --> I[Coordinator Intake]
-    I --> C[Customer Agent]
-    I --> O[Order Agent]
-    I --> P[Payment Agent]
-    I --> D[Delivery Agent]
-    C --> J[Policy Agent]
-    O --> J
-    P --> J
-    D --> J
-    J --> A[Coordinator Assemble]
-    A --> V[Verifier Agent]
-    V --> F[Coordinator Finalize]
+    I --> R[Coordinator Router Agent]
+    R --> C[Customer Agent]
+    R --> O[Order Agent]
+    R --> P[Payment Agent]
+    R --> D[Delivery Agent]
+    R --> Y[Policy Agent]
+    R --> A[Coordinator Assemble]
+    R --> V[Verifier Agent]
+    C --> R
+    O --> R
+    P --> R
+    D --> R
+    Y --> R
+    A --> R
+    V --> R
+    R --> F[Coordinator Finalize]
+    R --> X[Coordinator Fail]
     F --> E([END])
 ```
 
-The four data-domain nodes execute in parallel and write separate keys in
-`InvestigationState`. Policy is a fan-in barrier: it cannot run until all four
-handoffs are present. The Verifier is a hard gate; rejected drafts are never
-returned as valid outputs.
+`Coordinator Router Agent` is an LLM agent. It receives a structured state
+snapshot and returns one `next_node` in `RoutingDecision`; LangGraph executes
+that decision through `Command(goto=...)`. It—not a Python `if/else` chain—
+decides which domain agent runs next, when Policy has sufficient handoffs, and
+whether verification proceeds to completion, repair, or failure.
 
 ## 2. Ownership and access
 
 | Owner | Modules | Data access | Output |
 | --- | --- | --- | --- |
-| Member 1 | Coordinator, graph, contracts, model factory, repository interface, trace, metadata | Defines and injects read-only repository | Compiled graph and platform APIs |
+| Member 1 | Coordinator Router Agent, graph, contracts, model factory, repository interface, trace, metadata | Defines and injects read-only repository | Compiled graph and platform APIs |
 | Member 2 | Customer Agent, Order Agent | Customer/order/item/product/seller queries | `CustomerHandoff`, `OrderHandoff` |
 | Member 3 | Payment Agent, Policy Agent | Payment and deterministic financial queries | `PaymentHandoff`, `PolicyHandoff` |
 | Member 4 | Delivery Agent, Verifier Agent, batch/release | Delivery queries and read-only cross-checks | `DeliveryHandoff`, `VerificationHandoff` |
@@ -49,7 +56,8 @@ The graph state contains:
 ```text
 run_id, case,
 customer_handoff, order_handoff, payment_handoff, delivery_handoff,
-policy_handoff, draft_output, verification_handoff, errors
+policy_handoff, draft_output, verification_handoff,
+routing_handoff, route_history, errors
 ```
 
 Every handoff uses protocol version `1.0`, forbids unknown fields, and includes
@@ -92,6 +100,7 @@ usage. Secret-like keys are redacted. Raw hidden chain-of-thought is not stored.
 - The OpenAI client retries transient/structured-output failures at most twice.
 - Agent exceptions and invalid handoffs terminate that case and emit
   `case_failed`.
-- A failed Verifier emits `validation_result` followed by `case_failed`.
+- A rejected result returns to the Router Agent, which selects repair or
+  `coordinator_fail`; this is not a hardcoded Python routing branch.
 - Output persistence is intentionally outside the Coordinator and belongs to
   the batch runner; it writes a file only after `ainvoke_case` returns.

@@ -4,6 +4,7 @@ from .protocols import (
     OrderAgent,
     PaymentAgent,
     PolicyAgent,
+    RouterAgent,
     VerifierAgent,
 )
 
@@ -13,6 +14,6 @@ __all__ = [
     "OrderAgent",
     "PaymentAgent",
     "PolicyAgent",
+    "RouterAgent",
     "VerifierAgent",
 ]
-

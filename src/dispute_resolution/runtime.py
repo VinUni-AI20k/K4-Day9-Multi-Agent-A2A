@@ -11,6 +11,7 @@ from dispute_resolution.agents.protocols import (
     OrderAgent,
     PaymentAgent,
     PolicyAgent,
+    RouterAgent,
     VerifierAgent,
 )
 from dispute_resolution.data.protocol import DataRepository
@@ -43,6 +44,7 @@ class RuntimeServices:
     repository: DataRepository
     model_runner: ModelRunner
     trace: JsonlTraceWriter
+    router_agent: RouterAgent
     customer_agent: CustomerAgent
     order_agent: OrderAgent
     payment_agent: PaymentAgent

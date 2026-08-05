@@ -1,12 +1,13 @@
-"""LangGraph topology and Coordinator-owned nodes."""
+"""Agent-routed LangGraph topology owned by the Coordinator."""
 
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
-from typing import Any, TypeVar
+from typing import Any, Literal, TypeVar
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
+from langgraph.types import Command
 
 from dispute_resolution.agents.protocols import PolicyInputs
 from dispute_resolution.config import MODEL_NAME
@@ -25,6 +26,9 @@ from dispute_resolution.schemas.handoffs import (
     OrderHandoff,
     PaymentHandoff,
     PolicyHandoff,
+    RouteTarget,
+    RouterHandoff,
+    RouterSnapshot,
     VerificationHandoff,
 )
 from dispute_resolution.state import InvestigationState
@@ -61,7 +65,6 @@ async def _execute_agent(
     services: RuntimeServices,
     case_id: str,
     agent_name: str,
-    consumer: str,
     operation: Callable[[], Awaitable[HandoffT]],
 ) -> HandoffT:
     services.trace.emit(
@@ -92,7 +95,7 @@ async def _execute_agent(
             "handoff",
             case_id=case_id,
             producer=agent_name,
-            consumer=consumer,
+            consumer=handoff.to_agent,
             payload=handoff.model_dump(mode="json"),
         )
         return handoff
@@ -108,6 +111,21 @@ async def _execute_agent(
             },
         )
         raise
+
+
+def _router_snapshot(state: InvestigationState) -> RouterSnapshot:
+    verification = state.get("verification_handoff")
+    verification_facts = getattr(verification, "facts", None)
+    return RouterSnapshot(
+        available_state_keys=sorted(
+            key
+            for key in state
+            if key.endswith("_handoff") or key == "draft_output"
+        ),
+        route_history=state.get("route_history", []),
+        verification_valid=getattr(verification_facts, "valid", None),
+        verification_errors=getattr(verification_facts, "errors", []),
+    )
 
 
 def build_graph(services: RuntimeServices) -> CompiledStateGraph:
@@ -132,56 +150,80 @@ def build_graph(services: RuntimeServices) -> CompiledStateGraph:
             "tool_result",
             case_id=case.case_id,
             producer="coordinator",
-            consumer="coordinator",
+            consumer="coordinator_router",
             payload={"tool": "assert_order_exists", "order_id": order_id, "exists": True},
         )
         return {}
 
-    async def customer_node(state: InvestigationState) -> dict[str, CustomerHandoff]:
+    async def router_node(state: InvestigationState) -> Command[RouteTarget]:
+        case = state["case"]
+        handoff: RouterHandoff = await _execute_agent(
+            services=services,
+            case_id=case.case_id,
+            agent_name="coordinator_router",
+            operation=lambda: services.router_agent.run(
+                case, _router_snapshot(state), context
+            ),
+        )
+        return Command(
+            goto=handoff.facts.next_node,
+            update={
+                "routing_handoff": handoff,
+                "route_history": [handoff.facts.next_node],
+            },
+        )
+
+    async def customer_node(
+        state: InvestigationState,
+    ) -> Command[Literal["coordinator_router"]]:
         case = state["case"]
         handoff = await _execute_agent(
             services=services,
             case_id=case.case_id,
             agent_name="customer_agent",
-            consumer="policy_agent",
             operation=lambda: services.customer_agent.run(case, context),
         )
-        return {"customer_handoff": handoff}
+        return Command(goto="coordinator_router", update={"customer_handoff": handoff})
 
-    async def order_node(state: InvestigationState) -> dict[str, OrderHandoff]:
+    async def order_node(
+        state: InvestigationState,
+    ) -> Command[Literal["coordinator_router"]]:
         case = state["case"]
         handoff = await _execute_agent(
             services=services,
             case_id=case.case_id,
             agent_name="order_agent",
-            consumer="policy_agent",
             operation=lambda: services.order_agent.run(case, context),
         )
-        return {"order_handoff": handoff}
+        return Command(goto="coordinator_router", update={"order_handoff": handoff})
 
-    async def payment_node(state: InvestigationState) -> dict[str, PaymentHandoff]:
+    async def payment_node(
+        state: InvestigationState,
+    ) -> Command[Literal["coordinator_router"]]:
         case = state["case"]
         handoff = await _execute_agent(
             services=services,
             case_id=case.case_id,
             agent_name="payment_agent",
-            consumer="policy_agent",
             operation=lambda: services.payment_agent.run(case, context),
         )
-        return {"payment_handoff": handoff}
+        return Command(goto="coordinator_router", update={"payment_handoff": handoff})
 
-    async def delivery_node(state: InvestigationState) -> dict[str, DeliveryHandoff]:
+    async def delivery_node(
+        state: InvestigationState,
+    ) -> Command[Literal["coordinator_router"]]:
         case = state["case"]
         handoff = await _execute_agent(
             services=services,
             case_id=case.case_id,
             agent_name="delivery_agent",
-            consumer="policy_agent",
             operation=lambda: services.delivery_agent.run(case, context),
         )
-        return {"delivery_handoff": handoff}
+        return Command(goto="coordinator_router", update={"delivery_handoff": handoff})
 
-    async def policy_node(state: InvestigationState) -> dict[str, PolicyHandoff]:
+    async def policy_node(
+        state: InvestigationState,
+    ) -> Command[Literal["coordinator_router"]]:
         case = state["case"]
         inputs = PolicyInputs(
             customer=state["customer_handoff"],
@@ -193,12 +235,13 @@ def build_graph(services: RuntimeServices) -> CompiledStateGraph:
             services=services,
             case_id=case.case_id,
             agent_name="policy_agent",
-            consumer="coordinator",
             operation=lambda: services.policy_agent.run(case, inputs, context),
         )
-        return {"policy_handoff": handoff}
+        return Command(goto="coordinator_router", update={"policy_handoff": handoff})
 
-    async def assemble_node(state: InvestigationState) -> dict[str, CaseOutput]:
+    async def assemble_node(
+        state: InvestigationState,
+    ) -> Command[Literal["coordinator_router"]]:
         case = state["case"]
         customer = state["customer_handoff"].facts
         order = state["order_handoff"].facts
@@ -236,40 +279,39 @@ def build_graph(services: RuntimeServices) -> CompiledStateGraph:
             financial_resolution=policy.financial_resolution,
             resolution_actions=policy.resolution_actions,
         )
-        return {"draft_output": output}
+        return Command(goto="coordinator_router", update={"draft_output": output})
 
     async def verifier_node(
         state: InvestigationState,
-    ) -> dict[str, VerificationHandoff]:
+    ) -> Command[Literal["coordinator_router"]]:
         case = state["case"]
         handoff = await _execute_agent(
             services=services,
             case_id=case.case_id,
             agent_name="verifier_agent",
-            consumer="coordinator",
             operation=lambda: services.verifier_agent.run(
                 case, state["draft_output"], context
             ),
         )
-        return {"verification_handoff": handoff}
-
-    async def finalize_node(state: InvestigationState) -> dict[str, Any]:
-        case = state["case"]
-        verification = state["verification_handoff"]
         services.trace.emit(
             "validation_result",
             case_id=case.case_id,
             producer="verifier_agent",
-            consumer="coordinator",
-            payload=verification.facts.model_dump(mode="json"),
+            consumer="coordinator_router",
+            payload=handoff.facts.model_dump(mode="json"),
         )
-        if not verification.facts.valid:
-            message = "; ".join(verification.facts.errors) or "Verifier rejected output"
-            raise VerificationError(message)
+        return Command(goto="coordinator_router", update={"verification_handoff": handoff})
+
+    async def finalize_node(state: InvestigationState) -> dict[str, Any]:
         return {}
+
+    async def fail_node(state: InvestigationState) -> dict[str, Any]:
+        errors = state["verification_handoff"].facts.errors
+        raise VerificationError("Router selected coordinator_fail: " + "; ".join(errors))
 
     graph = StateGraph(InvestigationState)
     graph.add_node("coordinator_intake", intake_node)
+    graph.add_node("coordinator_router", router_node)
     graph.add_node("customer_agent", customer_node)
     graph.add_node("order_agent", order_node)
     graph.add_node("payment_agent", payment_node)
@@ -278,18 +320,9 @@ def build_graph(services: RuntimeServices) -> CompiledStateGraph:
     graph.add_node("coordinator_assemble", assemble_node)
     graph.add_node("verifier_agent", verifier_node)
     graph.add_node("coordinator_finalize", finalize_node)
+    graph.add_node("coordinator_fail", fail_node)
 
     graph.add_edge(START, "coordinator_intake")
-    graph.add_edge("coordinator_intake", "customer_agent")
-    graph.add_edge("coordinator_intake", "order_agent")
-    graph.add_edge("coordinator_intake", "payment_agent")
-    graph.add_edge("coordinator_intake", "delivery_agent")
-    graph.add_edge(
-        ["customer_agent", "order_agent", "payment_agent", "delivery_agent"],
-        "policy_agent",
-    )
-    graph.add_edge("policy_agent", "coordinator_assemble")
-    graph.add_edge("coordinator_assemble", "verifier_agent")
-    graph.add_edge("verifier_agent", "coordinator_finalize")
+    graph.add_edge("coordinator_intake", "coordinator_router")
     graph.add_edge("coordinator_finalize", END)
     return graph.compile()

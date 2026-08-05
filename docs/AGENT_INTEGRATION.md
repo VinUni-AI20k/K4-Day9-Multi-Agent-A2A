@@ -42,6 +42,11 @@ The model returns only `rationale_summary` and `warnings`. It may interpret
 verified facts, but must not calculate money/timestamps or invent evidence.
 Handoff `facts` must be the unchanged object returned by deterministic tools.
 
+Every domain handoff now returns to `coordinator_router`, not directly to Policy.
+The Router Agent is owned by Member 1 and calls the model to choose the next
+node from the accumulated state. Do not add `if/else` routing or direct graph
+edges inside a domain agent.
+
 Use `dispute_resolution.implementations.support.request_commentary` to avoid
 duplicating the model call. A Customer Agent, for example, only needs to fetch
 `context.repository.get_customer_context(order_id)`, trace that tool result,
@@ -69,6 +74,7 @@ The release runner should:
 
 1. Create one `run_id` and call `trace.start_run(run_id)` once.
 2. Construct the repository, model runner, six agents and `RuntimeServices`.
+   Also inject `LLMRouterAgent()` as `router_agent`.
 3. Pass each parsed input dictionary to `Coordinator.ainvoke_case`.
 4. Persist an output JSON only after the call succeeds.
 5. Finish the trace and write metadata after all 50 cases.

@@ -15,6 +15,7 @@ from tests.fakes import (
     FakePaymentAgent,
     FakePolicyAgent,
     FakeRepository,
+    FakeRouterAgent,
     FakeVerifierAgent,
 )
 
@@ -38,15 +39,21 @@ def case_json() -> dict:
 
 @pytest.fixture
 def service_factory(tmp_path: Path):
-    def factory(*, wrong_case_id: bool = False, verifier_valid: bool = True):
+    def factory(
+        *,
+        wrong_case_id: bool = False,
+        verifier_valid: bool = True,
+        routes: list[str] | None = None,
+    ):
         trace = JsonlTraceWriter(tmp_path / "trace.jsonl")
         trace.start_run("run-test")
-        model = FakeModelRunner()
+        model = FakeModelRunner(routes=routes)
         services = RuntimeServices(
             run_id="run-test",
             repository=FakeRepository(),
             model_runner=model,
             trace=trace,
+            router_agent=FakeRouterAgent(),
             customer_agent=FakeCustomerAgent(),
             order_agent=FakeOrderAgent(wrong_case_id=wrong_case_id),
             payment_agent=FakePaymentAgent(),
@@ -61,4 +68,3 @@ def service_factory(tmp_path: Path):
 
 def read_trace(trace: JsonlTraceWriter) -> list[dict]:
     return [json.loads(line) for line in trace.path.read_text(encoding="utf-8").splitlines()]
-

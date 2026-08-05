@@ -34,6 +34,9 @@ from dispute_resolution.schemas.handoffs import (
     PaymentHandoff,
     PolicyFacts,
     PolicyHandoff,
+    RouterHandoff,
+    RouterSnapshot,
+    RoutingDecision,
     VerificationFacts,
     VerificationHandoff,
 )
@@ -110,8 +113,18 @@ class FakeRepository:
 
 
 class FakeModelRunner:
-    def __init__(self) -> None:
+    def __init__(self, routes: list[str] | None = None) -> None:
         self.calls: list[str] = []
+        self.routes = routes or [
+            "customer_agent",
+            "order_agent",
+            "payment_agent",
+            "delivery_agent",
+            "policy_agent",
+            "coordinator_assemble",
+            "verifier_agent",
+            "coordinator_finalize",
+        ]
 
     async def ainvoke(
         self,
@@ -125,6 +138,11 @@ class FakeModelRunner:
             parsed = AgentCommentary(
                 rationale_summary="Verified deterministic facts; no unsupported event added.",
                 warnings=[],
+            )
+        elif schema is RoutingDecision:
+            parsed = RoutingDecision(
+                next_node=self.routes.pop(0),
+                rationale_summary="Selected the next required investigation node.",
             )
         else:
             parsed = facts if isinstance(facts, schema) else schema.model_validate(facts)
@@ -167,6 +185,27 @@ class FakeCustomerAgent:
             facts=facts,
             rationale_summary=invocation.parsed.rationale_summary,
             warnings=invocation.parsed.warnings,
+            usage=invocation.usage,
+        )
+
+
+class FakeRouterAgent:
+    name = "coordinator_router"
+
+    async def run(
+        self, case: CaseInput, snapshot: RouterSnapshot, context: AgentExecutionContext
+    ) -> RouterHandoff:
+        invocation = await context.model_runner.ainvoke(
+            RoutingDecision, system_prompt=self.name, facts=snapshot
+        )
+        return RouterHandoff(
+            run_id=context.run_id,
+            case_id=case.case_id,
+            to_agent=invocation.parsed.next_node,
+            facts=invocation.parsed,
+            rationale_summary=invocation.parsed.rationale_summary,
+            started_at=STARTED,
+            completed_at=COMPLETED,
             usage=invocation.usage,
         )
 

@@ -32,6 +32,33 @@ class AgentCommentary(StrictModel):
     warnings: list[str] = Field(default_factory=list)
 
 
+RouteTarget = Literal[
+    "customer_agent",
+    "order_agent",
+    "payment_agent",
+    "delivery_agent",
+    "policy_agent",
+    "coordinator_assemble",
+    "verifier_agent",
+    "coordinator_finalize",
+    "coordinator_fail",
+]
+
+
+class RouterSnapshot(StrictModel):
+    """State summary given to the Coordinator Router Agent, not routing code."""
+
+    available_state_keys: list[str]
+    route_history: list[str]
+    verification_valid: bool | None
+    verification_errors: list[str]
+
+
+class RoutingDecision(StrictModel):
+    next_node: RouteTarget
+    rationale_summary: str = Field(min_length=1, max_length=2000)
+
+
 class HandoffBase(StrictModel):
     protocol_version: Literal["1.0"] = HANDOFF_PROTOCOL_VERSION
     run_id: str
@@ -55,7 +82,7 @@ class CustomerFacts(StrictModel):
 
 class CustomerHandoff(HandoffBase):
     from_agent: Literal["customer_agent"] = "customer_agent"
-    to_agent: Literal["policy_agent"] = "policy_agent"
+    to_agent: Literal["coordinator_router"] = "coordinator_router"
     facts: CustomerFacts
 
 
@@ -82,7 +109,7 @@ class OrderFacts(StrictModel):
 
 class OrderHandoff(HandoffBase):
     from_agent: Literal["order_agent"] = "order_agent"
-    to_agent: Literal["policy_agent"] = "policy_agent"
+    to_agent: Literal["coordinator_router"] = "coordinator_router"
     facts: OrderFacts
 
 
@@ -93,7 +120,7 @@ class PaymentFacts(StrictModel):
 
 class PaymentHandoff(HandoffBase):
     from_agent: Literal["payment_agent"] = "payment_agent"
-    to_agent: Literal["policy_agent"] = "policy_agent"
+    to_agent: Literal["coordinator_router"] = "coordinator_router"
     facts: PaymentFacts
 
 
@@ -103,7 +130,7 @@ class DeliveryFacts(StrictModel):
 
 class DeliveryHandoff(HandoffBase):
     from_agent: Literal["delivery_agent"] = "delivery_agent"
-    to_agent: Literal["policy_agent"] = "policy_agent"
+    to_agent: Literal["coordinator_router"] = "coordinator_router"
     facts: DeliveryFacts
 
 
@@ -117,7 +144,7 @@ class PolicyFacts(StrictModel):
 
 class PolicyHandoff(HandoffBase):
     from_agent: Literal["policy_agent"] = "policy_agent"
-    to_agent: Literal["coordinator"] = "coordinator"
+    to_agent: Literal["coordinator_router"] = "coordinator_router"
     facts: PolicyFacts
 
 
@@ -129,5 +156,11 @@ class VerificationFacts(StrictModel):
 
 class VerificationHandoff(HandoffBase):
     from_agent: Literal["verifier_agent"] = "verifier_agent"
-    to_agent: Literal["coordinator"] = "coordinator"
+    to_agent: Literal["coordinator_router"] = "coordinator_router"
     facts: VerificationFacts
+
+
+class RouterHandoff(HandoffBase):
+    from_agent: Literal["coordinator_router"] = "coordinator_router"
+    to_agent: RouteTarget
+    facts: RoutingDecision

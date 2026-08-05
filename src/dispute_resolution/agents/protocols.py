@@ -12,6 +12,8 @@ from dispute_resolution.schemas.handoffs import (
     OrderHandoff,
     PaymentHandoff,
     PolicyHandoff,
+    RouterHandoff,
+    RouterSnapshot,
     VerificationHandoff,
 )
 
@@ -25,6 +27,14 @@ class PolicyInputs:
     order: OrderHandoff
     payment: PaymentHandoff
     delivery: DeliveryHandoff
+
+
+class RouterAgent(Protocol):
+    name: str
+
+    async def run(
+        self, case: CaseInput, snapshot: RouterSnapshot, context: "AgentExecutionContext"
+    ) -> RouterHandoff: ...
 
 
 class CustomerAgent(Protocol):

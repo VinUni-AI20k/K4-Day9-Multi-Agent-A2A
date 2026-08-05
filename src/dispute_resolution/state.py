@@ -12,6 +12,7 @@ from dispute_resolution.schemas.handoffs import (
     OrderHandoff,
     PaymentHandoff,
     PolicyHandoff,
+    RouterHandoff,
     VerificationHandoff,
 )
 
@@ -26,5 +27,6 @@ class InvestigationState(TypedDict, total=False):
     policy_handoff: PolicyHandoff
     draft_output: CaseOutput
     verification_handoff: VerificationHandoff
+    routing_handoff: RouterHandoff
+    route_history: Annotated[list[str], operator.add]
     errors: Annotated[list[str], operator.add]
-
