@@ -1,0 +1,6 @@
+pydantic>=2.0,<3.0
+huggingface_hub>=0.30.0
+langchain-core==0.2.43
+langgraph==0.2.76
+langgraph-checkpoint<3.0
+pytest>=8.0

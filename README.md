@@ -270,3 +270,214 @@ Trong repo phải có thêm:
 2. Khi nộp bài, chỉ nén folder `output/` thành file zip; không đưa source code, `.env` hoặc các file audit vào zip này.
 3. Luôn commit toàn bộ source code lên repo trước khi nộp file output zip để chấm điểm.
 4. API key và secret phải đặt trong file `.env` và không được commit. Tên model sử dụng phải được khai báo rõ trong source code, đồng thời ghi lại trong `metadata.json` (Tức là model name không ghi vào .env, cho vào code để chấm)
+
+## 10. Kế hoạch triển khai
+
+### 10.1 Mục tiêu và tiêu chí hoàn thành
+
+Mục tiêu là xây dựng pipeline xử lý đủ 50 case, tạo output đúng schema và có thể kiểm chứng ngược toàn bộ evidence về CSV. Hệ thống được xem là hoàn thành khi:
+
+- `output/` có đúng 50 file từ `EC_001.json` đến `EC_050.json`.
+- 50/50 output vượt qua chín gate của Verifier và validator độc lập.
+- Mọi phép tính tiền, thời gian và count do Python thực hiện, làm tròn đúng hai chữ số.
+- Mọi evidence ID tồn tại trong dữ liệu nguồn và đúng một trong năm định dạng hợp lệ.
+- `logging/trace.jsonl` chứa trace của lượt chạy mới nhất và có tối thiểu tám event cho mỗi case.
+- `logging/metadata.json`, `architecture.md` và báo cáo cá nhân được hoàn thiện.
+- File ZIP cuối chỉ chứa thư mục `output/`, không chứa source, cache hoặc secret.
+
+### 10.2 Nguyên tắc làm việc
+
+1. **Contract-first:** chốt `src/contracts.py` trước khi các thành viên triển khai module riêng.
+2. **Disjoint ownership:** mỗi file chỉ có một người sở hữu để tránh merge conflict.
+3. **Fixture-driven:** mỗi module phải kiểm thử được bằng fixture mà không chờ module khác.
+4. **Hybrid deterministic:** code tính số và áp dụng rule; LLM chỉ phân tích hoặc giải thích.
+5. **Grounding:** không có evidence từ CSV thì không được kết luận fact tương ứng.
+6. **Root-cause fix:** output sai phải sửa agent/rule rồi chạy lại, không sửa JSON bằng tay.
+
+### 10.3 Phân chia công việc
+
+| Thành viên | Vai trò | File chính | Đầu ra bàn giao |
+| --- | --- | --- | --- |
+| M1 | Platform & Runtime | `contracts.py`, `datastore.py`, `llm.py`, `trace.py`, `base.py`, `graph.py`, `main.py` | Contract, `OrderBundle`, runtime, graph, CLI, trace và đóng gói |
+| M2 | Evidence I & Verifier | `customer.py`, `order_product.py`, `verifier.py`, `validate_output.py` | `CustomerContext`, `OrderFacts`, Verifier G1–G9 và validator độc lập |
+| M3 | Evidence II | `payment.py`, `delivery.py`, `architecture.md` | `PaymentReconciliation`, `DeliveryAnalysis` và tài liệu kiến trúc |
+| M4 | Policy Engine | `policy/rules.py`, `agents/policy.py`, policy prompt và fixtures | `PolicyDecision`, evidence policy, confidence, actions và handoff tới Verifier |
+
+File `src/contracts.py` là contract chung, được cả nhóm review nhưng chỉ M1 chỉnh sửa sau khi có đồng thuận. Chi tiết ownership nằm trong `WORK_ASSIGNMENT.md`.
+
+### 10.4 Luồng phụ thuộc
+
+```text
+Phase 0: freeze contracts + tạo fixture
+                  │
+        ┌─────────┼─────────┬──────────┐
+        ▼         ▼         ▼          ▼
+       M1        M2        M3         M4
+   datastore   evidence   math       policy
+        └─────────┴─────────┴──────────┘
+                  │
+                  ▼
+        tích hợp một case mẫu
+                  │
+                  ▼
+          Verifier G1–G9 PASS
+                  │
+                  ▼
+             chạy 50 case
+                  │
+                  ▼
+       validate, audit và đóng gói
+```
+
+M2 và M3 chỉ phụ thuộc contract cùng fixture bundle. M4 chỉ phụ thuộc contract và dùng fact fixture tự tạo. M1 dùng stub agent để phát triển graph trước khi các agent thật hoàn thành.
+
+### 10.5 Timeline 240 phút
+
+| Thời gian | Phase | Công việc | Gate/kết quả |
+| ---: | --- | --- | --- |
+| 0–30 phút | Đồng bộ | Đọc thiết kế, chốt ambiguity, freeze contract, tạo 12 bundle fixture, tạo branch | Contract được cả nhóm review; fixture sẵn sàng |
+| 30–70 phút | Song song 1 | M1 datastore; M2 Customer Agent; M3 Payment Agent; M4 primary rules | Unit test phần lõi chạy độc lập |
+| 70–110 phút | Song song 2 | M1 LLM/trace/base; M2 Order Product Agent; M3 Delivery Agent; M4 secondary/action/evidence | Output từng agent validate được bằng contract |
+| 110–150 phút | Song song 3 | M1 graph/CLI; M2 Verifier; M3 null matrix; M4 confidence/Policy Agent/20 fixtures | Test của từng seat đạt yêu cầu |
+| 150–170 phút | Tích hợp | Merge branch, thay stub bằng agent thật, chạy một case | Gate cứng: một case phải qua G1–G9 |
+| 170–200 phút | Batch và triage | Chạy 50 case, validator báo mã lỗi, giao lỗi đúng owner | Không sửa output bằng tay |
+| 200–225 phút | Hoàn thiện | Metadata, architecture, báo cáo cá nhân và package tool | Đủ artifact bắt buộc |
+| 225–240 phút | Chốt bài | Validate lần cuối, kiểm secret, đếm trace/output và tạo ZIP | 50/50 PASS, ZIP đúng nội dung |
+
+### 10.6 Kế hoạch thực hiện theo phase
+
+#### Phase 0 — Chuẩn bị chung
+
+- Đọc `SYSTEM_DESIGN.md` mục contract, policy, verifier và ambiguity.
+- Tạo toàn bộ model dùng chung trong `src/contracts.py`.
+- Chốt model LLM có số tham số công bố rõ và không vượt quá 10B.
+- Chọn 12 case fixture phủ giao đúng hạn, seller/carrier gây trễ, canceled, unavailable, split payment, no-item, multi-seller và missing order.
+- Tạo branch `m1-platform`, `m2-evidence-verify`, `m3-math`, `m4-policy`.
+
+**Gate:** Không tách ra code riêng khi contract hoặc fixture chưa hoàn thành.
+
+#### Phase 1 — Xây dựng module độc lập
+
+- M1 load CSV một lần, chuẩn hóa null, xây index và trả `OrderBundle`.
+- M2 tạo customer/order facts, giữ thứ tự nguồn và count thật trước khi cắt array.
+- M3 tính tổng tiền, difference, reconcile, delivery variance và handoff variance bằng Python.
+- M4 áp dụng cascade policy, dựng secondary issues, actions, confidence và evidence IDs.
+- Mỗi thành viên viết unit test trên fixture thuộc module mình.
+
+**Gate:** Mọi output trung gian parse được bằng contract Pydantic.
+
+#### Phase 2 — Orchestration và kiểm chứng
+
+- Graph thực hiện `load → fan-out → join → policy → verify → repair/write`.
+- Bốn domain agent chạy song song trên cùng `OrderBundle` với quyền dữ liệu tối thiểu.
+- Policy Agent chỉ nhận handoff, không truy cập CSV.
+- Verifier chạy G1–G9; repair loop tối đa hai lần.
+- Trace ghi `case_start`, `agent_start`, `agent_end`, `handoff`, `policy_decision`, `verify_pass/fail`, `repair`, `case_end/error`.
+
+**Gate:** Một case mẫu phải đi hết pipeline và qua Verifier trước khi chạy batch.
+
+#### Phase 3 — Batch, triage và đóng gói
+
+- Chạy `--all` với số worker nhỏ để tránh rate limit; hỗ trợ `--resume`.
+- Chạy validator độc lập, phân loại lỗi theo tiền tố gate và giao đúng owner.
+- Chỉ chạy lại case bị ảnh hưởng sau khi sửa nguyên nhân.
+- Kiểm đủ output, trace, metadata, architecture và báo cáo cá nhân.
+- Tạo ZIP bằng whitelist tên file, không dùng thao tác copy thủ công.
+
+### 10.7 Chiến lược kiểm thử
+
+| Tầng | Phạm vi | Kiểm tra chính |
+| --- | --- | --- |
+| Unit | Từng agent/rule | Công thức, ordering, null handling, array limits và deterministic output |
+| Contract | Output trung gian | Pydantic parse, đúng kiểu và không thiếu trường |
+| Integration | Một case mẫu | Handoff, state key, trace, Policy và Verifier |
+| Golden | Ba case đại diện | So sánh output kỳ vọng theo từng field |
+| Batch validation | 50 output | G1–G9 và evidence re-lookup vào CSV |
+| Packaging | ZIP cuối | Đúng 50 JSON, không file lạ hoặc secret |
+
+Các lệnh kiểm tra dự kiến:
+
+```bash
+python -m pytest tests -v
+python -m src.main --case EC_001
+python tools/validate_output.py output/
+python -m src.main --all --workers 3
+python tools/package.py
+```
+
+### 10.8 Gate kiểm chứng G1–G9
+
+| Gate | Nội dung |
+| --- | --- |
+| G1 | Output parse đúng schema |
+| G2 | Enum issue, cause, party, status và action hợp lệ |
+| G3 | Mọi array không vượt giới hạn |
+| G4 | Evidence ID tồn tại trong CSV |
+| G5 | Evidence đúng một trong năm format cho phép |
+| G6 | Float được làm tròn tối đa hai chữ số |
+| G7 | Null nhất quán, đặc biệt với order không có item |
+| G8 | Status, refund và các field liên quan khớp nhau |
+| G9 | Secondary, action, rank và timestamp đúng thứ tự/định dạng |
+
+### 10.9 Rủi ro và phương án xử lý
+
+| Rủi ro | Tác động | Phương án |
+| --- | --- | --- |
+| Contract thay đổi sau khi code song song | Vỡ tích hợp nhiều module | Freeze contract ở phút 30; thay đổi cần cả nhóm review |
+| LLM trả JSON lỗi hoặc tự thay số | Quyết định không ổn định | JSON mode, temperature 0, retry và khóa toàn bộ field deterministic |
+| Sai số float tại ngưỡng 0.10 BRL | Sai reconcile và primary issue | Cộng giá trị gốc, chỉ round một lần ở bước cuối |
+| Timestamp/null không đầy đủ | Sai phân loại giao trễ | Parse format cố định, không suy diễn timestamp thiếu, kiểm null matrix |
+| Evidence không tồn tại | Case bị hard gate | Chỉ dựng ID từ bundle và re-lookup bằng Verifier |
+| Race condition khi ghi trace | Trace hỏng hoặc thiếu dòng | Dùng writer thread-safe và mở file ở mode `w` |
+| Rate limit khi chạy batch | Batch dừng giữa chừng | Giới hạn worker, retry/backoff và hỗ trợ resume |
+| Thiếu dependency trong môi trường | Không chạy được test/runtime | Chốt `requirements.txt`, kiểm môi trường trước integration |
+| Lộ API key hoặc ZIP chứa file lạ | Vi phạm yêu cầu nộp bài | `.gitignore`, secret scan và package bằng whitelist |
+
+### 10.10 Checklist tích hợp
+
+- [ ] `src/contracts.py` đã freeze và mọi agent dùng cùng model.
+- [ ] M1 trả `OrderBundle` đúng null/timestamp contract.
+- [ ] M2/M3 trả facts validate được bằng Pydantic.
+- [ ] M4 nhận đúng các key `customer`, `order_facts`, `payment`, `delivery`, `bundle`.
+- [ ] `PolicyAgent` trả `PolicyDecision` và `Handoff` thật, không còn stub.
+- [ ] LLM client và trace writer dùng cùng interface với `BaseAgent`.
+- [ ] Verifier kiểm được evidence policy và responsible seller.
+- [ ] Một case mẫu vượt qua cả G1–G9.
+- [ ] Repair loop dừng sau tối đa hai vòng.
+
+### 10.11 Checklist trước khi nộp
+
+- [ ] `output/` có đúng 50 JSON và tất cả đọc được bằng `json.load()`.
+- [ ] Validator báo `50/50 PASS`.
+- [ ] Không có order lịch sử trong `affected_entities.order_ids`.
+- [ ] No-item case tuân thủ toàn bộ null matrix.
+- [ ] Trace có ít nhất 400 dòng và chỉ chứa run mới nhất.
+- [ ] Metadata khai báo đúng model, parameter size, framework và runtime.
+- [ ] `architecture.md` và báo cáo cá nhân đã hoàn thành.
+- [ ] `.env`, API key, token và cache không được commit hoặc đưa vào ZIP.
+- [ ] ZIP chỉ chứa đúng 50 file trong `output/`.
+
+## 11. Cấu hình LLM Qwen qua Hugging Face
+
+Pipeline dùng `Qwen/Qwen2.5-7B-Instruct` (7.6B tham số), thỏa giới hạn model không quá 10B. LLM chỉ viết `rationale` và báo `conflicts`; quyết định issue, refund, confidence và action luôn do rule engine xác định.
+
+1. Cài dependency:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+2. Tạo file `.env` từ `.env.example`, sau đó điền Hugging Face token có quyền inference:
+
+   ```text
+   HF_TOKEN=hf_...
+   ```
+
+3. Chạy pipeline như bình thường:
+
+   ```bash
+   python -m src.main --case EC_001
+   python -m src.main --all
+   ```
+
+Client dùng Hugging Face Inference Providers với provider `auto`, JSON mode, `temperature=0`, `seed=42` và tối đa 256 output tokens. Nếu `HF_TOKEN` chưa được cấu hình, hệ thống chạy offline bằng deterministic rules. Nếu provider lỗi giữa lúc chạy, decision deterministic vẫn được giữ và trace ghi event `llm_error`.

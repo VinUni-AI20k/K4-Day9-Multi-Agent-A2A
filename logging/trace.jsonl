@@ -1,0 +1,1050 @@
+{"timestamp": "2026-08-05T10:24:51.560337+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_001"}
+{"timestamp": "2026-08-05T10:24:51.580383+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_001", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.580383+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_001", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.580383+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_001", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.580383+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_001", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.580383+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_001", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.580383+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_001", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.580383+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_001", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.580383+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_001", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_001", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_001", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_001", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_001", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_001", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_001", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_001", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_001", "agent": "policy_agent", "primary_issue": "unsupported_late_claim", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_001", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_001", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_001"}
+{"timestamp": "2026-08-05T10:24:51.592370+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_001"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_002"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_002", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_002", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_002", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_002", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_002", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_002", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_002", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_002", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_002", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_002", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_002", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_002", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_002", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_002", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_002", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_002", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 18.27}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_002", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.608445+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_002", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.624499+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_002"}
+{"timestamp": "2026-08-05T10:24:51.624499+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_002"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_003"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_003", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_003", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_003", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_003", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_003", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_003", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_003", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_003", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_003", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_003", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_003", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_003", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_003", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_003", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_003", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_003", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 32.22}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_003", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_003", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_003"}
+{"timestamp": "2026-08-05T10:24:51.640356+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_003"}
+{"timestamp": "2026-08-05T10:24:51.672279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_004"}
+{"timestamp": "2026-08-05T10:24:51.678958+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_004", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.678958+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_004", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.678958+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_004", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.678958+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_004", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_004", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_004", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_004", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_004", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_004", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_004", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_004", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_004", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_004", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.680475+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_004", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.682534+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_004", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.682534+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_004", "agent": "policy_agent", "primary_issue": "canceled_order_paid", "confidence": 1.0, "recommended_refund_brl": 290.16}
+{"timestamp": "2026-08-05T10:24:51.682534+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_004", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.682534+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_004", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.684062+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_004"}
+{"timestamp": "2026-08-05T10:24:51.684062+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_004"}
+{"timestamp": "2026-08-05T10:24:51.689584+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_005"}
+{"timestamp": "2026-08-05T10:24:51.689584+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_005", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.704360+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_005", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.704360+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_005", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.704360+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_005", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.704360+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_005", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_005", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_005", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_005", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_005", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_005", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_005", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_005", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_005", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.706379+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_005", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.708401+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_005", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.709639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_005", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 32.75}
+{"timestamp": "2026-08-05T10:24:51.709639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_005", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.709639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_005", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.709639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_005"}
+{"timestamp": "2026-08-05T10:24:51.709639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_005"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_006"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_006", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_006", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_006", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_006", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_006", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_006", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_006", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.720234+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_006", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.733201+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_006", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.733201+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_006", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.733201+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_006", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.733201+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_006", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.733201+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_006", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.733201+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_006", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.735244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_006", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.735244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_006", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 60.4}
+{"timestamp": "2026-08-05T10:24:51.735244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_006", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.735244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_006", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.736271+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_006"}
+{"timestamp": "2026-08-05T10:24:51.736271+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_006"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_007"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_007", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_007", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_007", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_007", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_007", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_007", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_007", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_007", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_007", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_007", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_007", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_007", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_007", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_007", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_007", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_007", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 44.13}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_007", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_007", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_007"}
+{"timestamp": "2026-08-05T10:24:51.753967+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_007"}
+{"timestamp": "2026-08-05T10:24:51.769971+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_008"}
+{"timestamp": "2026-08-05T10:24:51.780772+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_008", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.780772+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_008", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.780772+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_008", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.780772+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_008", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.783877+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_008", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.784442+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_008", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_008", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_008", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_008", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_008", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_008", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_008", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_008", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_008", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_008", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_008", "agent": "policy_agent", "primary_issue": "valid_split_payment", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_008", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_008", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_008"}
+{"timestamp": "2026-08-05T10:24:51.784748+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_008"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_009"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_009", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_009", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_009", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_009", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_009", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_009", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_009", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_009", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_009", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_009", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_009", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_009", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_009", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_009", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.799412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_009", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.812444+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_009", "agent": "policy_agent", "primary_issue": "canceled_order_paid", "confidence": 1.0, "recommended_refund_brl": 144.3}
+{"timestamp": "2026-08-05T10:24:51.812444+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_009", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.812444+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_009", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.814454+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_009"}
+{"timestamp": "2026-08-05T10:24:51.814454+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_009"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_010"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_010", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_010", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_010", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_010", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_010", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_010", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_010", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_010", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_010", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_010", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_010", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_010", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_010", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.830667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_010", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.836082+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_010", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.836082+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_010", "agent": "policy_agent", "primary_issue": "valid_split_payment", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:51.836082+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_010", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.836082+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_010", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.836082+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_010"}
+{"timestamp": "2026-08-05T10:24:51.836082+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_010"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_011"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_011", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_011", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_011", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_011", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_011", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_011", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_011", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_011", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_011", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_011", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_011", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_011", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_011", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.845940+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_011", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.860427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_011", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.860427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_011", "agent": "policy_agent", "primary_issue": "canceled_order_paid", "confidence": 1.0, "recommended_refund_brl": 127.12}
+{"timestamp": "2026-08-05T10:24:51.860427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_011", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.860427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_011", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.862444+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_011"}
+{"timestamp": "2026-08-05T10:24:51.862444+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_011"}
+{"timestamp": "2026-08-05T10:24:51.876129+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_012"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_012", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_012", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_012", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_012", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_012", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_012", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_012", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_012", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_012", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_012", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_012", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_012", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_012", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_012", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_012", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_012", "agent": "policy_agent", "primary_issue": "unavailable_order_paid", "confidence": 0.85, "recommended_refund_brl": 226.23}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_012", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_012", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_012"}
+{"timestamp": "2026-08-05T10:24:51.880926+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_012"}
+{"timestamp": "2026-08-05T10:24:51.891949+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_013"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_013", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_013", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_013", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_013", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_013", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_013", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_013", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_013", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_013", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_013", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_013", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_013", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_013", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.909548+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_013", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.914831+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_013", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.914831+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_013", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 48.14}
+{"timestamp": "2026-08-05T10:24:51.914831+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_013", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.914831+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_013", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.917032+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_013"}
+{"timestamp": "2026-08-05T10:24:51.917032+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_013"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_014"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_014", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_014", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_014", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_014", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_014", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_014", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_014", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_014", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.925806+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_014", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_014", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_014", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_014", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_014", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_014", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_014", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_014", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 50.37}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_014", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_014", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_014"}
+{"timestamp": "2026-08-05T10:24:51.939460+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_014"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_015"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_015", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_015", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_015", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_015", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_015", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_015", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_015", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_015", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_015", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_015", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_015", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_015", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_015", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_015", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_015", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_015", "agent": "policy_agent", "primary_issue": "valid_split_payment", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_015", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_015", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_015"}
+{"timestamp": "2026-08-05T10:24:51.955602+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_015"}
+{"timestamp": "2026-08-05T10:24:51.981037+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_016"}
+{"timestamp": "2026-08-05T10:24:51.981037+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_016", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.987146+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_016", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.987146+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_016", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:51.987146+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_016", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.987146+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_016", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_016", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_016", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_016", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_016", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_016", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_016", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_016", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_016", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_016", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_016", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_016", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 18.15}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_016", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_016", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_016"}
+{"timestamp": "2026-08-05T10:24:51.988594+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_016"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_017"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_017", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_017", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_017", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_017", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_017", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_017", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_017", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_017", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_017", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_017", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_017", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_017", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_017", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_017", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_017", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_017", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 48.54}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_017", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.003279+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_017", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.019042+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_017"}
+{"timestamp": "2026-08-05T10:24:52.020196+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_017"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_018"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_018", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_018", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_018", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_018", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_018", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_018", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_018", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_018", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_018", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_018", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_018", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_018", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_018", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_018", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_018", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_018", "agent": "policy_agent", "primary_issue": "unsupported_late_claim", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_018", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_018", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_018"}
+{"timestamp": "2026-08-05T10:24:52.034749+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_018"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_019"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_019", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_019", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_019", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_019", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_019", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_019", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_019", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_019", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_019", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_019", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_019", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_019", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_019", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_019", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_019", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_019", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 23.48}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_019", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.050611+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_019", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.066582+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_019"}
+{"timestamp": "2026-08-05T10:24:52.066582+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_019"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_020"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_020", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_020", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_020", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_020", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_020", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_020", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_020", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_020", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_020", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_020", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_020", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_020", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_020", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_020", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_020", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_020", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 68.64}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_020", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_020", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_020"}
+{"timestamp": "2026-08-05T10:24:52.084305+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_020"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_021"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_021", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_021", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_021", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_021", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_021", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_021", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_021", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_021", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.100244+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_021", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.114255+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_021", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.114255+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_021", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.114255+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_021", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.114255+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_021", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.114255+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_021", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.115479+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_021", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.115479+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_021", "agent": "policy_agent", "primary_issue": "unsupported_late_claim", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.115479+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_021", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.115479+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_021", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.117889+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_021"}
+{"timestamp": "2026-08-05T10:24:52.117889+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_021"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_022"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_022", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_022", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_022", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_022", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_022", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_022", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_022", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_022", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_022", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_022", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_022", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_022", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_022", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_022", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_022", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_022", "agent": "policy_agent", "primary_issue": "valid_split_payment", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_022", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_022", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_022"}
+{"timestamp": "2026-08-05T10:24:52.132427+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_022"}
+{"timestamp": "2026-08-05T10:24:52.163684+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_023"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_023", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_023", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_023", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_023", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_023", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_023", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_023", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_023", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_023", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_023", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_023", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_023", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_023", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_023", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_023", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_023", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 101.0}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_023", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_023", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_023"}
+{"timestamp": "2026-08-05T10:24:52.170648+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_023"}
+{"timestamp": "2026-08-05T10:24:52.193622+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_024"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_024", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_024", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_024", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_024", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_024", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_024", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_024", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_024", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_024", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_024", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_024", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_024", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_024", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_024", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_024", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_024", "agent": "policy_agent", "primary_issue": "canceled_order_paid", "confidence": 1.0, "recommended_refund_brl": 333.62}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_024", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_024", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_024"}
+{"timestamp": "2026-08-05T10:24:52.194945+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_024"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_025"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_025", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_025", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_025", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_025", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_025", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_025", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_025", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_025", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_025", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_025", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.209432+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_025", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.225314+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_025", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.225314+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_025", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.225314+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_025", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.225314+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_025", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.227338+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_025", "agent": "policy_agent", "primary_issue": "unsupported_late_claim", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.227338+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_025", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.227338+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_025", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.229004+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_025"}
+{"timestamp": "2026-08-05T10:24:52.229004+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_025"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_026"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_026", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_026", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_026", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_026", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_026", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_026", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_026", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_026", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_026", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_026", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_026", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_026", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_026", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.243257+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_026", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.252843+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_026", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.252843+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_026", "agent": "policy_agent", "primary_issue": "canceled_order_paid", "confidence": 1.0, "recommended_refund_brl": 670.04}
+{"timestamp": "2026-08-05T10:24:52.252843+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_026", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.252843+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_026", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.252843+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_026"}
+{"timestamp": "2026-08-05T10:24:52.252843+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_026"}
+{"timestamp": "2026-08-05T10:24:52.259454+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_027"}
+{"timestamp": "2026-08-05T10:24:52.273005+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_027", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.273005+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_027", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.273005+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_027", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.273005+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_027", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.273005+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_027", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_027", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_027", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_027", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_027", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_027", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_027", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_027", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_027", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_027", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_027", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_027", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 30.38}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_027", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_027", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_027"}
+{"timestamp": "2026-08-05T10:24:52.275035+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_027"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_028"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_028", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_028", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_028", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_028", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_028", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_028", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_028", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_028", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_028", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_028", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_028", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_028", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_028", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.290853+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_028", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.300228+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_028", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.300228+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_028", "agent": "policy_agent", "primary_issue": "canceled_order_paid", "confidence": 1.0, "recommended_refund_brl": 242.62}
+{"timestamp": "2026-08-05T10:24:52.300228+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_028", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.300228+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_028", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.300228+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_028"}
+{"timestamp": "2026-08-05T10:24:52.300228+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_028"}
+{"timestamp": "2026-08-05T10:24:52.318389+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_029"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_029", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_029", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_029", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_029", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_029", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_029", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_029", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_029", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.320399+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_029", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.324520+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_029", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.324520+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_029", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.324520+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_029", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.324520+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_029", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.324520+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_029", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.326274+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_029", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.326274+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_029", "agent": "policy_agent", "primary_issue": "valid_split_payment", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.326274+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_029", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.326274+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_029", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.326274+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_029"}
+{"timestamp": "2026-08-05T10:24:52.326274+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_029"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_030"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_030", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_030", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_030", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_030", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_030", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_030", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_030", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_030", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_030", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_030", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_030", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_030", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_030", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.334739+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_030", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.350646+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_030", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.350646+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_030", "agent": "policy_agent", "primary_issue": "canceled_order_paid", "confidence": 1.0, "recommended_refund_brl": 81.48}
+{"timestamp": "2026-08-05T10:24:52.350646+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_030", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.350646+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_030", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.350646+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_030"}
+{"timestamp": "2026-08-05T10:24:52.350646+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_030"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_031"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_031", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_031", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_031", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_031", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_031", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_031", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_031", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_031", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_031", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_031", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_031", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_031", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_031", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_031", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_031", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_031", "agent": "policy_agent", "primary_issue": "unavailable_order_paid", "confidence": 0.85, "recommended_refund_brl": 138.92}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_031", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_031", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_031"}
+{"timestamp": "2026-08-05T10:24:52.367861+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_031"}
+{"timestamp": "2026-08-05T10:24:52.383752+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_032"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_032", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_032", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_032", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_032", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_032", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_032", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_032", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_032", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_032", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_032", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_032", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_032", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_032", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_032", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_032", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_032", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 31.64}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_032", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_032", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_032"}
+{"timestamp": "2026-08-05T10:24:52.397868+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_032"}
+{"timestamp": "2026-08-05T10:24:52.416482+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_033"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_033", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_033", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_033", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_033", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_033", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_033", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_033", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_033", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_033", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_033", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_033", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_033", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_033", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_033", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_033", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_033", "agent": "policy_agent", "primary_issue": "unavailable_order_paid", "confidence": 0.85, "recommended_refund_brl": 35.96}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_033", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.429507+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_033", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.437381+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_033"}
+{"timestamp": "2026-08-05T10:24:52.437381+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_033"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_034"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_034", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_034", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_034", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_034", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_034", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_034", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_034", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_034", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_034", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_034", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_034", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_034", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_034", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_034", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_034", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_034", "agent": "policy_agent", "primary_issue": "unavailable_order_paid", "confidence": 0.85, "recommended_refund_brl": 85.14}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_034", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.447459+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_034", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.462859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_034"}
+{"timestamp": "2026-08-05T10:24:52.462859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_034"}
+{"timestamp": "2026-08-05T10:24:52.479380+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_035"}
+{"timestamp": "2026-08-05T10:24:52.479380+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_035", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_035", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_035", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_035", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_035", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_035", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_035", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_035", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_035", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_035", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_035", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_035", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_035", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_035", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_035", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_035", "agent": "policy_agent", "primary_issue": "unavailable_order_paid", "confidence": 0.85, "recommended_refund_brl": 132.37}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_035", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_035", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_035"}
+{"timestamp": "2026-08-05T10:24:52.482486+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_035"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_036"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_036", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_036", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_036", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_036", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_036", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_036", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_036", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_036", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_036", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_036", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_036", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_036", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_036", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.494522+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_036", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.509038+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_036", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.509038+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_036", "agent": "policy_agent", "primary_issue": "valid_split_payment", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.509038+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_036", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.509038+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_036", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.511047+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_036"}
+{"timestamp": "2026-08-05T10:24:52.511047+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_036"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_037"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_037", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_037", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_037", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_037", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_037", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_037", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_037", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_037", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_037", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_037", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_037", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_037", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_037", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_037", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_037", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_037", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 24.38}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_037", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_037", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_037"}
+{"timestamp": "2026-08-05T10:24:52.526933+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_037"}
+{"timestamp": "2026-08-05T10:24:52.541986+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_038"}
+{"timestamp": "2026-08-05T10:24:52.541986+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_038", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.541986+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_038", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_038", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_038", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_038", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_038", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_038", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_038", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_038", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_038", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_038", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_038", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_038", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_038", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_038", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_038", "agent": "policy_agent", "primary_issue": "unsupported_late_claim", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_038", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_038", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_038"}
+{"timestamp": "2026-08-05T10:24:52.556510+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_038"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_039"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_039", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_039", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_039", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_039", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_039", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_039", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_039", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_039", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_039", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_039", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_039", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_039", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.574858+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_039", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.582885+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_039", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.582885+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_039", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.582885+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_039", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 30.54}
+{"timestamp": "2026-08-05T10:24:52.582885+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_039", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.582885+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_039", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.582885+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_039"}
+{"timestamp": "2026-08-05T10:24:52.582885+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_039"}
+{"timestamp": "2026-08-05T10:24:52.590172+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_040"}
+{"timestamp": "2026-08-05T10:24:52.604807+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_040", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.604807+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_040", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.604807+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_040", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.604807+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_040", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.606871+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_040", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.606871+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_040", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.606871+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_040", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.606871+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_040", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.606871+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_040", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_040", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_040", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_040", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_040", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_040", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_040", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_040", "agent": "policy_agent", "primary_issue": "late_delivery_logistics", "confidence": 1.0, "recommended_refund_brl": 75.98}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_040", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.607950+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_040", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.610958+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_040"}
+{"timestamp": "2026-08-05T10:24:52.610958+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_040"}
+{"timestamp": "2026-08-05T10:24:52.622899+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_041"}
+{"timestamp": "2026-08-05T10:24:52.622899+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_041", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.622899+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_041", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.622899+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_041", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.622899+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_041", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.622899+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_041", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.632376+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_041", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.632376+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_041", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.632376+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_041", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.632376+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_041", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.632376+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_041", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.633630+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_041", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.633630+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_041", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.633630+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_041", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.633630+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_041", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.633630+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_041", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.633630+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_041", "agent": "policy_agent", "primary_issue": "valid_split_payment", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.633630+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_041", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.633630+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_041", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.636704+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_041"}
+{"timestamp": "2026-08-05T10:24:52.636704+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_041"}
+{"timestamp": "2026-08-05T10:24:52.654860+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_042"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_042", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_042", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_042", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_042", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_042", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_042", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_042", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_042", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.656869+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_042", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.659675+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_042", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.659675+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_042", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.659675+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_042", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.659675+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_042", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.659675+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_042", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.660798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_042", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.660798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_042", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 17.6}
+{"timestamp": "2026-08-05T10:24:52.660798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_042", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.660798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_042", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.662815+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_042"}
+{"timestamp": "2026-08-05T10:24:52.662815+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_042"}
+{"timestamp": "2026-08-05T10:24:52.689539+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_043"}
+{"timestamp": "2026-08-05T10:24:52.691251+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_043", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.691251+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_043", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_043", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_043", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_043", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_043", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_043", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_043", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_043", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_043", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_043", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_043", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_043", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.693188+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_043", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.695764+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_043", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.695764+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_043", "agent": "policy_agent", "primary_issue": "unavailable_order_paid", "confidence": 0.85, "recommended_refund_brl": 18.37}
+{"timestamp": "2026-08-05T10:24:52.695764+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_043", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.695764+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_043", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.698807+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_043"}
+{"timestamp": "2026-08-05T10:24:52.700573+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_043"}
+{"timestamp": "2026-08-05T10:24:52.721320+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_044"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_044", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_044", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_044", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_044", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_044", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_044", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_044", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_044", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_044", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_044", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_044", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_044", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_044", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.724332+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_044", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.727639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_044", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.727639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_044", "agent": "policy_agent", "primary_issue": "unsupported_late_claim", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.727639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_044", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.727639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_044", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.727639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_044"}
+{"timestamp": "2026-08-05T10:24:52.727639+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_044"}
+{"timestamp": "2026-08-05T10:24:52.748224+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_045"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_045", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_045", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_045", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_045", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_045", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_045", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_045", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_045", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_045", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_045", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_045", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_045", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_045", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.750231+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_045", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.754572+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_045", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.754572+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_045", "agent": "policy_agent", "primary_issue": "unsupported_late_claim", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.754572+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_045", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.754572+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_045", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.756371+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_045"}
+{"timestamp": "2026-08-05T10:24:52.756371+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_045"}
+{"timestamp": "2026-08-05T10:24:52.775085+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_046"}
+{"timestamp": "2026-08-05T10:24:52.777629+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_046", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.778798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_046", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.778798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_046", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.778798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_046", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.778798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_046", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.778798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_046", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.778798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_046", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.778798+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_046", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.780324+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_046", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.780324+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_046", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.780324+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_046", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.780324+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_046", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.780324+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_046", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.780324+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_046", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.780324+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_046", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.783003+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_046", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 25.52}
+{"timestamp": "2026-08-05T10:24:52.783003+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_046", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.783003+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_046", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.785013+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_046"}
+{"timestamp": "2026-08-05T10:24:52.785013+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_046"}
+{"timestamp": "2026-08-05T10:24:52.802024+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_047"}
+{"timestamp": "2026-08-05T10:24:52.806994+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_047", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.806994+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_047", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_047", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_047", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_047", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_047", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_047", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_047", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_047", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_047", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_047", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_047", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_047", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.808606+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_047", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.812156+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_047", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.812156+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_047", "agent": "policy_agent", "primary_issue": "canceled_order_paid", "confidence": 1.0, "recommended_refund_brl": 79.56}
+{"timestamp": "2026-08-05T10:24:52.812156+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_047", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.812156+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_047", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.813259+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_047"}
+{"timestamp": "2026-08-05T10:24:52.813259+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_047"}
+{"timestamp": "2026-08-05T10:24:52.829412+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_048"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_048", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_048", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_048", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_048", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_048", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_048", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_048", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_048", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_048", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_048", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_048", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_048", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_048", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.832859+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_048", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.837321+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_048", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.838618+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_048", "agent": "policy_agent", "primary_issue": "late_delivery_seller", "confidence": 1.0, "recommended_refund_brl": 49.74}
+{"timestamp": "2026-08-05T10:24:52.838618+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_048", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.838618+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_048", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.840667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_048"}
+{"timestamp": "2026-08-05T10:24:52.840667+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_048"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_049"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_049", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_049", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_049", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_049", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_049", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_049", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_049", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_049", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_049", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_049", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_049", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_049", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_049", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_049", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_049", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_049", "agent": "policy_agent", "primary_issue": "valid_split_payment", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_049", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_049", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_049"}
+{"timestamp": "2026-08-05T10:24:52.852990+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_049"}
+{"timestamp": "2026-08-05T10:24:52.868195+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_start", "case_id": "EC_050"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_050", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_050", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_050", "agent": "customer_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_050", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_050", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_050", "agent": "order_product_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "case_id": "EC_050", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_050", "agent": "payment_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_050", "agent": "delivery_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_050", "from_agent": "customer_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_050", "from_agent": "order_product_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_050", "from_agent": "payment_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "case_id": "EC_050", "from_agent": "delivery_agent", "to_agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "case_id": "EC_050", "agent": "coordinator_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_start", "ticket_id": "EC_050", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "policy_decision", "ticket_id": "EC_050", "agent": "policy_agent", "primary_issue": "unsupported_late_claim", "confidence": 1.0, "recommended_refund_brl": 0.0}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "handoff", "ticket_id": "EC_050", "from_agent": "policy_agent", "to_agent": "verifier_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "agent_end", "ticket_id": "EC_050", "agent": "policy_agent"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "verify_pass", "case_id": "EC_050"}
+{"timestamp": "2026-08-05T10:24:52.884349+00:00", "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0", "event": "case_end", "case_id": "EC_050"}

@@ -1,0 +1,22 @@
+[
+  {"name":"canceled_paid","status":"canceled","paid":100,"expected":"canceled_order_paid"},
+  {"name":"canceled_paid_precedes_late","status":"canceled","paid":1,"late":true,"late_sellers":["S1"],"expected":"canceled_order_paid"},
+  {"name":"unavailable_paid","status":"unavailable","paid":90,"expected":"unavailable_order_paid"},
+  {"name":"unavailable_precedes_split","status":"unavailable","paid":90,"payments":2,"expected":"unavailable_order_paid"},
+  {"name":"late_seller","status":"delivered","late":true,"late_sellers":["S1"],"variance":24,"expected":"late_delivery_seller"},
+  {"name":"late_multiple_sellers","status":"delivered","late":true,"late_sellers":["S1","S2"],"sellers":2,"expected":"late_delivery_seller"},
+  {"name":"late_seller_no_freight","status":"delivered","late":true,"late_sellers":["S1"],"freight":null,"expected":"late_delivery_seller"},
+  {"name":"late_logistics","status":"delivered","late":true,"late_sellers":[],"variance":12,"expected":"late_delivery_logistics"},
+  {"name":"late_logistics_multi_item","status":"delivered","late":true,"items":3,"expected":"late_delivery_logistics"},
+  {"name":"valid_split","status":"delivered","payments":2,"reconciled":true,"expected":"valid_split_payment"},
+  {"name":"valid_split_repeat","status":"delivered","payments":3,"reconciled":true,"repeat":true,"expected":"valid_split_payment"},
+  {"name":"split_not_reconciled","status":"delivered","payments":2,"reconciled":false,"expected":"unsupported_late_claim"},
+  {"name":"on_time","status":"delivered","variance":-1,"expected":"unsupported_late_claim"},
+  {"name":"exactly_on_time","status":"delivered","variance":0,"expected":"unsupported_late_claim"},
+  {"name":"shipped","status":"shipped","variance":null,"expected":"unsupported_late_claim"},
+  {"name":"no_items","status":"delivered","items":0,"freight":null,"expected":"unsupported_late_claim"},
+  {"name":"not_found","status":null,"found":false,"items":0,"paid":0,"reconciled":null,"variance":null,"expected":"unsupported_late_claim"},
+  {"name":"all_secondary","status":"delivered","items":2,"sellers":2,"payments":2,"reconciled":false,"repeat":true,"categories":2,"expected":"unsupported_late_claim"},
+  {"name":"canceled_unpaid","status":"canceled","paid":0,"expected":"unsupported_late_claim"},
+  {"name":"unavailable_unpaid","status":"unavailable","paid":0,"expected":"unsupported_late_claim"}
+]

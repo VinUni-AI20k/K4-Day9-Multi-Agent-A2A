@@ -1,0 +1,25 @@
+{
+  "policy_version": "EC_POLICY_V2",
+  "framework": "langgraph",
+  "runtime": {
+    "language": "python"
+  },
+  "models": [
+    {
+      "role": "policy_rationale",
+      "model_name": "Qwen/Qwen2.5-7B-Instruct",
+      "parameter_size_b": 7.6,
+      "provider": "huggingface/auto",
+      "temperature": 0.0,
+      "max_tokens": 256,
+      "seed": 42,
+      "enabled": false
+    }
+  ],
+  "run": {
+    "run_id": "b321c8eb-a823-46d0-a908-af70e33a95e0",
+    "started_at": "2026-08-05T10:24:51.544440+00:00",
+    "finished_at": "2026-08-05T10:24:52.884349+00:00",
+    "cases_total": 50
+  }
+}
