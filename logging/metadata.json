@@ -1,0 +1,62 @@
+{
+  "cohort": "K4",
+  "starter_repo": "K4-3HQN-Multi-Agent-A2A",
+  "policy_version": "EC_POLICY_V2",
+  "framework": "custom-stategraph",
+  "framework_version": "1.0.0",
+  "runtime": {
+    "language": "python",
+    "version": "3.10.12",
+    "implementation": "CPython",
+    "os": "Linux 6.8.0-124-generic",
+    "executable": "/usr/bin/python3"
+  },
+  "models": [
+    {
+      "role": "all_agents",
+      "model_name": "gpt-4o-mini",
+      "parameter_size_b": 8.0,
+      "provider": "openai",
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 42,
+      "parameter_size_source": "third-party estimate; not published by OpenAI"
+    }
+  ],
+  "agents": [
+    "coordinator_agent",
+    "customer_agent",
+    "order_product_agent",
+    "payment_agent",
+    "delivery_agent",
+    "policy_agent",
+    "verifier_agent"
+  ],
+  "policy_flags": {
+    "use_english_category": false,
+    "affected_sellers_all": true,
+    "max_ranked_causes": 1,
+    "related_orders_sort": "purchase_asc"
+  },
+  "run": {
+    "run_id": "run_20260805_172151",
+    "started_at": "2026-08-05T10:21:51.764Z",
+    "finished_at": "2026-08-05T10:21:58.971Z",
+    "cases_total": 50,
+    "cases_passed": 50,
+    "cases_failed": 0,
+    "failed_case_ids": [],
+    "trace_lines": 1140,
+    "trace_events": {
+      "case_start": 50,
+      "datastore_load": 50,
+      "agent_start": 285,
+      "handoff": 320,
+      "agent_end": 285,
+      "policy_decision": 50,
+      "verify_pass": 50,
+      "case_end": 50
+    },
+    "duration_seconds": 7.21
+  }
+}

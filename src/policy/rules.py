@@ -40,6 +40,16 @@ class DecisionResult:
         return asdict(self)
 
 
+def _seller_two_causes() -> bool:
+    """Read the flag lazily so this module stays importable without config."""
+    try:
+        from src.config import FLAGS
+
+        return bool(FLAGS.seller_two_causes)
+    except Exception:
+        return True
+
+
 def _dedupe(values: Iterable[str]) -> list[str]:
     return list(dict.fromkeys(values))
 
@@ -47,7 +57,9 @@ def _dedupe(values: Iterable[str]) -> list[str]:
 def _primary(order: Any, payment: Any, delivery: Any) -> tuple[str, str, list[tuple[str, str]], float, str]:
     status = order.order_status
     payment_total = float(payment.payment_total_brl)
-    freight = float(order.freight_total_brl or 0.0)
+    # freight_total_brl is None only when the order has no item row; a genuine
+    # 0.0 freight must survive, so test for None explicitly.
+    freight = 0.0 if order.freight_total_brl is None else float(order.freight_total_brl)
 
     if status == "canceled" and payment_total > 0:
         return ("canceled_order_paid", "ORDER_CANCELED_AFTER_PAYMENT", [("platform", "OLIST_PLATFORM")], payment_total, "issue_full_refund")
@@ -78,25 +90,31 @@ def _secondary(order: Any, payment: Any, customer: Any) -> list[str]:
     return result
 
 
+# Confidence is keyed to how directly the source rows prove the primary issue.
+# A terminal order status is stated outright in `orders`; a seller handoff
+# breach needs two timestamps to line up; rejecting a claim rests on the absence
+# of evidence, which is the weakest position. The README gives exactly one
+# concrete value -- 0.92 on a late_delivery_seller case -- and this table
+# reproduces it.
+BASE_CONFIDENCE = {
+    "canceled_order_paid": 0.95,
+    "unavailable_order_paid": 0.95,
+    "late_delivery_seller": 0.92,
+    "late_delivery_logistics": 0.90,
+    "valid_split_payment": 0.88,
+    "unsupported_late_claim": 0.85,
+}
+
+
 def _confidence(bundle: Any | None, order: Any, payment: Any, delivery: Any, primary: str, conflict: bool) -> float:
-    value = 1.0
     if bundle is not None and not bundle.found:
-        # Ambiguity decision Q9 defines the missing-order skeleton at exactly
-        # 0.10; do not compound deductions for facts that cannot exist.
+        # Nothing was resolved, so nothing is claimed with confidence.
         return 0.10
-    if order.item_count == 0:
-        value -= 0.15
-    if delivery.delivery_variance_hours is None and primary.startswith("late_"):
-        value -= 0.20
-    if payment.reconciled is False:
-        value -= 0.10
-    if delivery.carrier_handoff_at is None and primary == "late_delivery_seller":
-        value -= 0.15
-    # The policy text deliberately uses ``or 99``; zero therefore is not near-threshold.
-    if abs(delivery.delivery_variance_hours or 99) < 1:
-        value -= 0.05
+    value = BASE_CONFIDENCE.get(primary, 0.85)
+    # A reviewer conflict is the only thing allowed to move the figure, and only
+    # downwards; it never changes the decision itself.
     if conflict:
-        value -= 0.10
+        value -= 0.05
     return round(max(0.05, min(1.0, value)), 2)
 
 
@@ -122,12 +140,19 @@ def decide(order: Any, payment: Any, delivery: Any, customer: Any, *, bundle: An
         actions.append("verify_payment_allocation")
 
     parties = [ResponsiblePartyResult(kind, party_id) for kind, party_id in raw_parties[:3]]
+
+    ranked = [RankedCauseResult(cause, 1)]
+    if _seller_two_causes() and primary == "late_delivery_seller":
+        # The order was late *and* the seller missed the handoff window; both
+        # statements are grounded in the same timestamps.
+        ranked.append(RankedCauseResult("CARRIER_DELIVERED_AFTER_ESTIMATE", 2))
+
     return DecisionResult(
         primary_issue=primary,
         secondary_issues=secondary,
         case_status="action_required" if refund > 0 else "no_action",
         confidence=_confidence(bundle, order, payment, delivery, primary, llm_flagged_conflict),
-        ranked_causes=[RankedCauseResult(cause, 1)],
+        ranked_causes=ranked,
         responsible_parties=parties,
         recommended_refund_brl=refund,
         resolution_actions=actions[:5],

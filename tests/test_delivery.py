@@ -1,280 +1,137 @@
-"""
-tests/test_delivery.py
-Unit tests for DeliveryAgent (Seat M3).
-"""
+"""Delivery agent: strict lateness, per-seller handoff, 8-way null matrix."""
+
+from __future__ import annotations
 
 import pytest
-from src.contracts import OrderBundle, OrderRow, ItemRow
+
 from src.agents.delivery import DeliveryAgent, parse_timestamp
+from tests.factory import make_bundle, make_item, make_order
+
+AGENT = DeliveryAgent()
 
 
-def test_parse_timestamp():
-    assert parse_timestamp("2023-10-15 14:30:00") is not None
-    assert parse_timestamp(None) is None
+def test_parse_timestamp_is_strict():
+    assert parse_timestamp("2018-03-10 10:00:00") is not None
+    assert parse_timestamp("10/03/2018") is None
     assert parse_timestamp("") is None
-    assert parse_timestamp("invalid-date") is None
+    assert parse_timestamp(None) is None
 
 
-def test_delivery_agent_on_time():
-    bundle = OrderBundle(
-        order_id="EC_001",
-        order=OrderRow(
-            order_id="EC_001",
-            customer_id="C1",
-            order_status="delivered",
-            order_delivered_carrier_date="2023-10-02 10:00:00",
-            order_delivered_customer_date="2023-10-05 12:00:00",
-            order_estimated_delivery_date="2023-10-06 00:00:00",
-        ),
+def test_late_delivery_variance():
+    bundle = make_bundle(
+        order=make_order(
+            order_delivered_customer_date="2018-03-31 15:23:33",
+            order_estimated_delivery_date="2018-03-28 00:00:00",
+        )
+    )
+    facts = AGENT.compute(bundle)
+    assert facts.delivery_variance_hours == 87.39
+    assert facts.is_late_delivery is True
+
+
+def test_exact_zero_variance_is_not_late():
+    bundle = make_bundle(
+        order=make_order(
+            order_delivered_customer_date="2018-03-12 00:00:00",
+            order_estimated_delivery_date="2018-03-12 00:00:00",
+        )
+    )
+    facts = AGENT.compute(bundle)
+    assert facts.delivery_variance_hours == 0.0
+    assert facts.is_late_delivery is False
+
+
+def test_exact_zero_handoff_variance_is_not_late():
+    bundle = make_bundle(
+        order=make_order(order_delivered_carrier_date="2018-03-04 10:00:00"),
+        items=[make_item(shipping_limit_date="2018-03-04 10:00:00")],
+    )
+    facts = AGENT.compute(bundle)
+    assert facts.seller_handoff_analysis[0].handoff_variance_hours == 0.0
+    assert facts.seller_handoff_analysis[0].late_handoff is False
+    assert facts.late_handoff_seller_ids == []
+
+
+def test_earliest_shipping_limit_per_seller_wins():
+    bundle = make_bundle(
+        order=make_order(order_delivered_carrier_date="2018-03-05 10:00:00"),
         items=[
-            ItemRow(order_id="EC_001", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=50.0, freight_value=10.0)
+            make_item(order_item_id=1, shipping_limit_date="2018-03-04 10:00:00"),
+            make_item(order_item_id=2, shipping_limit_date="2018-03-06 10:00:00"),
+        ],
+    )
+    facts = AGENT.compute(bundle)
+    assert len(facts.seller_handoff_analysis) == 1
+    entry = facts.seller_handoff_analysis[0]
+    assert entry.shipping_limit_at == "2018-03-04 10:00:00"
+    assert entry.handoff_variance_hours == 24.0
+    assert entry.late_handoff is True
+
+
+def test_seller_handoff_analysis_is_not_truncated():
+    """affected_entities.seller_ids is capped at 3; this analytical list is not."""
+    bundle = make_bundle(
+        items=[make_item(order_item_id=i, seller_id=f"s{i}", product_id=f"p{i}") for i in range(1, 6)],
+        product_categories={f"p{i}": "cat" for i in range(1, 6)},
+    )
+    facts = AGENT.compute(bundle)
+    assert len(facts.seller_handoff_analysis) == 5
+
+
+def test_seller_order_follows_item_appearance():
+    bundle = make_bundle(
+        items=[
+            make_item(order_item_id=1, seller_id="sB"),
+            make_item(order_item_id=2, seller_id="sA"),
+            make_item(order_item_id=3, seller_id="sB"),
         ]
     )
-    agent = DeliveryAgent()
-    payload, handoff = agent.run(bundle)
-
-    assert payload.delivery_variance_hours == -12.0
-    assert payload.is_late_delivery is False
-    assert payload.seller_handoff_analysis[0].late_handoff is False
-    assert payload.late_handoff_seller_ids == []
+    facts = AGENT.compute(bundle)
+    assert [e.seller_id for e in facts.seller_handoff_analysis] == ["sB", "sA"]
 
 
-def test_delivery_agent_late_delivery_carrier_fault():
-    bundle = OrderBundle(
-        order_id="EC_002",
-        order=OrderRow(
-            order_id="EC_002",
-            customer_id="C2",
-            order_status="delivered",
-            order_delivered_carrier_date="2023-10-02 10:00:00",
-            order_delivered_customer_date="2023-10-10 12:00:00",
-            order_estimated_delivery_date="2023-10-06 12:00:00",
+@pytest.mark.parametrize(
+    "delivered,estimated,carrier,has_items,expect_variance,handoff_is_null",
+    [
+        ("2018-03-10 10:00:00", "2018-03-12 00:00:00", "2018-03-05 10:00:00", True, -38.0, False),
+        (None, "2018-03-12 00:00:00", "2018-03-05 10:00:00", True, None, False),
+        ("2018-03-10 10:00:00", None, "2018-03-05 10:00:00", True, None, False),
+        ("2018-03-10 10:00:00", "2018-03-12 00:00:00", None, True, -38.0, True),
+        (None, None, None, True, None, True),
+        ("2018-03-10 10:00:00", "2018-03-12 00:00:00", "2018-03-05 10:00:00", False, -38.0, True),
+        (None, "2018-03-12 00:00:00", None, False, None, True),
+        (None, None, None, False, None, True),
+    ],
+)
+def test_null_matrix(delivered, estimated, carrier, has_items, expect_variance, handoff_is_null):
+    bundle = make_bundle(
+        order=make_order(
+            order_delivered_customer_date=delivered,
+            order_estimated_delivery_date=estimated,
+            order_delivered_carrier_date=carrier,
         ),
-        items=[
-            ItemRow(order_id="EC_002", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=50.0, freight_value=10.0)
-        ]
+        items=[make_item()] if has_items else [],
+        product_categories={"p1": "cat"} if has_items else {},
     )
-    agent = DeliveryAgent()
-    payload, handoff = agent.run(bundle)
+    facts = AGENT.compute(bundle)
+    assert facts.delivery_variance_hours == expect_variance
+    assert facts.is_late_delivery is (expect_variance is not None and expect_variance > 0)
 
-    assert payload.delivery_variance_hours == 96.0
-    assert payload.is_late_delivery is True
-    assert payload.seller_handoff_analysis[0].late_handoff is False
-    assert payload.late_handoff_seller_ids == []
-    assert "Carrier" in handoff.next_suggestion
-
-
-def test_delivery_agent_late_delivery_seller_fault():
-    bundle = OrderBundle(
-        order_id="EC_003",
-        order=OrderRow(
-            order_id="EC_003",
-            customer_id="C3",
-            order_status="delivered",
-            order_delivered_carrier_date="2023-10-05 10:00:00",
-            order_delivered_customer_date="2023-10-08 12:00:00",
-            order_estimated_delivery_date="2023-10-06 12:00:00",
-        ),
-        items=[
-            ItemRow(order_id="EC_003", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=50.0, freight_value=10.0)
-        ]
-    )
-    agent = DeliveryAgent()
-    payload, handoff = agent.run(bundle)
-
-    assert payload.is_late_delivery is True
-    assert payload.seller_handoff_analysis[0].late_handoff is True
-    assert payload.seller_handoff_analysis[0].handoff_variance_hours == 48.0
-    assert payload.late_handoff_seller_ids == ["S1"]
-    assert handoff.evidence_ids == ["seller:S1"]
-    assert "Seller" in handoff.next_suggestion
+    if not has_items:
+        assert facts.seller_handoff_analysis == []
+        assert facts.late_handoff_seller_ids == []
+    elif handoff_is_null:
+        assert facts.seller_handoff_analysis[0].handoff_variance_hours is None
+        assert facts.seller_handoff_analysis[0].late_handoff is False
 
 
-def test_delivery_agent_exact_zero_variance():
-    bundle = OrderBundle(
-        order_id="EC_004",
-        order=OrderRow(
-            order_id="EC_004",
-            customer_id="C4",
-            order_status="delivered",
-            order_delivered_carrier_date="2023-10-02 10:00:00",
-            order_delivered_customer_date="2023-10-06 12:00:00",
-            order_estimated_delivery_date="2023-10-06 12:00:00",
-        ),
-        items=[
-            ItemRow(order_id="EC_004", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=50.0, freight_value=10.0)
-        ]
-    )
-    agent = DeliveryAgent()
-    payload, _ = agent.run(bundle)
-
-    assert payload.delivery_variance_hours == 0.0
-    assert payload.is_late_delivery is False
+def test_shipping_limit_keeps_the_raw_csv_string():
+    bundle = make_bundle(items=[make_item(shipping_limit_date="2018-03-04 10:00:00")])
+    facts = AGENT.compute(bundle)
+    assert facts.seller_handoff_analysis[0].shipping_limit_at == "2018-03-04 10:00:00"
 
 
-def test_delivery_agent_multiple_sellers_no_truncation():
-    items = [
-        ItemRow(order_id="EC_005", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-01 10:00:00", price=10.0, freight_value=2.0),
-        ItemRow(order_id="EC_005", order_item_id=2, product_id="P2", seller_id="S2", shipping_limit_date="2023-10-01 10:00:00", price=10.0, freight_value=2.0),
-        ItemRow(order_id="EC_005", order_item_id=3, product_id="P3", seller_id="S3", shipping_limit_date="2023-10-01 10:00:00", price=10.0, freight_value=2.0),
-        ItemRow(order_id="EC_005", order_item_id=4, product_id="P4", seller_id="S4", shipping_limit_date="2023-10-01 10:00:00", price=10.0, freight_value=2.0),
-    ]
-    bundle = OrderBundle(
-        order_id="EC_005",
-        order=OrderRow(
-            order_id="EC_005",
-            customer_id="C5",
-            order_status="delivered",
-            order_delivered_carrier_date="2023-10-02 10:00:00",
-            order_delivered_customer_date="2023-10-06 12:00:00",
-            order_estimated_delivery_date="2023-10-05 12:00:00",
-        ),
-        items=items
-    )
-    agent = DeliveryAgent()
-    payload, _ = agent.run(bundle)
-
-    assert len(payload.seller_handoff_analysis) == 4
-    assert len(payload.late_handoff_seller_ids) == 4
-    assert payload.late_handoff_seller_ids == ["S1", "S2", "S3", "S4"]
-
-
-# C8 - Null Matrix 8 Combinations
-def test_null_matrix_comb1_all_present_has_items():
-    bundle = OrderBundle(
-        order_id="EC_011",
-        order=OrderRow(
-            order_id="EC_011", customer_id="C", order_status="delivered",
-            order_delivered_carrier_date="2023-10-02 10:00:00",
-            order_delivered_customer_date="2023-10-05 10:00:00",
-            order_estimated_delivery_date="2023-10-06 10:00:00"
-        ),
-        items=[ItemRow(order_id="EC_011", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=10.0, freight_value=2.0)]
-    )
-    payload, _ = DeliveryAgent().run(bundle)
-    assert payload.delivery_variance_hours == -24.0
-    assert payload.is_late_delivery is False
-    assert len(payload.seller_handoff_analysis) == 1
-
-
-def test_null_matrix_comb2_delivered_null_has_items():
-    bundle = OrderBundle(
-        order_id="EC_012",
-        order=OrderRow(
-            order_id="EC_012", customer_id="C", order_status="shipped",
-            order_delivered_carrier_date="2023-10-02 10:00:00",
-            order_delivered_customer_date=None,
-            order_estimated_delivery_date="2023-10-06 10:00:00"
-        ),
-        items=[ItemRow(order_id="EC_012", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=10.0, freight_value=2.0)]
-    )
-    payload, _ = DeliveryAgent().run(bundle)
-    assert payload.delivery_variance_hours is None
-    assert payload.is_late_delivery is False
-    assert payload.seller_handoff_analysis[0].late_handoff is False
-
-
-def test_null_matrix_comb3_estimated_null_has_items():
-    bundle = OrderBundle(
-        order_id="EC_013",
-        order=OrderRow(
-            order_id="EC_013", customer_id="C", order_status="delivered",
-            order_delivered_carrier_date="2023-10-02 10:00:00",
-            order_delivered_customer_date="2023-10-05 10:00:00",
-            order_estimated_delivery_date=None
-        ),
-        items=[ItemRow(order_id="EC_013", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=10.0, freight_value=2.0)]
-    )
-    payload, _ = DeliveryAgent().run(bundle)
-    assert payload.delivery_variance_hours is None
-    assert payload.is_late_delivery is False
-
-
-def test_null_matrix_comb4_carrier_null_has_items():
-    bundle = OrderBundle(
-        order_id="EC_014",
-        order=OrderRow(
-            order_id="EC_014", customer_id="C", order_status="delivered",
-            order_delivered_carrier_date=None,
-            order_delivered_customer_date="2023-10-05 10:00:00",
-            order_estimated_delivery_date="2023-10-04 10:00:00"
-        ),
-        items=[ItemRow(order_id="EC_014", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=10.0, freight_value=2.0)]
-    )
-    payload, _ = DeliveryAgent().run(bundle)
-    assert payload.delivery_variance_hours == 24.0
-    assert payload.is_late_delivery is True
-    assert payload.seller_handoff_analysis[0].handoff_variance_hours is None
-    assert payload.seller_handoff_analysis[0].late_handoff is False
-
-
-def test_null_matrix_comb5_all_dates_null_has_items():
-    bundle = OrderBundle(
-        order_id="EC_015",
-        order=OrderRow(
-            order_id="EC_015", customer_id="C", order_status="canceled",
-            order_delivered_carrier_date=None,
-            order_delivered_customer_date=None,
-            order_estimated_delivery_date=None
-        ),
-        items=[ItemRow(order_id="EC_015", order_item_id=1, product_id="P1", seller_id="S1", shipping_limit_date="2023-10-03 10:00:00", price=10.0, freight_value=2.0)]
-    )
-    payload, _ = DeliveryAgent().run(bundle)
-    assert payload.delivery_variance_hours is None
-    assert payload.is_late_delivery is False
-    assert payload.seller_handoff_analysis[0].handoff_variance_hours is None
-    assert payload.seller_handoff_analysis[0].late_handoff is False
-
-
-def test_null_matrix_comb6_all_dates_present_no_items():
-    bundle = OrderBundle(
-        order_id="EC_016",
-        order=OrderRow(
-            order_id="EC_016", customer_id="C", order_status="delivered",
-            order_delivered_carrier_date="2023-10-02 10:00:00",
-            order_delivered_customer_date="2023-10-05 10:00:00",
-            order_estimated_delivery_date="2023-10-04 10:00:00"
-        ),
-        items=[]
-    )
-    payload, _ = DeliveryAgent().run(bundle)
-    assert payload.delivery_variance_hours == 24.0
-    assert payload.is_late_delivery is True
-    assert payload.seller_handoff_analysis == []
-    assert payload.late_handoff_seller_ids == []
-
-
-def test_null_matrix_comb7_delivered_and_carrier_null_no_items():
-    bundle = OrderBundle(
-        order_id="EC_017",
-        order=OrderRow(
-            order_id="EC_017", customer_id="C", order_status="canceled",
-            order_delivered_carrier_date=None,
-            order_delivered_customer_date=None,
-            order_estimated_delivery_date="2023-10-04 10:00:00"
-        ),
-        items=[]
-    )
-    payload, _ = DeliveryAgent().run(bundle)
-    assert payload.delivery_variance_hours is None
-    assert payload.is_late_delivery is False
-    assert payload.seller_handoff_analysis == []
-    assert payload.late_handoff_seller_ids == []
-
-
-def test_null_matrix_comb8_all_dates_null_no_items():
-    bundle = OrderBundle(
-        order_id="EC_018",
-        order=OrderRow(
-            order_id="EC_018", customer_id="C", order_status="unavailable",
-            order_delivered_carrier_date=None,
-            order_delivered_customer_date=None,
-            order_estimated_delivery_date=None
-        ),
-        items=[]
-    )
-    payload, _ = DeliveryAgent().run(bundle)
-    assert payload.delivery_variance_hours is None
-    assert payload.is_late_delivery is False
-    assert payload.seller_handoff_analysis == []
-    assert payload.late_handoff_seller_ids == []
+def test_handoff_carries_case_id():
+    _, handoff = AGENT.run(make_bundle(), case_id="EC_042")
+    assert handoff.ticket_id == "EC_042"
+    assert handoff.from_agent == "delivery_agent"

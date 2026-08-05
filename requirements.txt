@@ -1,0 +1,5 @@
+pydantic>=2.6,<3
+pytest>=8.0
+
+# Optional: the graph runs on a built-in equivalent executor when absent.
+# langgraph>=0.2,<1
