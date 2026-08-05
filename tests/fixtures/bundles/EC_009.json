@@ -1,0 +1,76 @@
+{
+  "order_id": "6683aa4f73f7869ec65ebeeef53f700b",
+  "found": true,
+  "order": {
+    "order_id": "6683aa4f73f7869ec65ebeeef53f700b",
+    "customer_id": "44d53248bdd39a477bcf6278e73a2844",
+    "order_status": "canceled",
+    "order_purchase_timestamp": "2017-04-26 22:38:50",
+    "order_approved_at": "2017-04-27 01:15:17",
+    "order_delivered_carrier_date": null,
+    "order_delivered_customer_date": null,
+    "order_estimated_delivery_date": "2017-05-29 00:00:00"
+  },
+  "customer_id": "44d53248bdd39a477bcf6278e73a2844",
+  "customer_unique_id": "7e2ae24e734d02f10866ccab9c7ad0c8",
+  "items": [
+    {
+      "order_id": "6683aa4f73f7869ec65ebeeef53f700b",
+      "order_item_id": 1,
+      "product_id": "c3a52053718435a35e070b991ff546ec",
+      "seller_id": "4e8dacf3d38f281ae26c3e0321d92d88",
+      "shipping_limit_date": "2017-05-09 01:15:17",
+      "price": 17.9,
+      "freight_value": 10.96
+    },
+    {
+      "order_id": "6683aa4f73f7869ec65ebeeef53f700b",
+      "order_item_id": 2,
+      "product_id": "c3a52053718435a35e070b991ff546ec",
+      "seller_id": "4e8dacf3d38f281ae26c3e0321d92d88",
+      "shipping_limit_date": "2017-05-09 01:15:17",
+      "price": 17.9,
+      "freight_value": 10.96
+    },
+    {
+      "order_id": "6683aa4f73f7869ec65ebeeef53f700b",
+      "order_item_id": 3,
+      "product_id": "c3a52053718435a35e070b991ff546ec",
+      "seller_id": "4e8dacf3d38f281ae26c3e0321d92d88",
+      "shipping_limit_date": "2017-05-09 01:15:17",
+      "price": 17.9,
+      "freight_value": 10.96
+    },
+    {
+      "order_id": "6683aa4f73f7869ec65ebeeef53f700b",
+      "order_item_id": 4,
+      "product_id": "c3a52053718435a35e070b991ff546ec",
+      "seller_id": "4e8dacf3d38f281ae26c3e0321d92d88",
+      "shipping_limit_date": "2017-05-09 01:15:17",
+      "price": 17.9,
+      "freight_value": 10.96
+    },
+    {
+      "order_id": "6683aa4f73f7869ec65ebeeef53f700b",
+      "order_item_id": 5,
+      "product_id": "c3a52053718435a35e070b991ff546ec",
+      "seller_id": "4e8dacf3d38f281ae26c3e0321d92d88",
+      "shipping_limit_date": "2017-05-09 01:15:17",
+      "price": 17.9,
+      "freight_value": 10.96
+    }
+  ],
+  "payments": [
+    {
+      "order_id": "6683aa4f73f7869ec65ebeeef53f700b",
+      "payment_sequential": 1,
+      "payment_type": "credit_card",
+      "payment_installments": 2,
+      "payment_value": 144.3
+    }
+  ],
+  "product_categories": {
+    "c3a52053718435a35e070b991ff546ec": "housewares"
+  },
+  "sibling_order_ids": []
+}

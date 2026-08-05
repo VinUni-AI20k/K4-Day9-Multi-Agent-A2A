@@ -1,0 +1,57 @@
+{
+  "order_id": "23c312ca9f0242a48a95e5643bee2645",
+  "found": true,
+  "order": {
+    "order_id": "23c312ca9f0242a48a95e5643bee2645",
+    "customer_id": "570045158cad692d4451429defac5f56",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-05-04 14:21:11",
+    "order_approved_at": "2018-05-04 14:30:41",
+    "order_delivered_carrier_date": "2018-05-07 14:31:00",
+    "order_delivered_customer_date": "2018-05-21 22:16:02",
+    "order_estimated_delivery_date": "2018-05-25 00:00:00"
+  },
+  "customer_id": "570045158cad692d4451429defac5f56",
+  "customer_unique_id": "fd16ef833c280c8e679d5025535a32e7",
+  "items": [
+    {
+      "order_id": "23c312ca9f0242a48a95e5643bee2645",
+      "order_item_id": 1,
+      "product_id": "6ab41d7f15e7af9d6c7cd912055acc1a",
+      "seller_id": "6b3bd31ad8fcda4b2635ec9f3ff2ecdf",
+      "shipping_limit_date": "2018-05-10 14:30:36",
+      "price": 105.9,
+      "freight_value": 33.67
+    },
+    {
+      "order_id": "23c312ca9f0242a48a95e5643bee2645",
+      "order_item_id": 2,
+      "product_id": "c1c1d3afbe6a5ab7a534f7ea20e09b8e",
+      "seller_id": "c32fc744b9160ac853450488e3cfea93",
+      "shipping_limit_date": "2018-05-10 14:30:36",
+      "price": 29.9,
+      "freight_value": 1.26
+    }
+  ],
+  "payments": [
+    {
+      "order_id": "23c312ca9f0242a48a95e5643bee2645",
+      "payment_sequential": 1,
+      "payment_type": "credit_card",
+      "payment_installments": 1,
+      "payment_value": 20.73
+    },
+    {
+      "order_id": "23c312ca9f0242a48a95e5643bee2645",
+      "payment_sequential": 2,
+      "payment_type": "voucher",
+      "payment_installments": 1,
+      "payment_value": 150.0
+    }
+  ],
+  "product_categories": {
+    "6ab41d7f15e7af9d6c7cd912055acc1a": "sports_leisure",
+    "c1c1d3afbe6a5ab7a534f7ea20e09b8e": "sports_leisure"
+  },
+  "sibling_order_ids": []
+}

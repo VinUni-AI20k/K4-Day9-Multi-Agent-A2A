@@ -1,0 +1,20 @@
+# Environment
+.env
+*.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# IDEs
+.vscode/
+.idea/
+.ds_store
+.DS_Store
+
+# Output & Logs
+output/*.json
+!output/.gitkeep
+logging/*.jsonl
+logging/metadata.json
+submission.zip

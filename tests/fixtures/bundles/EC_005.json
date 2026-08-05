@@ -1,0 +1,50 @@
+{
+  "order_id": "3a20bcc250e5404ca717dfa90e8a9c05",
+  "found": true,
+  "order": {
+    "order_id": "3a20bcc250e5404ca717dfa90e8a9c05",
+    "customer_id": "9fa6244400a4503b42cde3c30b3d268e",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-11-20 13:26:25",
+    "order_approved_at": "2017-11-20 13:37:25",
+    "order_delivered_carrier_date": "2017-11-22 00:52:52",
+    "order_delivered_customer_date": "2017-12-11 22:24:54",
+    "order_estimated_delivery_date": "2017-12-07 00:00:00"
+  },
+  "customer_id": "9fa6244400a4503b42cde3c30b3d268e",
+  "customer_unique_id": "e779db0c222c66daea0527e24c4a05e1",
+  "items": [
+    {
+      "order_id": "3a20bcc250e5404ca717dfa90e8a9c05",
+      "order_item_id": 1,
+      "product_id": "5b2b72f58d212a6e4733884ef0ece564",
+      "seller_id": "dc4a0fc896dc34b0d5bfec8438291c80",
+      "shipping_limit_date": "2017-11-24 13:37:25",
+      "price": 233.35,
+      "freight_value": 16.37
+    },
+    {
+      "order_id": "3a20bcc250e5404ca717dfa90e8a9c05",
+      "order_item_id": 2,
+      "product_id": "c686d4fd1e845efd1b98db8220f0af3b",
+      "seller_id": "8160255418d5aaa7dbdc9f4c64ebda44",
+      "shipping_limit_date": "2017-11-24 13:37:25",
+      "price": 198.9,
+      "freight_value": 16.38
+    }
+  ],
+  "payments": [
+    {
+      "order_id": "3a20bcc250e5404ca717dfa90e8a9c05",
+      "payment_sequential": 1,
+      "payment_type": "credit_card",
+      "payment_installments": 3,
+      "payment_value": 465.0
+    }
+  ],
+  "product_categories": {
+    "5b2b72f58d212a6e4733884ef0ece564": "bed_bath_table",
+    "c686d4fd1e845efd1b98db8220f0af3b": "bed_bath_table"
+  },
+  "sibling_order_ids": []
+}

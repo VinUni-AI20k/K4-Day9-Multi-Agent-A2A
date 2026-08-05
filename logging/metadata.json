@@ -1,0 +1,17 @@
+{
+  "repo_name": "K4-3HQN-Multi-Agent-A2A",
+  "commit_hash": "152b476e64680d1d8178c0c22a0b4312350cfd17",
+  "timestamp": "2026-08-05T08:38:37.817172+00:00",
+  "model_name": "gpt-4o-mini",
+  "parameter_size": "<=10B",
+  "framework": "LangGraph + Pydantic v2",
+  "runtime": "Python 3.11/3.12",
+  "policy_version": "EC_POLICY_V2",
+  "system_design_version": "v1.0",
+  "seats": {
+    "M1": "Platform & Runtime",
+    "M2": "Evidence I + Verifier",
+    "M3": "Evidence II (Math)",
+    "M4": "Policy Engine"
+  }
+}
