@@ -248,9 +248,10 @@ def _validate_zip(zip_path):
         raise SubmissionValidationError("{} is missing".format(zip_path.name))
     with zipfile.ZipFile(str(zip_path), "r") as archive:
         names = archive.namelist()
-        if names != list(EXPECTED_FILENAMES):
+        expected_zip_paths = ["output/{}".format(f) for f in EXPECTED_FILENAMES]
+        if names != expected_zip_paths:
             raise SubmissionValidationError(
-                "ZIP must contain exactly EC_001.json..EC_050.json at its root"
+                "ZIP must contain exactly output/EC_001.json..output/EC_050.json"
             )
         for name in names:
             json.loads(archive.read(name).decode("utf-8"))

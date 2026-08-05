@@ -17,7 +17,7 @@ def main():
     ) as archive:
         for case_id in CASE_IDS:
             filename = "{}.json".format(case_id)
-            archive.write(str(OUTPUT_DIR / filename), arcname=filename)
+            archive.write(str(OUTPUT_DIR / filename), arcname="output/{}".format(filename))
 
     os.replace(str(temporary), str(destination))
     validate_submission(require_zip=True)
