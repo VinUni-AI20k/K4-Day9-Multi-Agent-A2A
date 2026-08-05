@@ -105,15 +105,58 @@ class VerifierAgent:
             errors += self._g10_recompute(payload, bundle)
         errors += self._g11_handoffs(case_id, handoffs or [])
 
+        # A model supplies an independent semantic opinion after the hard gates.
+        # Its findings are advisory: only reproducible G1-G11 errors may block a
+        # case or mutate the submitted JSON.
+        review = self._semantic_review(case_id, payload, bundle, handoffs or [], errors)
+
         event = "verify_fail" if errors else "verify_pass"
         self.trace.emit(
             event,
             case_id=case_id,
             from_agent=self.name,
             missing_or_conflicting=errors or None,
-            facts={"gate_errors": len(errors)},
+            facts={
+                "gate_errors": len(errors),
+                "semantic_agree": review.agree,
+                "semantic_checks": review.checks_run,
+                "semantic_note": review.note or None,
+            },
+            advisory_conflicts=review.conflicts or None,
+            backend=review.backend,
+            tokens_in=review.tokens_in or None,
+            tokens_out=review.tokens_out or None,
         )
         return errors
+
+    def _semantic_review(
+        self, case_id: str, payload: dict, bundle: Any, handoffs: list, hard_gate_errors: list[str]
+    ) -> Any:
+        from src.llm import ReviewResult
+
+        if self.llm is None:
+            return ReviewResult(backend="disabled")
+        try:
+            return self.llm.review(
+                agent=self.name,
+                question="Kiểm tra ngữ nghĩa liên miền và độ đầy đủ của phương án xử lý.",
+                facts=payload,
+                raw={
+                    "order_id": bundle.order_id,
+                    "order_found": bundle.found,
+                    "deterministic_verification": "G1-G11 completed",
+                    "hard_gate_errors": hard_gate_errors,
+                    "handoffs": [
+                        handoff.model_dump() if hasattr(handoff, "model_dump") else dict(handoff)
+                        for handoff in handoffs
+                    ],
+                },
+            )
+        except Exception as exc:
+            if getattr(self.llm, "require_remote", False):
+                raise
+            self.trace.emit("error", case_id=case_id, from_agent=self.name, error=str(exc)[:200])
+            return ReviewResult(backend="error")
 
     @staticmethod
     def _has_structure(payload: dict) -> bool:

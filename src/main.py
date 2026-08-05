@@ -10,9 +10,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
+from src.agentic import AgenticCoordinator
 from src.config import INPUT_DIR, METADATA_PATH, OUTPUT_DIR, TRACE_PATH, metadata_block
 from src.datastore import get_store, summary
 from src.graph import Coordinator
@@ -37,7 +39,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--resume", action="store_true", help="skip cases that already have output")
     parser.add_argument("--workers", type=int, default=1, help="parallel cases (1 keeps the trace ordered)")
     parser.add_argument("--no-llm", action="store_true", help="disable the reviewer channel")
+    parser.add_argument(
+        "--agentic",
+        action="store_true",
+        help="LLM planner controls every step and may retry/replan dynamically",
+    )
+    parser.add_argument(
+        "--require-remote",
+        action="store_true",
+        help="fail instead of using any offline/canned agent fallback",
+    )
     args = parser.parse_args(argv)
+
+    if args.workers < 1:
+        parser.error("--workers must be at least 1")
+    if args.agentic and args.no_llm:
+        parser.error("--agentic cannot be combined with --no-llm")
 
     if not args.all and not args.case:
         parser.error("choose --all or --case EC_001")
@@ -61,17 +78,24 @@ def main(argv: list[str] | None = None) -> int:
     store = get_store()
     print(f"datastore: {summary(store)}")
 
-    llm = LLMClient(enabled=not args.no_llm)
+    llm = LLMClient(
+        enabled=not args.no_llm,
+        require_remote=True if args.agentic else (args.require_remote or None),
+    )
     print(f"reviewer backend: {llm.backend} · model: {llm.model} · api key: {'set' if llm.api_key else 'missing'}")
 
     failed: list[str] = []
     with TraceWriter(run_id, TRACE_PATH) as trace:
-        coordinator = Coordinator(store=store, llm=llm, trace=trace)
-        for index, case in enumerate(cases, start=1):
+        coordinator = (
+            AgenticCoordinator(store=store, llm=llm, trace=trace)
+            if args.agentic
+            else Coordinator(store=store, llm=llm, trace=trace)
+        )
+        for index, (case, payload, errors, exc) in enumerate(
+            _run_cases(coordinator, cases, args.workers), start=1
+        ):
             case_id = case["case_id"]
-            try:
-                payload, errors = coordinator.run_case(case)
-            except Exception as exc:
+            if exc is not None:
                 trace.emit("error", case_id=case_id, error=str(exc)[:500])
                 print(f"[{index:>2}/{len(cases)}] {case_id}  ERROR  {exc}")
                 failed.append(case_id)
@@ -109,6 +133,12 @@ def main(argv: list[str] | None = None) -> int:
                     "trace_lines": trace_lines,
                     "trace_events": trace_counts,
                     "duration_seconds": round((datetime.now() - wall_start).total_seconds(), 2),
+                    "llm_backend_selected": llm.backend,
+                    "llm_remote_calls": llm.remote_calls,
+                    "llm_fallback_calls": llm.fallback_calls,
+                    "llm_breaker_open": llm.breaker_open,
+                    "llm_require_remote": llm.require_remote,
+                    "execution_mode": "llm_planner" if args.agentic else "fixed_graph",
                 },
             ),
             ensure_ascii=False,
@@ -127,6 +157,27 @@ def main(argv: list[str] | None = None) -> int:
     if failed:
         print(f"failed: {failed}")
     return 1 if failed else 0
+
+
+def _run_cases(coordinator: Coordinator, cases: list[dict], workers: int):
+    """Run cases concurrently while yielding results in stable input order."""
+    if workers == 1:
+        for case in cases:
+            try:
+                payload, errors = coordinator.run_case(case)
+                yield case, payload, errors, None
+            except Exception as exc:
+                yield case, None, None, exc
+        return
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(coordinator.run_case, case) for case in cases]
+        for case, future in zip(cases, futures):
+            try:
+                payload, errors = future.result()
+                yield case, payload, errors, None
+            except Exception as exc:
+                yield case, None, None, exc
 
 
 if __name__ == "__main__":

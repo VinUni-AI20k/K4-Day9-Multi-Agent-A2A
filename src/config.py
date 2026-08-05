@@ -78,7 +78,7 @@ def api_key() -> str:
 
 TEMPERATURE = 0.0
 SEED = 42
-MAX_TOKENS = 1024
+MAX_TOKENS = 2048
 LLM_TIMEOUT_S = 60.0
 LLM_MAX_RETRIES = 3
 
@@ -101,10 +101,6 @@ class PolicyFlags:
     affected_sellers_all: bool = True
     # Q3 - ranked_causes is 1:1 with primary_issue by default.
     max_ranked_causes: int = 1
-    # A late_delivery_seller order was also delivered after the estimate, so
-    # CARRIER_DELIVERED_AFTER_ESTIMATE holds as a rank-2 cause. Submitting this
-    # scored 79.13 against 78.73 for the single-cause build, so it stays on.
-    seller_two_causes: bool = True
     # Q10 - related_order_ids ordered by order_purchase_timestamp ASC.
     related_orders_sort: str = "purchase_asc"
 
@@ -139,6 +135,7 @@ MAX_REPAIR_ROUNDS = 2
 FAN_OUT_WORKERS = 4
 CASE_WORKERS = 4
 ENABLE_LLM_REVIEW = os.getenv("EC_ENABLE_LLM_REVIEW", "1") == "1"
+REQUIRE_REMOTE_LLM = os.getenv("EC_REQUIRE_REMOTE_LLM", "0") == "1"
 ENABLE_NEGOTIATION = os.getenv("EC_ENABLE_NEGOTIATION", "1") == "1"
 
 CSV_FILES: dict[str, str] = {

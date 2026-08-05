@@ -92,24 +92,13 @@ def test_valid_split_excludes_payment_allocation():
     assert "verify_payment_allocation" not in result.resolution_actions
 
 
-def test_ranked_causes_are_one_per_issue_except_seller_lateness():
-    """Only late_delivery_seller carries a second, equally grounded cause.
-
-    A seller-late order is both "handed over after the limit" and "delivered
-    after the estimate"; every other issue maps 1:1 onto its code.
-    """
+def test_ranked_causes_are_one_per_primary_issue():
+    """Avoid false-positive causes: every primary maps to one rank-1 code."""
     for case in CASES:
         o, p, d, c, b = objects(case)
         result = decide(o, p, d, c, bundle=b)
-        if result.primary_issue == "late_delivery_seller":
-            assert [rc.cause_code for rc in result.ranked_causes] == [
-                "SELLER_HANDOFF_AFTER_LIMIT",
-                "CARRIER_DELIVERED_AFTER_ESTIMATE",
-            ]
-            assert [rc.rank for rc in result.ranked_causes] == [1, 2]
-        else:
-            assert len(result.ranked_causes) == 1
-            assert result.ranked_causes[0].rank == 1
+        assert len(result.ranked_causes) == 1
+        assert result.ranked_causes[0].rank == 1
 
 
 def test_evidence_policy_id_uses_the_rank_one_cause():
@@ -192,6 +181,20 @@ def test_clean_case_needs_no_negotiation():
     assert detect_clarifications(o, p, d) == []
 
 
+def test_domain_reviewer_conflict_routes_back_to_owning_agent():
+    o, p, d, _, _ = objects({"status": "delivered"})
+    handoff = NS(
+        from_agent="order_product_agent",
+        missing_or_conflicting=["category_names"],
+    )
+    requests = detect_clarifications(o, p, d, [handoff])
+    assert any(
+        request.target == "order_product_agent"
+        and request.reason == "order_product_agent_review_conflict"
+        for request in requests
+    )
+
+
 # ---------------------------------------------------------------------------
 # Agent wrapper
 # ---------------------------------------------------------------------------
@@ -235,8 +238,8 @@ def test_reviewer_cannot_change_the_decision():
     assert decision.primary_issue == "canceled_order_paid"
     assert decision.recommended_refund_brl == 25
     assert handoff.missing_or_conflicting == ["status conflict"]
-    # Conflict costs confidence but never changes the outcome.
-    assert decision.confidence == 0.90
+    # Advisory model conflicts cannot change any submitted value.
+    assert decision.confidence == 0.95
 
 
 def test_no_conflict_keeps_the_base_confidence():

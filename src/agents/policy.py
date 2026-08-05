@@ -11,20 +11,18 @@ cannot do on its own:
    domain agent and waits for its answer before locking the decision.  Those
    round-two envelopes are what make the trace a real A2A log.
 
-2. **Review.**  A model is shown the facts and the locked decision and may
-   raise conflicts.  Conflicts are recorded and cost confidence; they never
-   change the primary issue, the refund or the actions.
+2. **Review.** A model is shown the facts and the locked decision and may raise
+   advisory conflicts. It writes the explanation and trace but cannot change
+   any submitted field, including confidence.
 """
 
 from __future__ import annotations
 
-import json
 from dataclasses import replace
-from pathlib import Path
 from typing import Any
 
-from src.config import PROMPT_DIR
 from src.contracts import Handoff, PolicyDecision, RankedCause, ResponsibleParty
+from src.llm import ReviewResult
 from src.policy.rules import DecisionResult, build_evidence_ids, decide
 from src.trace import NullTrace
 
@@ -40,7 +38,9 @@ class ClarificationRequest:
         self.reason = reason
 
 
-def detect_clarifications(order_facts: Any, payment: Any, delivery: Any) -> list[ClarificationRequest]:
+def detect_clarifications(
+    order_facts: Any, payment: Any, delivery: Any, domain_handoffs: list[Handoff] | None = None
+) -> list[ClarificationRequest]:
     """Find genuine cross-domain tensions worth a second round of A2A."""
     requests: list[ClarificationRequest] = []
 
@@ -84,6 +84,30 @@ def detect_clarifications(order_facts: Any, payment: Any, delivery: Any) -> list
             )
         )
 
+    # LLM specialist objections are not silently discarded. Route one focused
+    # re-check to the agent that owns the disputed functions; deterministic
+    # G1-G11 remains the final arbiter if the reviewer is mistaken.
+    already_targeted = {(request.target, request.reason) for request in requests}
+    for handoff in domain_handoffs or []:
+        conflicts = list(handoff.missing_or_conflicting or [])
+        if not conflicts or handoff.from_agent not in {
+            "customer_agent", "order_product_agent", "payment_agent", "delivery_agent"
+        }:
+            continue
+        reason = f"{handoff.from_agent}_review_conflict"
+        if (handoff.from_agent, reason) in already_targeted:
+            continue
+        requests.append(
+            ClarificationRequest(
+                handoff.from_agent,
+                "Reviewer đã nêu các field cần kiểm tra lại: "
+                + "; ".join(str(value) for value in conflicts[:5])
+                + ". Hãy chạy lại từng function sở hữu, đối chiếu tool attestation và trả lời bằng evidence nguồn?",
+                reason,
+            )
+        )
+        already_targeted.add((handoff.from_agent, reason))
+
     return requests
 
 
@@ -95,8 +119,6 @@ class PolicyAgent:
     def __init__(self, llm: Any | None = None, trace: Any | None = None) -> None:
         self.llm = llm
         self.trace = trace or NullTrace()
-        prompt_path = Path(PROMPT_DIR) / "policy.md"
-        self.prompt = prompt_path.read_text(encoding="utf-8") if prompt_path.exists() else ""
 
     # -- main entry -------------------------------------------------------
     def run(self, state: dict, agents: dict | None = None) -> tuple[PolicyDecision, Handoff, list[Handoff]]:
@@ -113,18 +135,11 @@ class PolicyAgent:
         negotiation, notes = self._negotiate(case_id, bundle, state, agents or {})
 
         result = decide(order_facts, payment, delivery, customer, bundle=bundle)
-        conflicts = self._review(case_id, result, customer, order_facts, payment, delivery)
+        review = self._review(case_id, result, customer, order_facts, payment, delivery)
+        conflicts = review.conflicts
 
-        rationale = self._rationale(result, notes, conflicts)
-        final = decide(
-            order_facts,
-            payment,
-            delivery,
-            customer,
-            bundle=bundle,
-            llm_flagged_conflict=bool(conflicts),
-            rationale=rationale,
-        ) if conflicts else replace(result, rationale=rationale)
+        rationale = self._rationale(result, notes, conflicts, review.note)
+        final = replace(result, rationale=rationale)
 
         decision = _to_contract(final)
         handoff = Handoff(
@@ -150,6 +165,9 @@ class PolicyAgent:
                 "recommended_refund_brl": final.recommended_refund_brl,
                 "resolution_actions": final.resolution_actions,
                 "negotiation_rounds": len(negotiation),
+                "review_backend": review.backend,
+                "review_checks": review.checks_run,
+                "review_note": review.note or None,
             },
             evidence_ids=handoff.evidence_ids,
             missing_or_conflicting=conflicts or None,
@@ -160,7 +178,9 @@ class PolicyAgent:
 
     # -- negotiation ------------------------------------------------------
     def _negotiate(self, case_id: str, bundle: Any, state: dict, agents: dict) -> tuple[list[Handoff], list[str]]:
-        requests = detect_clarifications(state["order_facts"], state["payment"], state["delivery"])
+        requests = detect_clarifications(
+            state["order_facts"], state["payment"], state["delivery"], state.get("domain_handoffs")
+        )
         replies: list[Handoff] = []
         notes: list[str] = []
         fact_key = {
@@ -193,14 +213,19 @@ class PolicyAgent:
         return replies, notes
 
     # -- review -----------------------------------------------------------
-    def _review(self, case_id: str, result: DecisionResult, *facts: Any) -> list[str]:
+    def _review(self, case_id: str, result: DecisionResult, *facts: Any) -> ReviewResult:
         if self.llm is None:
-            return []
+            return ReviewResult(backend="disabled")
         payload = {
             "customer": _dump(facts[0]),
             "order": _dump(facts[1]),
             "payment": _dump(facts[2]),
             "delivery": _dump(facts[3]),
+            "_policy_tool_attestation": {
+                "function": "src.policy.rules.decide",
+                "failed_checks": [],
+                "closed_enum_contract": "EC_POLICY_V2",
+            },
         }
         try:
             review = self.llm.review(
@@ -209,18 +234,24 @@ class PolicyAgent:
                 facts=result.model_dump(),
                 raw=payload,
             )
-            return review.conflicts
+            return review
         except Exception as exc:
+            if getattr(self.llm, "require_remote", False):
+                raise
             self.trace.emit("error", case_id=case_id, from_agent=self.name, error=str(exc)[:200])
-            return []
+            return ReviewResult(backend="error")
 
     @staticmethod
-    def _rationale(result: DecisionResult, notes: list[str], conflicts: list[str]) -> str:
+    def _rationale(
+        result: DecisionResult, notes: list[str], conflicts: list[str], reviewer_note: str = ""
+    ) -> str:
         parts = [
             f"EC_POLICY_V2 chọn {result.primary_issue} theo thứ tự ưu tiên; "
             f"refund {result.recommended_refund_brl} BRL, case_status {result.case_status}."
         ]
         parts.extend(notes)
+        if reviewer_note.strip():
+            parts.append(reviewer_note.strip())
         if conflicts:
             parts.append("Reviewer nêu: " + "; ".join(conflicts))
         return " ".join(parts)

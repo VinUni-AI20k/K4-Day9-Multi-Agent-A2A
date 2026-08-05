@@ -18,7 +18,7 @@
       "parameter_size_b": 8.0,
       "provider": "openai",
       "temperature": 0.0,
-      "max_tokens": 1024,
+      "max_tokens": 2048,
       "seed": 42,
       "parameter_size_source": "third-party estimate; not published by OpenAI"
     }
@@ -39,24 +39,28 @@
     "related_orders_sort": "purchase_asc"
   },
   "run": {
-    "run_id": "run_20260805_172151",
-    "started_at": "2026-08-05T10:21:51.764Z",
-    "finished_at": "2026-08-05T10:21:58.971Z",
-    "cases_total": 50,
-    "cases_passed": 50,
-    "cases_failed": 0,
-    "failed_case_ids": [],
-    "trace_lines": 1140,
+    "run_id": "run_20260805_211910",
+    "started_at": "2026-08-05T14:19:10.933Z",
+    "finished_at": "2026-08-05T14:19:17.092Z",
+    "cases_total": 1,
+    "cases_passed": 0,
+    "cases_failed": 1,
+    "failed_case_ids": [
+      "EC_001"
+    ],
+    "trace_lines": 4,
     "trace_events": {
-      "case_start": 50,
-      "datastore_load": 50,
-      "agent_start": 285,
-      "handoff": 320,
-      "agent_end": 285,
-      "policy_decision": 50,
-      "verify_pass": 50,
-      "case_end": 50
+      "case_start": 1,
+      "datastore_load": 1,
+      "agent_start": 1,
+      "error": 1
     },
-    "duration_seconds": 7.21
+    "duration_seconds": 6.16,
+    "llm_backend_selected": "remote",
+    "llm_remote_calls": 0,
+    "llm_fallback_calls": 1,
+    "llm_breaker_open": false,
+    "llm_require_remote": true,
+    "execution_mode": "fixed_graph"
   }
 }

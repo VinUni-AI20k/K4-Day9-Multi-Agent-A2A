@@ -25,7 +25,10 @@ def store():
 
 @pytest.fixture(scope="module")
 def coordinator(store):
-    return Coordinator(store=store, llm=LLMClient(), trace=NullTrace())
+    # Unit/E2E assertions here exercise the deterministic fixed-graph path.
+    # Never let a developer's .env silently turn the test suite into a remote
+    # integration run.
+    return Coordinator(store=store, llm=LLMClient(enabled=False), trace=NullTrace())
 
 
 def load(case_id: str) -> dict:

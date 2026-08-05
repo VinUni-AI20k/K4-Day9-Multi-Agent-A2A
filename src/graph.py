@@ -80,6 +80,8 @@ class Coordinator:
             },
         )
 
+        questions = self._dispatch(case, bundle)
+
         agents = {
             "customer_agent": CustomerAgent(
                 self.llm, self.trace, include_history=scope.get("include_customer_history", True)
@@ -91,7 +93,7 @@ class Coordinator:
             "delivery_agent": DeliveryAgent(self.llm, self.trace),
         }
 
-        facts, handoffs = self._fan_out(agents, bundle, case_id)
+        facts, handoffs = self._fan_out(agents, bundle, case_id, questions)
         state = {
             "case_id": case_id,
             "input_payload": case,
@@ -100,6 +102,7 @@ class Coordinator:
             "order_facts": facts["order_product_agent"],
             "payment": facts["payment_agent"],
             "delivery": facts["delivery_agent"],
+            "domain_handoffs": handoffs,
         }
 
         decision, policy_handoff, negotiation = self.policy.run(state, agents)
@@ -136,12 +139,68 @@ class Coordinator:
         return payload, errors
 
     # -- fan-out ----------------------------------------------------------
-    def _fan_out(self, agents: dict, bundle: Any, case_id: str) -> tuple[dict, list]:
+    def _dispatch(self, case: dict, bundle: Any) -> dict[str, str]:
+        """Let the coordinator model route work, with safe required-task fallbacks."""
+        case_id = case["case_id"]
+        questions = dict(QUESTIONS)
+        self.trace.emit("agent_start", case_id=case_id, from_agent=self.name)
+        backend = "disabled"
+        latency_ms = 0.0
+        tokens_in = 0
+        tokens_out = 0
+        try:
+            if self.llm is not None and hasattr(self.llm, "dispatch"):
+                result = self.llm.dispatch(
+                    ticket=case,
+                    datastore_summary={
+                        "claimed_order_id": bundle.order_id,
+                        "found": bundle.found,
+                        "item_rows": len(bundle.items),
+                        "payment_rows": len(bundle.payments),
+                        "related_orders": len(bundle.sibling_order_ids),
+                    },
+                )
+                questions.update({name: text for name, text in result.questions.items() if text})
+                backend = result.backend
+                latency_ms = result.latency_ms
+                tokens_in = result.tokens_in
+                tokens_out = result.tokens_out
+        except Exception as exc:
+            if getattr(self.llm, "require_remote", False):
+                raise
+            backend = "error"
+            self.trace.emit("error", case_id=case_id, from_agent=self.name, error=str(exc)[:200])
+
+        self.trace.emit(
+            "coordinator_dispatch",
+            case_id=case_id,
+            from_agent=self.name,
+            to_agent="domain_agents",
+            facts={"questions": questions, "required_agents": list(QUESTIONS)},
+            backend=backend,
+            latency_ms=latency_ms,
+            tokens_in=tokens_in or None,
+            tokens_out=tokens_out or None,
+        )
+        self.trace.emit(
+            "agent_end",
+            case_id=case_id,
+            from_agent=self.name,
+            backend=backend,
+            latency_ms=latency_ms,
+            tokens_in=tokens_in or None,
+            tokens_out=tokens_out or None,
+        )
+        return questions
+
+    def _fan_out(
+        self, agents: dict, bundle: Any, case_id: str, questions: dict[str, str]
+    ) -> tuple[dict, list]:
         facts: dict[str, Any] = {}
         handoffs: list = []
         with ThreadPoolExecutor(max_workers=FAN_OUT_WORKERS) as pool:
             futures = {
-                name: pool.submit(agent.run, bundle, case_id, QUESTIONS[name])
+                name: pool.submit(agent.run, bundle, case_id, questions[name])
                 for name, agent in agents.items()
             }
             for name, future in futures.items():

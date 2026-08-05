@@ -40,16 +40,6 @@ class DecisionResult:
         return asdict(self)
 
 
-def _seller_two_causes() -> bool:
-    """Read the flag lazily so this module stays importable without config."""
-    try:
-        from src.config import FLAGS
-
-        return bool(FLAGS.seller_two_causes)
-    except Exception:
-        return True
-
-
 def _dedupe(values: Iterable[str]) -> list[str]:
     return list(dict.fromkeys(values))
 
@@ -106,19 +96,18 @@ BASE_CONFIDENCE = {
 }
 
 
-def _confidence(bundle: Any | None, order: Any, payment: Any, delivery: Any, primary: str, conflict: bool) -> float:
+def _confidence(bundle: Any | None, order: Any, payment: Any, delivery: Any, primary: str) -> float:
     if bundle is not None and not bundle.found:
         # Nothing was resolved, so nothing is claimed with confidence.
         return 0.10
     value = BASE_CONFIDENCE.get(primary, 0.85)
-    # A reviewer conflict is the only thing allowed to move the figure, and only
-    # downwards; it never changes the decision itself.
-    if conflict:
-        value -= 0.05
     return round(max(0.05, min(1.0, value)), 2)
 
 
-def decide(order: Any, payment: Any, delivery: Any, customer: Any, *, bundle: Any | None = None, llm_flagged_conflict: bool = False, rationale: str = "") -> DecisionResult:
+def decide(
+    order: Any, payment: Any, delivery: Any, customer: Any, *,
+    bundle: Any | None = None, rationale: str = ""
+) -> DecisionResult:
     """Return the first matching EC_POLICY_V2 decision.
 
     ``bundle`` is optional for fixture-driven unit tests; production should pass
@@ -142,16 +131,12 @@ def decide(order: Any, payment: Any, delivery: Any, customer: Any, *, bundle: An
     parties = [ResponsiblePartyResult(kind, party_id) for kind, party_id in raw_parties[:3]]
 
     ranked = [RankedCauseResult(cause, 1)]
-    if _seller_two_causes() and primary == "late_delivery_seller":
-        # The order was late *and* the seller missed the handoff window; both
-        # statements are grounded in the same timestamps.
-        ranked.append(RankedCauseResult("CARRIER_DELIVERED_AFTER_ESTIMATE", 2))
 
     return DecisionResult(
         primary_issue=primary,
         secondary_issues=secondary,
         case_status="action_required" if refund > 0 else "no_action",
-        confidence=_confidence(bundle, order, payment, delivery, primary, llm_flagged_conflict),
+        confidence=_confidence(bundle, order, payment, delivery, primary),
         ranked_causes=ranked,
         responsible_parties=parties,
         recommended_refund_brl=refund,

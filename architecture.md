@@ -107,8 +107,9 @@ and the answer is folded into the rationale before the decision is locked:
 | split payment on a late order | `payment_agent` | 5 |
 | paid order with no item rows | `order_product_agent` | 6 |
 
-Observed on the real run: **320 handoffs across 50 cases, 35 of them round-two
-replies**, including 35 policy → specialist requests. The traffic is
+Observed on the latest real run: **342 handoffs across 50 cases, 46 of them
+round-two replies**, including 11 dynamic re-checks caused by specialist review
+conflicts in addition to the policy triggers above. The traffic is
 bidirectional, and every message is reconstructable from `trace.jsonl`.
 
 ---
@@ -117,17 +118,17 @@ bidirectional, and every message is reconstructable from `trace.jsonl`.
 
 ```
 TIER 1  COMPUTE    deterministic Python          -> every graded number
-TIER 2  REVIEW     one LLM call per agent        -> conflicts, confidence, trace
+TIER 2  REVIEW     specialist prompt + tool facts -> explanation, conflicts, trace
 TIER 3  NEGOTIATE  policy <-> specialist, round 2-> rationale, trace
 TIER 4  VERIFY     gates + independent recompute -> pass / fail / repair
 ```
 
-The reviewer channel is deliberately powerless over values. It may append to
-`missing_or_conflicting` and cost 0.10 confidence; it can never change
-`primary_issue`, `recommended_refund_brl`, `resolution_actions` or any
-timestamp. A model that is unavailable, slow or hallucinating therefore cannot
-move the score — `src/llm.py` falls back to a deterministic offline reviewer and
-the pipeline continues.
+The reviewer channel is deliberately powerless over submitted values. It may
+append advisory observations to `missing_or_conflicting`; it cannot change
+confidence, issue codes, refund, actions, IDs, timestamps or totals. Development
+runs may use an offline fallback. Official runs use `--require-remote`, which
+fails closed if a model call or response contract fails, so the trace cannot
+silently pretend that a rule fallback was a remote agent.
 
 ---
 
@@ -182,14 +183,14 @@ src/
   contracts.py     frozen Pydantic boundary shared by every component
   config.py        model declaration, policy flags, array limits
   datastore.py     indexed CSV join -> OrderBundle
-  llm.py           reviewer client (remote or offline fallback)
+  llm.py           prompt-aware coordinator/reviewer client + fail-closed mode
   trace.py         thread-safe JSONL writer
   graph.py         coordinator, fan-out, output assembly, repair
   main.py          CLI
   agents/          base, customer, order_product, payment, delivery, policy, verifier
   policy/          rules.py (pure cascade) + EC_POLICY_V2.md
-prompts/           one reviewer prompt per agent
-tests/             factory.py + 99 tests (unit, gates, 50-case end to end)
+prompts/           shared evidence context + one capability prompt per agent
+tests/             factory.py + 106 tests (unit, gates, 50-case end to end)
 tools/             validate_output.py, package.py
 logging/           trace.jsonl, metadata.json
 ```
@@ -200,10 +201,10 @@ logging/           trace.jsonl, metadata.json
 
 ```bash
 pip install -r requirements.txt
-python -m src.main --all                  # 50 cases -> output/ + trace + metadata
+python -m src.main --all --workers 4 --require-remote  # official agent run
 python tools/validate_output.py --strict  # independent re-check
 python tools/package.py                   # submission.zip, output/ only
-pytest tests/ -q                          # 99 tests
+pytest tests/ -q                          # 106 tests
 ```
 
 Determinism: `temperature=0`, `seed=42`, no wall-clock or random input in any
