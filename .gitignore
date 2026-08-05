@@ -1,0 +1,16 @@
+# Environment & secret files (MUST NOT BE COMMITTED)
+.env
+.env.local
+*.env
+
+# Output & Zip archives
+output/
+*.zip
+
+# Python cache & temp
+__pycache__/
+*.pyc
+.pytest_cache/
+debug_trace.py
+test_ec001.py
+test_full_pipeline.py
