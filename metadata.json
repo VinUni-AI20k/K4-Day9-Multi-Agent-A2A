@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "agent": "coordinator",
+      "name": "REPLACE_ME",
+      "parameters_b": 0
+    }
+  ],
+  "framework": "REPLACE_ME",
+  "runtime": "REPLACE_ME",
+  "run_at": "REPLACE_ME"
+}

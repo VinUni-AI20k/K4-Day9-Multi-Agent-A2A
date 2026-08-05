@@ -1,0 +1,8 @@
+# Core (stdlib only for domain/policy — no required deps for deterministic engine)
+# Dev / test
+pytest>=8.0
+
+# Optional — uncomment when Person D wires LLM agents
+# langgraph>=0.2
+# langchain-core>=0.3
+# python-dotenv>=1.0
