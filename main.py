@@ -28,7 +28,7 @@ def process_case(case_data):
         "financial_resolution": result["financial_resolution"],
         "resolution_actions": result["resolution_actions"]
     }
-    return final_output
+    return final_output, result.get("agent_steps", [])
 
 def main():
     if not os.path.exists(OUTPUT_DIR):
@@ -49,7 +49,7 @@ def main():
         print(f"Processing {case_id}...")
         
         # Process the case
-        result = process_case(case_data)
+        result, agent_steps = process_case(case_data)
         
         # Save output
         output_path = os.path.join(OUTPUT_DIR, os.path.basename(file_path))
@@ -60,7 +60,8 @@ def main():
         trace_record = {
             "case_id": case_id,
             "status": "success",
-            "output_file": output_path
+            "output_file": output_path,
+            "agent_steps": agent_steps
         }
         with open(trace_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(trace_record) + "\n")

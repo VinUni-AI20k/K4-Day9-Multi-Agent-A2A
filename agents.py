@@ -1,70 +1,32 @@
 import os
 import json
 import pandas as pd
-from typing import TypedDict, Any, List, Optional, Dict
-from pydantic import BaseModel, Field
 from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
 from langgraph.graph import StateGraph, START, END
-from datetime import datetime
 
 import tools
+from state import CaseState
+from schemas import (
+    CustomerGuardrail,
+    OrderGuardrail,
+    PaymentGuardrail,
+    DeliveryGuardrail,
+    RootCauseGuardrail,
+    ResolutionGuardrail
+)
+from prompts import (
+    CUSTOMER_PROMPT,
+    ORDER_PROMPT,
+    PAYMENT_PROMPT,
+    DELIVERY_PROMPT,
+    ROOT_CAUSE_PROMPT,
+    RESOLUTION_PROMPT,
+    POLICY_RULES_STR
+)
+from utils import parse_date
 
 # Khởi tạo model LLM (Bắt buộc dùng LLM theo yêu cầu, <10B)
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-
-# --- State Schema ---
-class CaseState(TypedDict, total=False):
-    case_id: str
-    customer_request: Dict[str, Any]
-    affected_entities: Dict[str, List[str]]
-    customer_context: Dict[str, Any]
-    product_context: Dict[str, List[str]]
-    delivery_analysis: Dict[str, Any]
-    payment_reconciliation: Dict[str, Any]
-    root_cause_analysis: Dict[str, Any]
-    case_assessment: Dict[str, Any]
-    financial_resolution: Dict[str, Any]
-    resolution_actions: List[str]
-    evidence_ids: List[str]
-    _llm_reasoning: Dict[str, Any]
-
-# --- Helper Functions ---
-def parse_date(date_str: Any) -> Optional[datetime]:
-    if pd.isna(date_str) or not date_str:
-        return None
-    try:
-        return pd.to_datetime(date_str)
-    except:
-        return None
-
-# --- Pydantic Guardrails ---
-class CustomerGuardrail(BaseModel):
-    repeat_customer: bool = Field(description="True if customer has > 0 related orders.")
-
-class OrderGuardrail(BaseModel):
-    multi_item_order: bool = Field(description="True if order has >= 2 items.")
-    multi_seller_order: bool = Field(description="True if order has >= 2 distinct sellers.")
-    multiple_categories: bool = Field(description="True if order has >= 2 distinct categories.")
-
-class PaymentGuardrail(BaseModel):
-    split_payment: bool = Field(description="True if order has >= 2 payments.")
-    valid_split_payment: bool = Field(description="True if split_payment is True AND difference is <= 0.10.")
-    reconciled: bool = Field(description="True if difference is <= 0.10.")
-
-class DeliveryGuardrail(BaseModel):
-    delivery_late: bool = Field(description="True if delivery_variance_hours > 0.")
-    has_late_seller: bool = Field(description="True if any seller's handoff_variance_hours > 0.")
-
-class PolicyGuardrail(BaseModel):
-    primary_issue: str = Field(description="The primary issue code (e.g. late_delivery_seller, unsupported_late_claim)")
-    root_cause_code: str = Field(description="The root cause code (e.g. SELLER_HANDOFF_AFTER_LIMIT)")
-    responsible_party_type: Optional[str] = Field(description="platform, seller, logistics_provider, or None")
-    responsible_party_id: Optional[str] = Field(description="ID of the responsible party, or OLIST_PLATFORM, LOGISTICS_PROVIDER, or None")
-    refund_brl: float = Field(description="Refund amount in BRL. 0.0 if no refund.")
-    case_status: str = Field(description="action_required if refund > 0 else no_action")
-    actions: List[str] = Field(description="Ordered list of action codes")
-    secondary_issues: List[str] = Field(description="Ordered list of secondary issues (e.g., multi_item_order, multi_seller_order, split_payment, repeat_customer, multiple_categories)")
 
 # --- Agent Nodes ---
 def coordinator_node(state: CaseState) -> CaseState:
@@ -74,10 +36,13 @@ def coordinator_node(state: CaseState) -> CaseState:
         'item_ids': [], 'seller_ids': [], 'payment_ids': []
     }
     state['_llm_reasoning'] = {}
+    state['agent_steps'] = ["coordinator"]
     return state
 
 def customer_agent(state: CaseState) -> CaseState:
     print("Customer Agent (Data + LLM)...")
+    state['agent_steps'].append("customer")
+    
     order_id = state['customer_request']['claimed_order_id']
     order_data = tools.get_order_data(order_id)
     
@@ -96,11 +61,7 @@ def customer_agent(state: CaseState) -> CaseState:
         'related_order_ids': related_orders
     }
     
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", "Evaluate if the customer has repeated orders. Reply strictly with structured output."),
-        ("user", "Number of related past orders: {num_related}")
-    ])
-    chain = prompt | llm.with_structured_output(CustomerGuardrail)
+    chain = CUSTOMER_PROMPT | llm.with_structured_output(CustomerGuardrail)
     res = chain.invoke({"num_related": len(related_orders)})
     
     state['_llm_reasoning']['repeat_customer'] = res.repeat_customer
@@ -109,6 +70,8 @@ def customer_agent(state: CaseState) -> CaseState:
 
 def order_product_agent(state: CaseState) -> CaseState:
     print("Order & Product Agent (Data + LLM)...")
+    state['agent_steps'].append("order_product")
+    
     order_id = state['customer_request']['claimed_order_id']
     items = tools.get_order_items(order_id)
     
@@ -138,11 +101,7 @@ def order_product_agent(state: CaseState) -> CaseState:
         'category_names': category_names
     }
     
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", "Evaluate order scale. Output boolean flags based on inputs."),
-        ("user", "Total items: {num_items}. Total unique sellers: {num_sellers}. Total unique categories: {num_cats}.")
-    ])
-    chain = prompt | llm.with_structured_output(OrderGuardrail)
+    chain = ORDER_PROMPT | llm.with_structured_output(OrderGuardrail)
     res = chain.invoke({
         "num_items": len(items),
         "num_sellers": len(seller_ids),
@@ -157,6 +116,8 @@ def order_product_agent(state: CaseState) -> CaseState:
 
 def payment_agent(state: CaseState) -> CaseState:
     print("Payment Agent (Data + LLM)...")
+    state['agent_steps'].append("payment")
+    
     order_id = state['customer_request']['claimed_order_id']
     items = tools.get_order_items(order_id)
     payments = tools.get_order_payments(order_id)
@@ -184,11 +145,7 @@ def payment_agent(state: CaseState) -> CaseState:
     
     state['affected_entities']['payment_ids'] = payment_ids
     
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", "Evaluate payment conditions."),
-        ("user", "Number of payments: {num_payments}. Absolute difference in BRL: {abs_diff}. Is difference <= 0.10?")
-    ])
-    chain = prompt | llm.with_structured_output(PaymentGuardrail)
+    chain = PAYMENT_PROMPT | llm.with_structured_output(PaymentGuardrail)
     res = chain.invoke({
         "num_payments": len(payments),
         "abs_diff": abs(difference)
@@ -213,6 +170,8 @@ def payment_agent(state: CaseState) -> CaseState:
 
 def delivery_agent(state: CaseState) -> CaseState:
     print("Delivery Agent (Data + LLM)...")
+    state['agent_steps'].append("delivery")
+    
     order_id = state['customer_request']['claimed_order_id']
     order_data = tools.get_order_data(order_id)
     items = tools.get_order_items(order_id)
@@ -249,11 +208,7 @@ def delivery_agent(state: CaseState) -> CaseState:
     # Send variables to LLM to determine delay responsibility
     max_handoff_var = max([s['handoff_variance_hours'] or 0 for s in seller_analysis]) if seller_analysis else 0
     
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", "Evaluate delivery delays."),
-        ("user", "delivery_variance_hours: {delivery_var}. max_handoff_variance_hours: {max_handoff_var}.")
-    ])
-    chain = prompt | llm.with_structured_output(DeliveryGuardrail)
+    chain = DELIVERY_PROMPT | llm.with_structured_output(DeliveryGuardrail)
     res = chain.invoke({
         "delivery_var": delivery_var if delivery_var is not None else -1.0,
         "max_handoff_var": max_handoff_var
@@ -276,8 +231,10 @@ def delivery_agent(state: CaseState) -> CaseState:
     
     return state
 
-def policy_agent(state: CaseState) -> CaseState:
-    print("Policy Agent (LLM Reasoning)...")
+def root_cause_agent(state: CaseState) -> CaseState:
+    print("Root Cause Agent (LLM Reasoning)...")
+    state['agent_steps'].append("root_cause")
+    
     context_str = json.dumps({
         "order_status": state['_llm_reasoning']['order_status'],
         "payment_total_brl": state['payment_reconciliation'].get('payment_total_brl', 0) or 0,
@@ -294,67 +251,48 @@ def policy_agent(state: CaseState) -> CaseState:
         "multiple_categories": state['_llm_reasoning']['multiple_categories']
     }, indent=2)
     
-    policy_str = """
-    POLICY RULES (Apply exactly in this order to find primary_issue):
-    1. canceled_order_paid: If order_status='canceled' AND payment_total_brl > 0. Root cause: ORDER_CANCELED_AFTER_PAYMENT. Party: platform / OLIST_PLATFORM. Refund: payment_total_brl. Action: issue_full_refund.
-    2. unavailable_order_paid: If order_status='unavailable' AND payment_total_brl > 0. Root cause: ORDER_UNAVAILABLE_AFTER_PAYMENT. Party: platform / OLIST_PLATFORM. Refund: payment_total_brl. Action: issue_full_refund.
-    3. late_delivery_seller: If delivery_late is true AND has_late_seller is true. Root cause: SELLER_HANDOFF_AFTER_LIMIT. Party: seller / [first_late_seller_id]. Refund: freight_total_brl. Actions: refund_freight, review_seller_handoff.
-    4. late_delivery_logistics: If delivery_late is true AND has_late_seller is false. Root cause: CARRIER_DELIVERED_AFTER_ESTIMATE. Party: logistics_provider / LOGISTICS_PROVIDER. Refund: freight_total_brl. Actions: refund_freight, review_carrier_delay.
-    5. valid_split_payment: If valid_split_payment is true. Root cause: MULTIPLE_PAYMENTS_RECONCILED. Party: None. Refund: 0. Action: explain_valid_split_payment.
-    6. unsupported_late_claim: If delivery_late is false AND reconciled is true. Root cause: DELIVERY_WITHIN_ESTIMATE. Party: None. Refund: 0. Action: reject_late_refund.
-    
-    Secondary issues (Add sequentially if their boolean flag is true in the context):
-    1. 'multi_item_order'
-    2. 'multi_seller_order'
-    3. 'split_payment'
-    4. 'repeat_customer'
-    5. 'multiple_categories'
-    
-    Supplementary Actions to APPEND after the main action (in this exact order):
-    - if refund > 0, append 'verify_refund_completion'
-    - if multi_seller_order, append 'coordinate_multi_seller_case'
-    - if split_payment and NOT valid_split_payment, append 'verify_payment_allocation'
-    
-    Case status: 'action_required' if refund > 0 else 'no_action'.
-    """
-    
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", "You are the strict Policy Agent. Map the context boolean flags exactly to the policy rules and return structured JSON."),
-        ("user", "Policy:\n{policy}\n\nContext:\n{context}")
-    ])
-    
-    chain = prompt | llm.with_structured_output(PolicyGuardrail)
-    res = chain.invoke({"policy": policy_str, "context": context_str})
+    chain = ROOT_CAUSE_PROMPT | llm.with_structured_output(RootCauseGuardrail)
+    res = chain.invoke({"policy": POLICY_RULES_STR, "context": context_str})
     
     state['case_assessment'] = {
         "primary_issue": res.primary_issue,
-        "secondary_issues": res.secondary_issues,
-        "case_status": res.case_status,
         "confidence": 0.95
     }
+    state['_llm_reasoning']['root_cause_code'] = res.root_cause_code
+    
+    return state
+
+def resolution_agent(state: CaseState) -> CaseState:
+    print("Resolution Agent (LLM Reasoning)...")
+    state['agent_steps'].append("resolution")
+    
+    context_str = json.dumps({
+        "order_status": state['_llm_reasoning']['order_status'],
+        "payment_total_brl": state['payment_reconciliation'].get('payment_total_brl', 0) or 0,
+        "freight_total_brl": state['payment_reconciliation'].get('freight_total_brl', 0) or 0,
+        "multi_seller_order": state['_llm_reasoning']['multi_seller_order'],
+        "split_payment": state['_llm_reasoning']['split_payment'],
+        "valid_split_payment": state['_llm_reasoning']['valid_split_payment']
+    }, indent=2)
+    
+    chain = RESOLUTION_PROMPT | llm.with_structured_output(ResolutionGuardrail)
+    res = chain.invoke({
+        "policy": POLICY_RULES_STR, 
+        "primary_issue": state['case_assessment']['primary_issue'],
+        "context": context_str
+    })
+    
     state['financial_resolution'] = {
         "currency": "BRL",
         "recommended_refund_brl": res.refund_brl
     }
-    state['resolution_actions'] = res.actions
+    state['case_assessment']['case_status'] = res.case_status
     
-    state['root_cause_analysis'] = {
-        "ranked_causes": [{"cause_code": res.root_cause_code, "rank": 1}],
-        "responsible_parties": []
-    }
-    
-    # Clean up 'None' output from LLM
-    if res.responsible_party_type and str(res.responsible_party_type).lower() != "none" \
-       and res.responsible_party_id and str(res.responsible_party_id).lower() != "none":
-        state['root_cause_analysis']["responsible_parties"].append({
-            "party_type": res.responsible_party_type,
-            "party_id": res.responsible_party_id
-        })
-        
     return state
 
 def verifier_agent(state: CaseState) -> CaseState:
     print("Verifier Agent (Strict Formatting)...")
+    state['agent_steps'].append("verifier")
     
     # 1. Rebuild secondary_issues strictly to fix LLM array ordering hallucination
     expected_sec = []
@@ -383,35 +321,41 @@ def verifier_agent(state: CaseState) -> CaseState:
         
     state['resolution_actions'] = expected_actions[:5]
 
-    # Lắp evidence_ids
+    # 3. Securely build responsible_parties ensuring ALL late sellers are included
+    parties = []
+    if primary_issue == 'late_delivery_seller':
+        for sid in state.get('_llm_reasoning', {}).get('late_sellers', []):
+            parties.append({"party_type": "seller", "party_id": sid})
+    elif primary_issue == 'late_delivery_logistics':
+        parties.append({"party_type": "logistics_provider", "party_id": "LOGISTICS_PROVIDER"})
+    elif primary_issue in ['canceled_order_paid', 'unavailable_order_paid']:
+        parties.append({"party_type": "platform", "party_id": "OLIST_PLATFORM"})
+    state['root_cause_analysis'] = {
+        "ranked_causes": [{"cause_code": state.get('_llm_reasoning', {}).get('root_cause_code', 'UNKNOWN'), "rank": 1}],
+        "responsible_parties": parties
+    }
+
+    # 4. Lắp evidence_ids
     evidences = []
     
-    # 1. order
     for oid in state['affected_entities']['order_ids'][:5]:
         evidences.append(f"order:{oid}")
-    
-    # 2. items
     for iid in state['affected_entities']['item_ids'][:5]:
         evidences.append(f"item:{iid}")
-        
-    # 3. payments
     for pid in state['affected_entities']['payment_ids'][:5]:
         evidences.append(f"payment:{pid}")
         
-    # 4. sellers
     for rparty in state['root_cause_analysis']['responsible_parties']:
         if rparty['party_type'] == 'seller':
             evidences.append(f"seller:{rparty['party_id']}")
             
-    # 5. policy
     if state['root_cause_analysis']['ranked_causes']:
         rc = state['root_cause_analysis']['ranked_causes'][0]['cause_code']
         evidences.append(f"policy:{rc}")
         
-    # Deduplicate while preserving order
     state['evidence_ids'] = list(dict.fromkeys(evidences))[:20]
     
-    # Cắt mảng theo constraints
+    # 5. Cắt mảng theo constraints
     state['affected_entities']['order_ids'] = state['affected_entities']['order_ids'][:5]
     state['affected_entities']['item_ids'] = state['affected_entities']['item_ids'][:5]
     state['affected_entities']['seller_ids'] = state['affected_entities']['seller_ids'][:3]
@@ -438,7 +382,8 @@ workflow.add_node("customer", customer_agent)
 workflow.add_node("order_product", order_product_agent)
 workflow.add_node("payment", payment_agent)
 workflow.add_node("delivery", delivery_agent)
-workflow.add_node("policy", policy_agent)
+workflow.add_node("root_cause", root_cause_agent)
+workflow.add_node("resolution", resolution_agent)
 workflow.add_node("verifier", verifier_agent)
 
 workflow.add_edge(START, "coordinator")
@@ -446,8 +391,9 @@ workflow.add_edge("coordinator", "customer")
 workflow.add_edge("customer", "order_product")
 workflow.add_edge("order_product", "payment")
 workflow.add_edge("payment", "delivery")
-workflow.add_edge("delivery", "policy")
-workflow.add_edge("policy", "verifier")
+workflow.add_edge("delivery", "root_cause")
+workflow.add_edge("root_cause", "resolution")
+workflow.add_edge("resolution", "verifier")
 workflow.add_edge("verifier", END)
 
 app = workflow.compile()
