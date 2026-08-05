@@ -1,0 +1,6 @@
+{
+  "model": "gpt-4o-mini",
+  "parameter_size": "8b",
+  "framework": "LangGraph + LangChain + OpenAI + Pydantic",
+  "runtime": "Python 3"
+}
