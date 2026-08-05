@@ -42,6 +42,27 @@ The model returns only `rationale_summary` and `warnings`. It may interpret
 verified facts, but must not calculate money/timestamps or invent evidence.
 Handoff `facts` must be the unchanged object returned by deterministic tools.
 
+Use `dispute_resolution.implementations.support.request_commentary` to avoid
+duplicating the model call. A Customer Agent, for example, only needs to fetch
+`context.repository.get_customer_context(order_id)`, trace that tool result,
+request commentary, then build `CustomerHandoff` from those same facts.
+
+## Repository methods now available
+
+`OlistDataRepository("data")` implements the platform interface and loads CSV
+indexes once per process:
+
+```text
+get_customer_context(order_id) -> CustomerFacts
+get_order_context(order_id)    -> OrderFacts
+get_payment_context(order_id)  -> PaymentFacts
+get_delivery_context(order_id) -> DeliveryFacts
+```
+
+The methods preserve CSV source order, use `Decimal` internally for BRL, round
+money/hours to two decimals, and return `null` reconciliation fields for orders
+without items. Category names remain the original Olist Portuguese values.
+
 ## Batch-runner boundary
 
 The release runner should:

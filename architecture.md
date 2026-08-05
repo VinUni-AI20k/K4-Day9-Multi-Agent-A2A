@@ -65,6 +65,13 @@ build_graph(services: RuntimeServices) -> CompiledStateGraph
 await Coordinator(services).ainvoke_case(case_json) -> CaseOutput
 ```
 
+The shared `OlistDataRepository` is the sole CSV access layer. It indexes the
+customer, order, item, payment, product, seller and category-translation files
+once and exposes four domain methods: `get_customer_context`,
+`get_order_context`, `get_payment_context`, and `get_delivery_context`. Those
+methods preserve source order, calculate BRL using `Decimal`, and never expose a
+mutable data structure to an agent.
+
 ## 4. Observability
 
 `JsonlTraceWriter.start_run()` truncates `logging/trace.jsonl` before the latest
