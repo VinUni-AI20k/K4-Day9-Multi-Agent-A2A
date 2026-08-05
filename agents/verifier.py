@@ -103,12 +103,15 @@ class Verifier:
         if not isinstance(da.get("late_handoff_seller_ids"), list):
             da["late_handoff_seller_ids"] = []
 
-        # ── financial_resolution: refund ≥ 0 ─────────────────────────
+        # ── financial_resolution: refund ≥ 0 & exact schema ───────────
         fr = out.get("financial_resolution", {})
         refund = fr.get("recommended_refund_brl", 0.0)
         if refund is None:
             refund = 0.0
-        fr["recommended_refund_brl"] = round(max(0.0, float(refund)), 2)
+        out["financial_resolution"] = {
+            "currency": "BRL",
+            "recommended_refund_brl": round(max(0.0, float(refund)), 2),
+        }
 
         return out
 

@@ -145,7 +145,6 @@ class CoordinatorAgent:
             "evidence_ids":   policy_decision["evidence_ids"],
             "financial_resolution": {
                 "currency":               "BRL",
-                "responsible_party":      policy_decision["responsible_party_id"],
                 "recommended_refund_brl": policy_decision["refund_amount"],
             },
             "resolution_actions": policy_decision["actions"],
@@ -186,7 +185,7 @@ class CoordinatorAgent:
             },
             "evidence_ids": [f"order:{order_id}", "policy:DELIVERY_WITHIN_ESTIMATE"],
             "financial_resolution": {
-                "currency": "BRL", "responsible_party": None,
+                "currency": "BRL",
                 "recommended_refund_brl": 0.0,
             },
             "resolution_actions": ["reject_late_refund"],

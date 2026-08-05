@@ -16,8 +16,8 @@ from core.llm_client    import LLM_MODEL, LLM_PROVIDER
 INPUT_DIR  = Path("input")
 OUTPUT_DIR = Path("output")
 LOG_DIR    = Path("logging")
-TRACE_FILE = LOG_DIR / "trace.jsonl"
-META_FILE  = LOG_DIR / "metadata.json"
+TRACE_FILE = Path("trace.jsonl")
+META_FILE  = Path("metadata.json")
 
 
 def main():
@@ -134,6 +134,8 @@ def _write_metadata():
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
     META_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    LOG_DIR.mkdir(exist_ok=True)
+    (LOG_DIR / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

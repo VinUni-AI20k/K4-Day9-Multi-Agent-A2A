@@ -1,0 +1,56 @@
+# Multi-Agent Architecture — E-commerce Dispute Resolution
+
+## 1. System Overview
+
+Hệ thống xử lý khiếu nại thương mại điện tử Olist sử dụng mô hình **Tool-Augmented Multi-Agent System (MAS)** với 6 agent chuyên biệt. Mỗi agent có vai trò rõ ràng, phạm vi dữ liệu được phân quyền (bounded context) và tuân thủ chặt chẽ quy trình handoff.
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                 COORDINATOR AGENT (Dispatcher)              │
+│   Tiếp nhận case → Khởi tạo pipeline → Tổng hợp kết quả     │
+└──────┬──────────────┬──────────────┬──────────┬─────────────┘
+       │              │              │          │
+       ▼              ▼              ▼          ▼
+┌──────────┐  ┌──────────────┐  ┌─────────┐  ┌─────────────┐
+│ CUSTOMER │  │ ORDER AUDIT  │  │ BILLING │  │ LOGISTICS   │
+│  AGENT   │  │    AGENT     │  │  AGENT  │  │    AGENT    │
+│  (LLM)   │  │    (LLM)     │  │  (LLM)  │  │    (LLM)    │
+└──────┬───┘  └──────┬───────┘  └────┬────┘  └──────┬──────┘
+       │              │              │              │
+       └──────────────┼──────────────┴──────────────┘
+                      ▼
+          ┌──────────────────────┐
+          │  POLICY ADJUDICATOR  │
+          │        (LLM)         │
+          │ Áp dụng EC_POLICY_V2 │
+          └───────────┬──────────┘
+                      ▼
+          ┌──────────────────────┐
+          │    VERIFIER (QA)     │
+          │       (Python)       │
+          │ Validates Schema &   │
+          │ Enforces Caps        │
+          └──────────────────────┘
+```
+
+---
+
+## 2. Roles & Handoff Pipeline
+
+| Agent | Vai trò (Role) | Dữ liệu truy cập | Handoff Artifact |
+|---|---|---|---|
+| **Coordinator Agent** | Trưởng ca trực | Input JSON, tất cả 9 CSV | Initial Case Payload |
+| **Customer Agent** | Chuyên viên Quan hệ KH | `customers.csv`, `orders.csv` | `customer_report` |
+| **Order Audit Agent** | Kiểm toán viên Đơn hàng | `order_items.csv`, `products.csv`, `sellers.csv` | `order_report` |
+| **Billing Agent** | Kiểm toán viên Tài chính | `order_payments.csv`, Python `calculator.py` | `billing_report` |
+| **Logistics Agent** | Điều tra viên Vận chuyển | Timestamps từ `orders.csv`, `order_items.csv` | `logistics_report` |
+| **Policy Adjudicator** | Trưởng bộ phận Khiếu nại | Báo cáo từ 4 agent chuyên gia | `policy_decision` |
+| **Verifier Agent** | Controller Kiểm soát Chất lượng | `policy_decision`, JSON Schema rules | Final Validated JSON |
+
+---
+
+## 3. Data Integrity & Safety Principles
+
+1. **Python Determinism**: Phép tính số học (số giờ lệch, tổng tiền, đối soát) được thực hiện 100% bằng Python (`core/calculator.py`). LLM không tự tính toán số liệu.
+2. **Strict Evidence Extraction**: Evidence IDs được tạo trực tiếp từ mã đơn, mã item, mã payment và seller trong CSV (`core/policy_engine.py`). Không sinh evidence ảo.
+3. **Pydantic/Schema Enforcement**: Verifier Agent đảm bảo giới hạn mảng (Array caps: order_ids≤5, item_ids≤5, seller_ids≤3, payment_ids≤5...) và ép đúng kiểu dữ liệu trước khi lưu file.
