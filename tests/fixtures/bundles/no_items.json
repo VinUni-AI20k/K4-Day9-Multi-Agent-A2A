@@ -1,0 +1,28 @@
+{
+  "order_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "found": true,
+  "order": {
+    "order_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "customer_id": "cust_no_items_001",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-01-10 08:00:00",
+    "order_approved_at": "2018-01-10 08:30:00",
+    "order_delivered_carrier_date": "2018-01-12 10:00:00",
+    "order_delivered_customer_date": "2018-01-18 14:00:00",
+    "order_estimated_delivery_date": "2018-01-20 00:00:00"
+  },
+  "customer_id": "cust_no_items_001",
+  "customer_unique_id": "unique_no_items_xyz",
+  "items": [],
+  "payments": [
+    {
+      "order_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "payment_sequential": 1,
+      "payment_type": "boleto",
+      "payment_installments": 1,
+      "payment_value": 50.00
+    }
+  ],
+  "product_categories": {},
+  "sibling_order_ids": []
+}
