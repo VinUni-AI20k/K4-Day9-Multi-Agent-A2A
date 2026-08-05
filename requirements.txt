@@ -1,0 +1,6 @@
+pandas
+langgraph
+langchain-openai
+langchain-core
+pydantic
+python-dotenv
