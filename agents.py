@@ -356,6 +356,33 @@ def policy_agent(state: CaseState) -> CaseState:
 def verifier_agent(state: CaseState) -> CaseState:
     print("Verifier Agent (Strict Formatting)...")
     
+    # 1. Rebuild secondary_issues strictly to fix LLM array ordering hallucination
+    expected_sec = []
+    if state.get('_llm_reasoning', {}).get('multi_item_order'): expected_sec.append('multi_item_order')
+    if state.get('_llm_reasoning', {}).get('multi_seller_order'): expected_sec.append('multi_seller_order')
+    if state.get('_llm_reasoning', {}).get('split_payment'): expected_sec.append('split_payment')
+    if state.get('_llm_reasoning', {}).get('repeat_customer'): expected_sec.append('repeat_customer')
+    if state.get('_llm_reasoning', {}).get('multiple_categories'): expected_sec.append('multiple_categories')
+    state['case_assessment']['secondary_issues'] = expected_sec
+
+    # 2. Rebuild resolution_actions strictly to fix LLM array hallucination
+    primary_issue = state['case_assessment'].get('primary_issue')
+    expected_actions = []
+    if primary_issue == 'canceled_order_paid': expected_actions.append('issue_full_refund')
+    elif primary_issue == 'unavailable_order_paid': expected_actions.append('issue_full_refund')
+    elif primary_issue == 'late_delivery_seller': expected_actions.extend(['refund_freight', 'review_seller_handoff'])
+    elif primary_issue == 'late_delivery_logistics': expected_actions.extend(['refund_freight', 'review_carrier_delay'])
+    elif primary_issue == 'valid_split_payment': expected_actions.append('explain_valid_split_payment')
+    elif primary_issue == 'unsupported_late_claim': expected_actions.append('reject_late_refund')
+    
+    refund_brl = state['financial_resolution'].get('recommended_refund_brl', 0)
+    if refund_brl > 0: expected_actions.append('verify_refund_completion')
+    if state.get('_llm_reasoning', {}).get('multi_seller_order'): expected_actions.append('coordinate_multi_seller_case')
+    if state.get('_llm_reasoning', {}).get('split_payment') and not state.get('_llm_reasoning', {}).get('valid_split_payment'):
+        expected_actions.append('verify_payment_allocation')
+        
+    state['resolution_actions'] = expected_actions[:5]
+
     # Lắp evidence_ids
     evidences = []
     
@@ -400,9 +427,6 @@ def verifier_agent(state: CaseState) -> CaseState:
         
     state['root_cause_analysis']['ranked_causes'] = state['root_cause_analysis']['ranked_causes'][:3]
     state['root_cause_analysis']['responsible_parties'] = state['root_cause_analysis']['responsible_parties'][:3]
-    state['resolution_actions'] = state['resolution_actions'][:5]
-    
-    # Fix nulls: If no items, expected_total is None, etc. -> Already handled in payment_agent
     
     return state
 
