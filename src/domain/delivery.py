@@ -37,4 +37,54 @@ def analyze_delivery(order: OrderRow, items: list[ItemRow]) -> DeliveryResult:
       seller_handoff_analysis = []
       late_handoff_seller_ids = []
     """
-    raise NotImplementedError("Person B: implement analyze_delivery")
+    delivered_at = order.get("order_delivered_customer_date") or None
+    estimated_delivery_at = order.get("order_estimated_delivery_date") or None
+    carrier_handoff_at = order.get("order_delivered_carrier_date") or None
+
+    delivered_customer = parse_timestamp(delivered_at)
+    estimated_delivery = parse_timestamp(estimated_delivery_at)
+    carrier_handoff = parse_timestamp(carrier_handoff_at)
+
+    # Preserve seller order from the item rows while retaining the earliest
+    # shipping deadline for each seller.
+    shipping_limits: dict[str, str | None] = {}
+    for item in items:
+        seller_id = item["seller_id"]
+        shipping_limit_at = item.get("shipping_limit_date") or None
+        if seller_id not in shipping_limits:
+            shipping_limits[seller_id] = shipping_limit_at
+        elif shipping_limit_at is not None:
+            current = shipping_limits[seller_id]
+            if current is None or shipping_limit_at < current:
+                shipping_limits[seller_id] = shipping_limit_at
+
+    seller_handoff_analysis = []
+    late_handoff_seller_ids = []
+    for seller_id, shipping_limit_at in shipping_limits.items():
+        handoff_variance_hours = hours_between(
+            carrier_handoff, parse_timestamp(shipping_limit_at)
+        )
+        late_handoff = (
+            handoff_variance_hours is not None and handoff_variance_hours > 0
+        )
+        seller_handoff_analysis.append(
+            {
+                "seller_id": seller_id,
+                "shipping_limit_at": shipping_limit_at,
+                "handoff_variance_hours": handoff_variance_hours,
+                "late_handoff": late_handoff,
+            }
+        )
+        if late_handoff:
+            late_handoff_seller_ids.append(seller_id)
+
+    return {
+        "delivered_at": delivered_at,
+        "estimated_delivery_at": estimated_delivery_at,
+        "carrier_handoff_at": carrier_handoff_at,
+        "delivery_variance_hours": hours_between(
+            delivered_customer, estimated_delivery
+        ),
+        "seller_handoff_analysis": seller_handoff_analysis,
+        "late_handoff_seller_ids": late_handoff_seller_ids,
+    }
