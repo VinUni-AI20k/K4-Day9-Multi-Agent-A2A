@@ -2,7 +2,7 @@
 
 > **Cohort:** K4 · **Repo:** `K4-3HQN-Multi-Agent-A2A` · **Policy:** `EC_POLICY_V2`
 > **Stack:** Python 3.11 + LangGraph + LLM ≤10B (hybrid: code tính toán, LLM reasoning)
-> **Nhóm:** 5 thành viên · 5 track song song, **không track nào block track nào**
+> **Nhóm:** 4 thành viên · 4 seat song song, **không seat nào block seat nào**
 
 ---
 
@@ -16,7 +16,7 @@
 6. [Policy engine EC_POLICY_V2](#6-policy-engine-ec_policy_v2)
 7. [Verifier & hard gates](#7-verifier--hard-gates)
 8. [Trace & metadata](#8-trace--metadata)
-9. [Phân chia công việc 5 track](#9-phân-chia-công-việc-5-track)
+9. [Phân chia công việc 4 thành viên](#9-phân-chia-công-việc-4-thành-viên)
 10. [Timeline 240 phút](#10-timeline-240-phút)
 11. [Edge case đã xác minh trên dữ liệu thật](#11-edge-case-đã-xác-minh-trên-dữ-liệu-thật)
 12. [Câu hỏi mở cần chốt với BTC](#12-câu-hỏi-mở-cần-chốt-với-btc)
@@ -28,8 +28,8 @@
 
 | # | Nguyên tắc | Hệ quả kỹ thuật |
 |---|---|---|
-| P1 | **Contract-first** | `contracts.py` được freeze ở phút thứ 30. Sau đó không ai sửa nó một mình. Mọi track code ngược lại contract, không code ngược lại code của người khác. |
-| P2 | **Fixture-driven** | Mỗi track test bằng file JSON fixture tự sinh, **không cần chờ code của track khác chạy được**. Đây là lý do 5 người làm được song song. |
+| P1 | **Contract-first** | `contracts.py` được freeze ở phút thứ 30. Sau đó không ai sửa nó một mình. Mọi seat code ngược lại contract, không code ngược lại code của người khác. |
+| P2 | **Fixture-driven** | Mỗi seat test bằng file JSON fixture tự sinh, **không cần chờ code của seat khác chạy được**. Đây là lý do 4 người làm được song song. |
 | P3 | **Hybrid determinism** | Mọi con số (tiền, giờ, count) do **code Python** tính. LLM chỉ làm reasoning/diễn giải/quyết định phân loại. LLM **không bao giờ** được phép tự tính toán số học ra output. |
 | P4 | **Grounding tuyệt đối** | Không có evidence ID dựng được từ CSV ⇒ không được kết luận. Thà ghi `null` còn hơn bịa fact. |
 | P5 | **Sửa nguyên nhân, không sửa tay** | Case sai ⇒ sửa agent/prompt/rule rồi chạy lại case đó. Cấm sửa JSON output bằng tay. |
@@ -110,15 +110,15 @@ Nguyên tắc **least privilege**: mỗi agent chỉ thấy phần bundle nó c�
 Ba tầng tách biệt hoàn toàn:
 
 ```
-Tầng 1: DATA        (Track A)  →  OrderBundle          [pure, không LLM]
-Tầng 2: DOMAIN      (B, C)     →  4 block sự kiện      [code tính + LLM diễn giải]
-Tầng 3: DECISION    (D)        →  PolicyDecision       [pure rule + LLM giải thích]
-Tầng 4: CONTROL     (E)        →  graph + verify + IO  [orchestration]
+Tầng 1: DATA        (M1)       →  OrderBundle          [pure, không LLM]
+Tầng 2: DOMAIN      (M2, M3)   →  4 block sự kiện      [code tính + LLM diễn giải]
+Tầng 3: DECISION    (M4)       →  PolicyDecision       [pure rule + LLM giải thích]
+Tầng 4: CONTROL     (M1, M2)   →  graph + verify + IO  [orchestration]
 ```
 
-Track D (Policy) là **hàm thuần** nhận 4 dataclass ⇒ test được 100% bằng fixture bịa, không cần CSV, không cần agent nào chạy.
-Track E (Orchestration) build graph với **stub agent** trả fixture ⇒ không cần B/C/D xong.
-Track B/C nhận `OrderBundle` từ **fixture bundle** ⇒ không cần Track A xong.
+M4 (Policy) là **hàm thuần** nhận 4 dataclass ⇒ test 100% bằng fixture bịa, không cần CSV, không cần agent nào chạy.
+M1 (Orchestration) build graph với **stub agent** trả fixture ⇒ không cần M2/M3/M4 xong.
+M2/M3 nhận `OrderBundle` từ **fixture bundle** ⇒ không cần `datastore.py` chạy được.
 
 ---
 
@@ -136,63 +136,63 @@ K4-3HQN-Multi-Agent-A2A/
 │
 ├── src/
 │   ├── contracts.py          🔒 CHUNG      # FREEZE ở T+30. Sửa = cả nhóm duyệt
-│   ├── config.py             🅰️  Track A
-│   ├── datastore.py          🅰️  Track A
-│   ├── llm.py                🅰️  Track A
-│   ├── trace.py              🅰️  Track A
+│   ├── config.py             🅜1
+│   ├── datastore.py          🅜1
+│   ├── llm.py                🅜1
+│   ├── trace.py              🅜1
 │   │
 │   ├── agents/
-│   │   ├── base.py           🅰️  Track A   # BaseAgent, retry, JSON-mode parse
-│   │   ├── customer.py       🅱️  Track B
-│   │   ├── order_product.py  🅱️  Track B
-│   │   ├── payment.py        🅲  Track C
-│   │   ├── delivery.py       🅲  Track C
-│   │   ├── policy.py         🅳  Track D
-│   │   └── verifier.py       🅴  Track E
+│   │   ├── base.py           🅜1   # BaseAgent, retry, JSON-mode parse
+│   │   ├── customer.py       🅜2
+│   │   ├── order_product.py  🅜2
+│   │   ├── payment.py        🅜3
+│   │   ├── delivery.py       🅜3
+│   │   ├── policy.py         🅜4
+│   │   └── verifier.py       🅜2
 │   │
 │   ├── policy/
-│   │   ├── rules.py          🅳  Track D   # decision table thuần Python
-│   │   └── EC_POLICY_V2.md   🅳  Track D   # policy text đưa vào prompt LLM
+│   │   ├── rules.py          🅜4   # decision table thuần Python
+│   │   └── EC_POLICY_V2.md   🅜4   # policy text đưa vào prompt LLM
 │   │
-│   ├── graph.py              🅴  Track E   # LangGraph StateGraph
-│   └── main.py               🅴  Track E   # CLI: --case / --all / --resume
+│   ├── graph.py              🅜1     # LangGraph StateGraph
+│   └── main.py               🅜1     # CLI: --case / --all / --resume
 │
 ├── prompts/
-│   ├── customer.md           🅱️     order_product.md  🅱️
-│   ├── payment.md            🅲     delivery.md       🅲
-│   ├── policy.md             🅳     verifier.md       🅴
+│   ├── customer.md           🅜2    order_product.md  🅜2
+│   ├── payment.md            🅜3    delivery.md       🅜3
+│   └── policy.md             🅜4    verifier.md       🅜2
 │
 ├── tests/
 │   ├── fixtures/
-│   │   ├── bundles/          🅰️  Track A   # 12 OrderBundle mẫu (JSON)
-│   │   ├── facts/            🅳  Track D   # 20 bộ 4-block bịa cho policy
-│   │   └── golden/           🅴  Track E   # output kỳ vọng
-│   ├── test_datastore.py     🅰️     test_customer.py 🅱️  test_order.py    🅱️
-│   ├── test_payment.py       🅲     test_delivery.py 🅲  test_policy.py   🅳
-│   └── test_verifier.py      🅴     test_e2e.py      🅴
+│   │   ├── bundles/          🅜1   # 12 OrderBundle mẫu (JSON)
+│   │   ├── facts/            🅜4   # 20 bộ 4-block bịa cho policy
+│   │   └── golden/           🅜2   # output kỳ vọng
+│   ├── test_datastore.py     🅜1    test_customer.py 🅜2  test_order.py    🅜2
+│   ├── test_payment.py       🅜3    test_delivery.py 🅜3  test_policy.py   🅜4
+│   └── test_verifier.py      🅜2    test_e2e.py      🅜2
 │
 ├── tools/
-│   ├── make_fixtures.py      🅰️  Track A   # sinh fixture từ CSV thật
-│   ├── validate_output.py    🅴  Track E   # validator 50 JSON độc lập
-│   └── package.py            🅴  Track E   # zip output/
+│   ├── make_fixtures.py      🅜1   # sinh fixture từ CSV thật
+│   ├── validate_output.py    🅜2   # validator 50 JSON độc lập
+│   └── package.py            🅜1   # zip output/
 │
-├── architecture.md           🅴  Track E   # trích từ §2 + §5 file này
+├── architecture.md           🅜3   # trích từ §2 + §5 file này
 ├── SYSTEM_DESIGN.md          📄 (file này)
-├── individual_*.md           👤 mỗi người tự viết file riêng
-├── requirements.txt          🅰️
-├── .env.example              🅰️
-└── .gitignore                🅰️
+├── individual_*.md           👤 mỗi người 1 file riêng
+├── requirements.txt          🅜1
+├── .env.example              🅜1
+└── .gitignore                🅜1
 ```
 
-**Quy tắc git:** mỗi track một branch `track-a`…`track-e`, merge vào `main` bằng PR. Vì file disjoint nên PR gần như không bao giờ conflict.
+**Quy tắc git:** mỗi người một branch `m1-platform` · `m2-evidence-verify` · `m3-math` · `m4-policy`, merge vào `main` bằng PR. Vì file disjoint nên PR gần như không bao giờ conflict.
 
 ---
 
 ## 4. Contract layer — trái tim của việc làm song song
 
-File `src/contracts.py`. **Đây là file duy nhất cả 5 người cùng đọc.** Chốt xong ở T+30 thì đóng băng.
+File `src/contracts.py`. **Đây là file duy nhất cả 4 người cùng đọc.** Chốt xong ở T+30 thì đóng băng.
 
-### 4.1 Dữ liệu thô — OrderBundle (Track A sản xuất)
+### 4.1 Dữ liệu thô — OrderBundle (M1 sản xuất)
 
 ```python
 from pydantic import BaseModel
@@ -368,7 +368,7 @@ class CaseState(TypedDict):
 
 ## 5. Đặc tả từng agent
 
-### 5.1 Coordinator Agent — `graph.py` (Track E)
+### 5.1 Coordinator Agent — `graph.py` (M1)
 
 | | |
 |---|---|
@@ -378,7 +378,7 @@ class CaseState(TypedDict):
 | **LLM?** | Có (1 call nhẹ): đọc `customer_request.message` + `investigation_scope`, sinh 4 câu `question` cho 4 handoff. Không được ảnh hưởng số liệu. |
 | **Fail path** | `bundle.found == False` → route thẳng tới Verifier với output "empty skeleton" (mọi array rỗng, mọi số `null`) |
 
-### 5.2 Customer Agent — `agents/customer.py` (Track B)
+### 5.2 Customer Agent — `agents/customer.py` (M2)
 
 ```
 Input : bundle.customer_id, bundle.customer_unique_id, bundle.sibling_order_ids
@@ -394,7 +394,7 @@ Evidence: (không sinh evidence ID — order lịch sử KHÔNG được vào ev
 > 🚨 **Bẫy chết người:** order lịch sử **chỉ** nằm ở `customer_context.related_order_ids`.
 > Tuyệt đối **không** đưa vào `affected_entities.order_ids` và **không** tạo `order:<sibling_id>` evidence.
 
-### 5.3 Order & Product Agent — `agents/order_product.py` (Track B)
+### 5.3 Order & Product Agent — `agents/order_product.py` (M2)
 
 ```
 Input : bundle.order, bundle.items, bundle.product_categories
@@ -410,7 +410,7 @@ Output: OrderFacts
 Evidence: order:<oid> + item:<oid>:<n> cho mọi item (≤5)
 ```
 
-### 5.4 Payment Agent — `agents/payment.py` (Track C)
+### 5.4 Payment Agent — `agents/payment.py` (M3)
 
 ```
 Input : bundle.payments, bundle.items
@@ -430,7 +430,7 @@ Evidence: payment:<oid>:<seq> cho mọi payment (≤5)
 
 **Rounding contract (bắt buộc thống nhất):** cộng ở `float` gốc → `round(x, 2)` **một lần duy nhất ở bước cuối**. Không round từng phần tử rồi mới cộng — sai lệch tích lũy sẽ phá ngưỡng 0.10 BRL.
 
-### 5.5 Delivery Agent — `agents/delivery.py` (Track C)
+### 5.5 Delivery Agent — `agents/delivery.py` (M3)
 
 ```
 Input : bundle.order, bundle.items
@@ -464,7 +464,7 @@ Evidence: seller:<sid> cho các seller trễ
 
 > 📌 `seller_handoff_analysis` giữ **toàn bộ** seller của order (không cắt ≤3), vì đây là mảng phân tích chứ không phải `affected_entities`. `late_handoff_seller_ids` cũng vậy — chỉ `affected_entities.seller_ids` mới bị giới hạn 3.
 
-### 5.6 Policy Agent — `agents/policy.py` + `policy/rules.py` (Track D)
+### 5.6 Policy Agent — `agents/policy.py` + `policy/rules.py` (M4)
 
 Kiến trúc 2 lớp:
 
@@ -483,7 +483,7 @@ policy.py : gọi rules.decide() → lấy kết quả
 
 Chi tiết rule ở §6.
 
-### 5.7 Verifier Agent — `agents/verifier.py` (Track E)
+### 5.7 Verifier Agent — `agents/verifier.py` (M2)
 
 Chi tiết ở §7.
 
@@ -718,168 +718,120 @@ Tối thiểu **50 × 8 = 400 dòng**. Nếu ít hơn ⇒ dấu hiệu agent kh�
 
 ---
 
-## 9. Phân chia công việc 5 track
+## 9. Phân chia công việc 4 thành viên
+
+> 📄 Bản chi tiết từng người (checklist bấm theo được) nằm ở **`WORK_ASSIGNMENT.md`**.
+> Mục này chỉ nêu nguyên tắc chia và ma trận kiểm chứng tính song song.
 
 ### 9.0 Phase 0 — 30 phút đầu, CẢ NHÓM CÙNG NGỒI (bắt buộc)
 
-Đây là **30 phút duy nhất** cần đồng bộ. Sau đó 5 người tách hẳn.
+Đây là **30 phút duy nhất** cần đồng bộ. Sau đó 4 người tách hẳn.
 
 | Việc | Ai làm | Kết quả |
 |---|---|---|
-| Đọc README + file này | Cả 5 | Hiểu chung |
-| Chốt & freeze `src/contracts.py` | Cả 5 review, **A gõ** | File `contracts.py` merge vào `main` |
-| Chốt 12 fixture bundle mẫu | Cả 5 chọn case, **A sinh** | `tests/fixtures/bundles/*.json` |
-| Tạo 5 branch + push skeleton rỗng | E | `track-a`…`track-e` |
-| Chốt bảng ambiguity (§12) | Cả 5 | Quyết định tạm thời, ghi vào `policy/EC_POLICY_V2.md` |
+| Đọc README + file này | Cả 4 | Hiểu chung |
+| Chốt & freeze `src/contracts.py` | Cả 4 review, **M1 gõ** | `contracts.py` merge vào `main` |
+| Chốt 12 fixture bundle mẫu | Cả 4 chọn case, **M1 sinh** | `tests/fixtures/bundles/*.json` |
+| Tạo 4 branch + skeleton rỗng | M1 | `m1-platform` … `m4-policy` |
+| Chốt bảng ambiguity (§12) | Cả 4 | Ghi vào `policy/EC_POLICY_V2.md` |
 
 12 fixture bundle bắt buộc phủ: ① delivered đúng hạn ② delivered trễ do seller ③ delivered trễ do carrier ④ canceled có payment ⑤ unavailable có payment ⑥ split payment khớp ⑦ split payment lệch >0.10 ⑧ **không có item row** ⑨ multi-seller ⑩ repeat customer ⑪ >5 item (test cắt array) ⑫ order_id không tồn tại.
 
 ---
 
-### 🅰️ TRACK A — Data & Infrastructure
+### 9.1 Bốn seat
 
-**Sở hữu:** `config.py` · `datastore.py` · `llm.py` · `trace.py` · `agents/base.py` · `tools/make_fixtures.py` · `requirements.txt` · `.env.example` · `.gitignore` · `tests/test_datastore.py`
+| Seat | Tên vai | Trọng tâm | Ước lượng |
+|---|---|---|---:|
+| **M1** | Platform & Runtime | Dữ liệu, hạ tầng LLM/trace, LangGraph, đóng gói | ~150 phút |
+| **M2** | Evidence I + Verifier | Customer/Order/Product Agent + Verifier 9 gate | ~135 phút |
+| **M3** | Evidence II (số học) | Payment + Delivery Agent + architecture.md | ~130 phút |
+| **M4** | Policy Engine | `rules.py`, Policy Agent, ambiguity log, triage | ~130 phút |
 
-| Deliverable | Chi tiết |
-|---|---|
-| **D-A1** `datastore.get_bundle(order_id) -> OrderBundle` | Load 9 CSV **1 lần**, build index dict (`order_id→row`, `order_id→items[]`, `order_id→payments[]`, `customer_unique_id→order_ids[]`). Không dùng `df[df.col==x]` trong vòng lặp — 50 case × 5 lookup × 100k row sẽ rất chậm. |
-| **D-A2** Chuẩn hoá null | `NaN` → `None`. Timestamp giữ **nguyên chuỗi** trong CSV, không parse-rồi-format lại (sẽ đổi định dạng). |
-| **D-A3** `llm.py` | Client OpenAI-compatible, `temperature=0`, `seed=42`, JSON mode, retry 3 lần + exponential backoff, đo `latency_ms` + token. |
-| **D-A4** `trace.py` | `TraceWriter(run_id)` mở file mode `w`, `.emit(event, **kw)` thread-safe (4 agent chạy song song sẽ ghi đồng thời!). |
-| **D-A5** `agents/base.py` | `BaseAgent`: `.run(state) -> (payload, Handoff)`, tự động emit trace, parse JSON LLM có fallback, timeout. |
-| **D-A6** `make_fixtures.py` | Sinh 12 bundle JSON từ CSV thật cho toàn nhóm. |
+**Nguyên tắc đặt seat:**
 
-**Phụ thuộc:** không. **Test:** `pytest tests/test_datastore.py` — assert 12 bundle khớp giá trị đã tính tay.
-
----
-
-### 🅱️ TRACK B — Customer & Order/Product Agent
-
-**Sở hữu:** `agents/customer.py` · `agents/order_product.py` · `prompts/customer.md` · `prompts/order_product.md` · `tests/test_customer.py` · `tests/test_order.py`
-
-| Deliverable | Chi tiết |
-|---|---|
-| **D-B1** `CustomerAgent` | `bundle → CustomerContext`. Dùng `customer_unique_id`, **không** dùng `customer_id`. `related_order_ids` sort theo `order_purchase_timestamp` ASC, cắt 5. Tôn trọng `include_customer_history`. |
-| **D-B2** `OrderProductAgent` | `bundle → OrderFacts`. Unique **giữ thứ tự xuất hiện** (dùng `dict.fromkeys`, không dùng `set()`). `*_count` là số thật. |
-| **D-B3** Category mapping | Quyết định PT hay EN (§12-Q1). Viết hàm 1 chỗ, đổi 1 dòng là switch được. Category `None`/rỗng → bỏ khỏi list, **không** đưa `null` vào array. |
-| **D-B4** 2 prompt | LLM diễn giải bối cảnh; ép JSON output; cấm bịa ID. |
-
-**Phụ thuộc:** chỉ `contracts.py` + `tests/fixtures/bundles/`. **Chạy được ngay từ phút 30.**
-**Test:** 12 bundle → assert đúng `item_ids`, `seller_ids`, `category_names`, `*_count`, null khi no-item.
+- **M4 viết policy, M2 viết verifier** → người kiểm không phải người quyết định. Giữ được tính "independent check" mà lab yêu cầu.
+- **M3 giữ toàn bộ số học** (tiền + giờ) → một chủ sở hữu duy nhất cho quy ước rounding và parse timestamp, tránh hai người round khác nhau.
+- **M1 giữ toàn bộ I/O** (CSV vào, JSON + trace ra) → một chủ sở hữu duy nhất cho định dạng dữ liệu.
+- **M2 giữ 2 agent nhẹ nhất** để bù cho gánh nặng Verifier.
 
 ---
 
-### 🅲 TRACK C — Payment & Delivery Agent  ⚠️ *track nặng số học nhất*
+### 9.2 Ma trận sở hữu file — xác nhận không ai đụng ai
 
-**Sở hữu:** `agents/payment.py` · `agents/delivery.py` · `prompts/payment.md` · `prompts/delivery.md` · `tests/test_payment.py` · `tests/test_delivery.py`
+| File / thư mục | M1 | M2 | M3 | M4 |
+|---|:-:|:-:|:-:|:-:|
+| `src/contracts.py` | 🔒 **freeze T+30** — sửa phải có 3/4 approve | | | |
+| `src/config.py`, `datastore.py`, `llm.py`, `trace.py`, `agents/base.py` | ✍️ | 👁 | 👁 | 👁 |
+| `src/graph.py`, `src/main.py` | ✍️ | 👁 | 👁 | 👁 |
+| `src/agents/customer.py`, `agents/order_product.py` | 👁 | ✍️ | | |
+| `src/agents/verifier.py`, `tools/validate_output.py` | 👁 | ✍️ | | |
+| `src/agents/payment.py`, `agents/delivery.py` | 👁 | | ✍️ | |
+| `src/agents/policy.py`, `src/policy/rules.py`, `src/policy/EC_POLICY_V2.md` | 👁 | 👁 | | ✍️ |
+| `prompts/` | ✍️ coordinator | ✍️ customer, order_product, verifier | ✍️ payment, delivery | ✍️ policy |
+| `tests/fixtures/bundles/` | ✍️ | 👁 | 👁 | 👁 |
+| `tests/fixtures/facts/` | | 👁 | | ✍️ |
+| `tests/fixtures/golden/` | | ✍️ | | |
+| `tests/test_datastore.py` | ✍️ | | | |
+| `tests/test_customer.py`, `test_order.py`, `test_verifier.py`, `test_e2e.py` | | ✍️ | | |
+| `tests/test_payment.py`, `test_delivery.py` | | | ✍️ | |
+| `tests/test_policy.py` | | | | ✍️ |
+| `tools/make_fixtures.py`, `tools/package.py` | ✍️ | | | |
+| `architecture.md` | 👁 | | ✍️ | |
+| `logging/metadata.json` | ✍️ | | | |
+| `individual_*.md` | ✍️ file mình | ✍️ file mình | ✍️ file mình | ✍️ file mình |
 
-| Deliverable | Chi tiết |
-|---|---|
-| **D-C1** `PaymentAgent` | Công thức §5.4. Round **một lần cuối**. Null khi no-item. `payment_row_count` là số thật. |
-| **D-C2** `DeliveryAgent` | Công thức §5.5. Parse timestamp bằng `datetime.strptime(s, "%Y-%m-%d %H:%M:%S")`, **không** dùng `pd.to_datetime` (nó tự đoán format). Không đổi timezone. |
-| **D-C3** Per-seller handoff | `min(shipping_limit_date)` theo từng seller. Thứ tự seller = thứ tự xuất hiện trong `items`. |
-| **D-C4** Null matrix | Bảng 8 tổ hợp null (delivered/estimated/carrier × có/không item) → giá trị kỳ vọng. Đây là nơi mất điểm nhiều nhất. |
-| **D-C5** 2 prompt | LLM giải thích variance & phân định seller vs carrier. |
-
-**Phụ thuộc:** chỉ `contracts.py` + fixture bundle.
-**Test:** 12 bundle + 8 tổ hợp null; đối chiếu số tính tay bằng Excel/pandas notebook.
-
----
-
-### 🅳 TRACK D — Policy Engine  🎯 *track quyết định 40% điểm*
-
-**Sở hữu:** `policy/rules.py` · `policy/EC_POLICY_V2.md` · `agents/policy.py` · `prompts/policy.md` · `tests/test_policy.py` · `tests/fixtures/facts/`
-
-| Deliverable | Chi tiết |
-|---|---|
-| **D-D1** `rules.decide()` | Hàm thuần §6.1–6.5. **0 LLM, 0 I/O, 0 CSV.** |
-| **D-D2** Secondary + actions | Thứ tự cố định §6.3, §6.4. Nhớ loại trừ `verify_payment_allocation` khi primary = `valid_split_payment`. |
-| **D-D3** Evidence builder | §6.6. Dedupe giữ thứ tự, cắt 20. |
-| **D-D4** Confidence | Công thức §6.5, deterministic. |
-| **D-D5** 20 fact fixture **tự bịa** | Không cần CSV. Phủ đủ 6 primary × các tổ hợp secondary. Đây là bộ test mạnh nhất của cả dự án. |
-| **D-D6** `PolicyAgent` | Bọc `rules.decide()` + LLM viết rationale/flag mâu thuẫn. LLM **không** đổi số. |
-| **D-D7** `EC_POLICY_V2.md` | Policy text đưa vào prompt + ghi lại các quyết định ambiguity §12. |
-
-**Phụ thuộc:** **KHÔNG CÓ GÌ** ngoài `contracts.py`. Track độc lập nhất — có thể code xong toàn bộ trước khi bất kỳ ai load được CSV.
-**Test:** `pytest tests/test_policy.py` — 20 fixture, assert từng field.
+✍️ = quyền ghi · 👁 = chỉ đọc/import
+**Không ô nào có 2 dấu ✍️.** Merge conflict về lý thuyết = 0.
 
 ---
 
-### 🅴 TRACK E — Orchestration, Verifier & Submission
+### 9.3 Ma trận phụ thuộc — chứng minh không ai phải chờ ai
 
-**Sở hữu:** `graph.py` · `main.py` · `agents/verifier.py` · `prompts/verifier.md` · `tools/validate_output.py` · `tools/package.py` · `architecture.md` · `tests/test_verifier.py` · `tests/test_e2e.py` · `tests/fixtures/golden/`
+| Cần → | M1 | M2 | M3 | M4 |
+|---|:-:|:-:|:-:|:-:|
+| **M1 cần** | – | ✗ | ✗ | ✗ |
+| **M2 cần** | chỉ `contracts.py` + fixture (có ở T+30) | – | ✗ | ✗ |
+| **M3 cần** | chỉ `contracts.py` + fixture (có ở T+30) | ✗ | – | ✗ |
+| **M4 cần** | chỉ `contracts.py` | ✗ | ✗ | – |
 
-| Deliverable | Chi tiết |
-|---|---|
-| **D-E1** LangGraph `StateGraph` | Node: `load → fan-out(4 agent song song) → join → policy → verify → (repair?) → write`. Dùng conditional edge cho repair loop, `max repair_round = 2`. |
-| **D-E2** `CoordinatorAgent` | Sinh 4 câu question, gom handoff, xử lý `bundle.found == False`. |
-| **D-E3** `VerifierAgent` | 9 gate §7. Trả `list[str]` lỗi có mã (`G3_ARRAY_LIMIT_ITEM`, …) để repair biết sửa gì. |
-| **D-E4** `main.py` | `--case EC_001` · `--all` · `--resume` (bỏ case đã có output) · `--workers N`. |
-| **D-E5** `validate_output.py` | Validator **độc lập**, không import `src/agents`. Chạy trên `output/` in bảng pass/fail 50 dòng. |
-| **D-E6** `package.py` | Zip **chỉ** `output/` (đúng 50 JSON, không `.gitkeep`, không `__MACOSX`, không `.DS_Store`). |
-| **D-E7** `architecture.md` | Trích §2 + §5 file này + sơ đồ Mermaid. |
-| **D-E8** Stub agents | Từ phút 30 đến khi B/C/D xong: agent giả trả fixture ⇒ graph chạy end-to-end ngay. |
+- **M4 độc lập tuyệt đối** — `rules.py` là hàm thuần nhận 4 dataclass, không đọc CSV, không gọi LLM. Có thể code + test xong 100% trước khi ai load được dữ liệu.
+- **M2/M3 chỉ cần fixture bundle**, không cần `datastore.py` chạy được.
+- **M1 dùng stub agent** (trả fixture cứng) để chạy graph end-to-end từ phút 70, không chờ M2/M3/M4.
 
-**Phụ thuộc:** dùng stub nên **không chờ ai**. Cắm agent thật vào ở phút 150.
+Điểm đồng bộ duy nhất: **T+30** (freeze contract) và **T+150** (integration).
 
 ---
 
-### 9.1 Ma trận phụ thuộc
+### 9.4 Definition of Done cho mỗi seat
 
-| | cần A | cần B | cần C | cần D | cần E |
-|---|:--:|:--:|:--:|:--:|:--:|
-| **A** | – | ✗ | ✗ | ✗ | ✗ |
-| **B** | fixture (có sẵn T+30) | – | ✗ | ✗ | ✗ |
-| **C** | fixture (có sẵn T+30) | ✗ | – | ✗ | ✗ |
-| **D** | ✗ | ✗ | ✗ | – | ✗ |
-| **E** | ✗ (dùng stub) | ✗ (stub) | ✗ (stub) | ✗ (stub) | – |
+Một seat xong khi đủ **6 điều**:
 
-**Không ô nào là hard dependency.** Điểm đồng bộ duy nhất: T+30 (freeze contract) và T+150 (integration).
-
-### 9.2 Ma trận file — xác nhận không đụng nhau
-
-| File/thư mục | A | B | C | D | E |
-|---|:-:|:-:|:-:|:-:|:-:|
-| `contracts.py` | 🔒 chung, freeze T+30 | | | | |
-| `config/datastore/llm/trace/base.py` | ✍️ | 👁 | 👁 | 👁 | 👁 |
-| `agents/customer.py`, `agents/order_product.py` | | ✍️ | | | 👁 |
-| `agents/payment.py`, `agents/delivery.py` | | | ✍️ | | 👁 |
-| `agents/policy.py`, `policy/*` | | | | ✍️ | 👁 |
-| `agents/verifier.py`, `graph.py`, `main.py`, `tools/*` | | | | | ✍️ |
-| `prompts/` | | ✍️ 2 file | ✍️ 2 file | ✍️ 1 file | ✍️ 1 file |
-| `tests/` | ✍️ 1 | ✍️ 2 | ✍️ 2 | ✍️ 1 | ✍️ 2 |
-
-✍️ = ghi · 👁 = chỉ đọc/import
-
-### 9.3 Definition of Done cho mỗi track
-
-Một track được coi là xong khi:
-
-1. `pytest tests/test_<track>.py` pass 100%.
-2. Không import file của track khác (trừ `contracts.py` và `base.py`).
-3. Output khớp contract Pydantic (validate được).
+1. `pytest tests/<test của mình>.py` pass 100%.
+2. Không `import` file của seat khác (ngoại lệ duy nhất: `contracts.py` và `agents/base.py`).
+3. Output validate được bằng model Pydantic trong `contracts.py`.
 4. Có ≥1 dòng trace emit đúng schema §8.1.
-5. Đã push lên branch và mở PR vào `main`.
-6. Đã viết xong `individual_*.md` phần của mình.
+5. Đã push branch + mở PR vào `main`.
+6. `individual_*.md` của mình đã viết xong phần 2–6.
 
 ---
 
 ## 10. Timeline 240 phút
 
-| Thời gian | Phase | A | B | C | D | E |
-|---|---|---|---|---|---|---|
-| **0–30** | 🔴 **Đồng bộ** | Freeze `contracts.py`, sinh 12 fixture bundle, chốt ambiguity §12, tạo 5 branch | | | | |
-| **30–70** | 🟢 Song song #1 | datastore + index | CustomerAgent | PaymentAgent | `rules.decide()` bậc 1–6 | StateGraph + stub |
-| **70–110** | 🟢 Song song #2 | llm.py + trace.py + base.py | OrderProductAgent | DeliveryAgent | secondary + actions + evidence | Verifier G1–G5 |
-| **110–150** | 🟢 Song park #3 | test_datastore pass | 2 prompt + test pass | null matrix + test pass | 20 fact fixture pass | Verifier G6–G9 + validate_output.py |
-| **150–170** | 🟡 **Integration** | Merge 5 branch. Cắm agent thật thay stub. Chạy **1 case mẫu** end-to-end. | | | | |
-| **170–200** | 🟢 Batch | Chạy 50 case. Đọc `validate_output.py`. Ai sở hữu agent lỗi thì người đó sửa **nguyên nhân**. | | | | |
-| **200–225** | 🟢 Song song #4 | metadata.json | individual_B.md | individual_C.md | individual_D.md | architecture.md + package.py |
-| **225–240** | 🔴 **Chốt** | Validate lần cuối 50 JSON · kiểm trace ≥400 dòng · kiểm không có `.env` trong git · zip · nộp | | | | |
+| Thời gian | Phase | M1 · Platform | M2 · Evidence I + Verifier | M3 · Evidence II | M4 · Policy |
+|---|---|---|---|---|---|
+| **0–30** | 🔴 **Đồng bộ** | Freeze `contracts.py` · sinh 12 fixture · tạo 4 branch · chốt ambiguity §12 | | | |
+| **30–70** | 🟢 Song song #1 | `datastore.py` + index | `CustomerAgent` | `PaymentAgent` | `rules.decide()` bậc 1–6 |
+| **70–110** | 🟢 Song song #2 | `llm.py` + `trace.py` + `base.py` | `OrderProductAgent` | `DeliveryAgent` + per-seller handoff | secondary + actions + evidence builder |
+| **110–150** | 🟢 Song song #3 | `graph.py` + `main.py` + stub agent chạy e2e | Verifier G1–G9 + `validate_output.py` | null matrix 8 tổ hợp + test pass | 20 fact fixture + confidence + `PolicyAgent` |
+| **150–170** | 🟡 **Integration** | Merge 4 branch → cắm agent thật thay stub → chạy **1 case mẫu** end-to-end | | | |
+| **170–200** | 🟢 Batch | Chạy 50 case · đọc `validate_output.py` · **ai sở hữu agent lỗi thì người đó sửa nguyên nhân** | | | |
+| **200–225** | 🟢 Song song #4 | `metadata.json` + `package.py` | `individual_M2.md` + golden fixture | `architecture.md` + `individual_M3.md` | ambiguity log + `individual_M4.md` |
+| **225–240** | 🔴 **Chốt** | Validate lần cuối 50 JSON · trace ≥400 dòng · `git ls-files \| grep env` · zip · nộp | | | |
 
-> ⛔ **Gate cứng ở phút 170:** nếu 1 case mẫu chưa qua verifier, **không chạy batch 50**. Chạy batch với logic sai chỉ tạo 50 file sai.
+> ⛔ **Gate cứng ở phút 170:** nếu 1 case mẫu chưa qua Verifier, **không được chạy batch 50**. Chạy batch với logic sai chỉ tạo ra 50 file sai.
 
----
+> 📌 **Quy tắc triage phút 170–200:** `validate_output.py` in mã lỗi có tiền tố gate (`G3_ARRAY_LIMIT_ITEM`, `G7_NULL_MISMATCH`…). Bảng ánh xạ mã lỗi → chủ sở hữu nằm ở `WORK_ASSIGNMENT.md` §6, để không ai phải hỏi "lỗi này của ai".
 
 ## 11. Edge case đã xác minh trên dữ liệu thật
 
@@ -931,14 +883,14 @@ Chốt ở phút 0–30. Nếu BTC không trả lời, dùng **mặc định** d
 | # | Rủi ro | Xác suất | Tác động | Xử lý |
 |---|---|:-:|:-:|---|
 | **R1** | ⚠️ **GPT-4o mini không công bố parameter size** — không chứng minh được ≤10B | Cao | 🔥 Hard gate → 0 điểm | Dùng model **công bố rõ ≤10B**: `Qwen2.5-7B-Instruct` (7.6B), `Llama-3.1-8B-Instruct` (8.03B), `Ministral-8B` (8B), `Gemma-2-9B-it` (9.24B). Ghi số param chính xác vào `metadata.json`. Nếu vẫn muốn 4o-mini, **hỏi BTC bằng văn bản** và lưu câu trả lời. |
-| **R2** | Sửa `contracts.py` sau T+30 | Trung bình | Vỡ song song | Chỉ sửa bằng PR có 3/5 approve; thông báo group chat; version bump comment ở đầu file. |
+| **R2** | Sửa `contracts.py` sau T+30 | Trung bình | Vỡ song song | Chỉ sửa bằng PR có 3/4 approve; thông báo group chat; version bump comment ở đầu file. |
 | **R3** | LLM trả JSON hỏng | Cao | Case fail | `temperature=0`, JSON mode, retry 3 lần, fallback về kết quả rule engine thuần (LLM chỉ làm rationale nên bỏ được). |
 | **R4** | LLM tự tính sai số học | Cao | Sai điểm | **Kiến trúc đã chặn**: LLM không bao giờ sản xuất số. Verifier G6/G8 chặn lần hai. |
 | **R5** | Race condition khi ghi `trace.jsonl` (4 agent song song) | Trung bình | Trace hỏng | `threading.Lock` trong `TraceWriter`, hoặc queue + 1 writer thread. |
 | **R6** | Rate limit provider khi chạy 50 case × 7 agent = 350 call | Trung bình | Chậm/lỗi | `--workers 3`, exponential backoff, `--resume` để chạy tiếp. |
 | **R7** | Zip chứa file lạ (`.DS_Store`, `.gitkeep`) | Trung bình | Trừ điểm | `package.py` whitelist đúng regex `EC_0\d{2}\.json`, assert đếm == 50. |
 | **R8** | Commit `.env` | Thấp | 🔥 Trừ nặng | `.gitignore` có `.env` từ commit đầu; chạy `git log -p \| grep -i "api_key"` trước khi nộp. |
-| **R9** | Integration ở phút 150 phát hiện contract lệch | Trung bình | Mất 30 phút | Mỗi track chạy `pydantic.validate` trên output của mình từ phút 70, không đợi tới 150. |
+| **R9** | Integration ở phút 150 phát hiện contract lệch | Trung bình | Mất 30 phút | Mỗi seat chạy `pydantic.validate` trên output của mình từ phút 70, không đợi tới 150. |
 | **R10** | Input BTC công bố khác format README | Thấp | Phải sửa parser | Parser đọc `case_id` + `customer_request.claimed_order_id` theo đường dẫn, có `.get()` an toàn, không unpack cứng. |
 
 ---
@@ -956,7 +908,7 @@ Chốt ở phút 0–30. Nếu BTC không trả lời, dùng **mặc định** d
 [ ] logging/trace.jsonl ≥ 400 dòng, run_id duy nhất, không phải file append cũ
 [ ] logging/metadata.json đủ cohort/policy/model/param_size/framework/runtime
 [ ] architecture.md có sơ đồ + vai trò + quyền truy cập + luồng handoff
-[ ] 5 file individual_*.md đã điền đầy đủ, không copy nhau
+[ ] 4 file individual_*.md đã điền đầy đủ, không copy nhau
 [ ] Tên model khai báo TRONG SOURCE CODE (config.py) + metadata.json
 [ ] .env KHÔNG có trong git (git ls-files | grep env)
 [ ] Toàn bộ source đã push lên repo nhóm, giữ nguyên tên repo
