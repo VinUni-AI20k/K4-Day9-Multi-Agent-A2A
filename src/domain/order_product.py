@@ -40,4 +40,23 @@ def analyze_order_product(
     - Cap arrays per constants (MAX_*)
     - affected_entities.order_ids contains ONLY the claimed order
     """
-    raise NotImplementedError("Person A: implement analyze_order_product")
+    sorted_items = sorted(items, key=lambda item: int(item["order_item_id"]))
+
+    seller_ids: list[str] = []
+    seen_seller_ids: set[str] = set()
+    for item in sorted_items:
+        seller_id = item["seller_id"]
+        if seller_id not in seen_seller_ids:
+            seen_seller_ids.add(seller_id)
+            seller_ids.append(seller_id)
+
+    return OrderProductResult(
+        order_ids=[order_id][:MAX_ORDER_IDS],
+        item_ids=[
+            build_item_id(order_id, item["order_item_id"])
+            for item in sorted_items[:MAX_ITEM_IDS]
+        ],
+        seller_ids=seller_ids[:MAX_SELLER_IDS],
+        product_ids=product_ids[:MAX_PRODUCT_IDS],
+        category_names=category_names[:MAX_CATEGORY_NAMES],
+    )
