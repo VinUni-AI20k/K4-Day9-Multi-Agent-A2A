@@ -4,33 +4,54 @@
 
 Hệ thống xử lý khiếu nại thương mại điện tử Olist sử dụng mô hình **Tool-Augmented Multi-Agent System (MAS)** với 6 agent chuyên biệt. Mỗi agent có vai trò rõ ràng, phạm vi dữ liệu được phân quyền (bounded context) và tuân thủ chặt chẽ quy trình handoff.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                 COORDINATOR AGENT (Dispatcher)              │
-│   Tiếp nhận case → Khởi tạo pipeline → Tổng hợp kết quả     │
-└──────┬──────────────┬──────────────┬──────────┬─────────────┘
-       │              │              │          │
-       ▼              ▼              ▼          ▼
-┌──────────┐  ┌──────────────┐  ┌─────────┐  ┌─────────────┐
-│ CUSTOMER │  │ ORDER AUDIT  │  │ BILLING │  │ LOGISTICS   │
-│  AGENT   │  │    AGENT     │  │  AGENT  │  │    AGENT    │
-│  (LLM)   │  │    (LLM)     │  │  (LLM)  │  │    (LLM)    │
-└──────┬───┘  └──────┬───────┘  └────┬────┘  └──────┬──────┘
-       │              │              │              │
-       └──────────────┼──────────────┴──────────────┘
-                      ▼
-          ┌──────────────────────┐
-          │  POLICY ADJUDICATOR  │
-          │        (LLM)         │
-          │ Áp dụng EC_POLICY_V2 │
-          └───────────┬──────────┘
-                      ▼
-          ┌──────────────────────┐
-          │    VERIFIER (QA)     │
-          │       (Python)       │
-          │ Validates Schema &   │
-          │ Enforces Caps        │
-          └──────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Input ["Input Layer"]
+        IN["Input Case: EC_xxx.json"]
+    end
+
+    subgraph Data ["Data Layer (Olist CSVs)"]
+        CSV[("9 Olist CSV Datasets")]
+    end
+
+    subgraph Core ["Orchestration & Data Extraction"]
+        COORD["CoordinatorAgent<br/>(Dispatcher / Pipeline Manager)"]
+        DL["DataLoader<br/>(Deterministic CSV Query Engine)"]
+    end
+
+    subgraph Specialists ["Specialist Agents (Analysis)"]
+        CUST["CustomerAgent<br/>(LLM: Risk & Identity)"]
+        ORD["OrderProductAgent<br/>(LLM: Order & Seller Audit)"]
+        PAY["PaymentAgent<br/>(LLM: Financial Reconciliation)"]
+        DEL["DeliveryAgent<br/>(LLM: Logistics Timeline Audit)"]
+    end
+
+    subgraph Decision ["Adjudication & Verification"]
+        POL["PolicyAgent<br/>(LLM: EC_POLICY_V2 Decision Engine)"]
+        VER["VerifierAgent<br/>(Python: Schema, Caps & Evidence QA)"]
+    end
+
+    subgraph Output ["Output Layer"]
+        OUT["Validated Output: output/EC_xxx.json"]
+        ZIP["Submission Zip: output.zip"]
+        TRACE["Trace Log: logging/trace.jsonl"]
+    end
+
+    IN --> COORD
+    CSV --> DL
+    DL --> COORD
+    COORD --> CUST
+    COORD --> ORD
+    COORD --> PAY
+    COORD --> DEL
+    CUST --> POL
+    ORD --> POL
+    PAY --> POL
+    DEL --> POL
+    POL --> VER
+    VER --> OUT
+    VER --> ZIP
+    VER --> TRACE
 ```
 
 ---

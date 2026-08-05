@@ -52,6 +52,28 @@ Hệ thống cần tự động hóa quy trình điều tra khiếu nại thươ
 2. **Handoff giữa 7 Agents**: Dữ liệu đi tuần tự qua `CoordinatorAgent` ➔ `CustomerAgent` ➔ `OrderProductAgent` ➔ `PaymentAgent` ➔ `DeliveryAgent` ➔ `PolicyAgent` ➔ `VerifierAgent`.
 3. **Giữ nguyên danh mục gốc**: Giữ nguyên tên danh mục sản phẩm từ CSV (`product_category_name`) bằng tiếng Bồ Đào Nha thay vì dịch tiếng Anh.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as Client / Benchmark
+    participant Coord as CoordinatorAgent
+    participant DL as DataLoader (CSV Engine)
+    participant Sub as Specialist Agents (Customer, Order, Payment, Delivery)
+    participant Pol as PolicyAgent (EC_POLICY_V2)
+    participant Ver as VerifierAgent (QA Controller)
+
+    User->>Coord: Submit case EC_xxx.json
+    Coord->>DL: Fetch raw data (Orders, Items, Payments, Customer, Sellers)
+    DL-->>Coord: Structured Raw Context
+    Coord->>Sub: Dispatch parallel/sequential investigation
+    Sub-->>Coord: Return Analysis Reports
+    Coord->>Pol: Pass 4 Specialist Reports + Context
+    Pol-->>Coord: Return Primary/Secondary Issues & Refund Resolution
+    Coord->>Ver: Validate Output JSON Schema & Enforce Caps
+    Ver-->>Coord: Verification OK (valid: true)
+    Coord-->>User: Write output/EC_xxx.json & Append trace.jsonl
+```
+
 ### Input, output và contract
 
 | Thành phần | Mô tả |

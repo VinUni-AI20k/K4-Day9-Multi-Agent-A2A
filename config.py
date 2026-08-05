@@ -6,10 +6,10 @@ POLICY_VERSION = "EC_POLICY_V2"
 # are derived from the supplied CSV rows and EC_POLICY_V2. This keeps the run
 # deterministic and makes the README's <=10B-parameter constraint trivially
 # true without making an unsupported claim about a proprietary model's size.
-MODEL_NAME = "none"
-MODEL_PROVIDER = "none"
-MODEL_PARAMETER_SIZE = "0"
-FRAMEWORK = "custom Python multi-agent pipeline"
+MODEL_NAME = "llama-3.1-8b-instant"
+MODEL_PROVIDER = "groq"
+MODEL_PARAMETER_SIZE = "8B"
+FRAMEWORK = "custom Python multi-agent pipeline + Groq API"
 
 # Official checkpoint inputs from the public assignment repository whose
 # README Git blob is identical to this project's README (SHA below).
