@@ -40,10 +40,10 @@ whether verification proceeds to completion, repair, or failure.
 
 | Owner | Modules | Data access | Output |
 | --- | --- | --- | --- |
-| Member 1 | Coordinator Router Agent, graph, contracts, model factory, repository interface, trace, metadata | Defines and injects read-only repository | Compiled graph and platform APIs |
+| Member 1 | Coordinator Router Agent, graph, contracts, model factory, repository, trace, metadata, batch/release | Defines and injects read-only repository | Compiled graph, batch runner, output ZIP |
 | Member 2 | Customer Agent, Order Agent | Customer/order/item/product/seller queries | `CustomerHandoff`, `OrderHandoff` |
 | Member 3 | Payment Agent, Policy Agent | Payment and deterministic financial queries | `PaymentHandoff`, `PolicyHandoff` |
-| Member 4 | Delivery Agent, Verifier Agent, batch/release | Delivery queries and read-only cross-checks | `DeliveryHandoff`, `VerificationHandoff` |
+| Member 4 | Delivery Agent, Verifier Agent | Delivery queries and read-only cross-checks | `DeliveryHandoff`, `VerificationHandoff` |
 
 Agents receive an `AgentExecutionContext`; the repository, model runner and
 trace writer are runtime dependencies and are never serialized into graph
@@ -103,4 +103,4 @@ usage. Secret-like keys are redacted. Raw hidden chain-of-thought is not stored.
 - A rejected result returns to the Router Agent, which selects repair or
   `coordinator_fail`; this is not a hardcoded Python routing branch.
 - Output persistence is intentionally outside the Coordinator and belongs to
-  the batch runner; it writes a file only after `ainvoke_case` returns.
+  Member 1's batch runner; it writes a file only after `ainvoke_case` returns.

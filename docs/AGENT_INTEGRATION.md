@@ -19,7 +19,7 @@ Create implementations under `src/dispute_resolution/implementations/`:
 ```text
 Member 2: customer_agent.py, order_agent.py
 Member 3: payment_agent.py, policy_agent.py
-Member 4: delivery_agent.py, verifier_agent.py, batch_runner.py
+Member 4: delivery_agent.py, verifier_agent.py
 ```
 
 Do not edit `state.py`, `schemas/handoffs.py`, or `agents/protocols.py` on a
@@ -68,13 +68,13 @@ The methods preserve CSV source order, use `Decimal` internally for BRL, round
 money/hours to two decimals, and return `null` reconciliation fields for orders
 without items. Category names remain the original Olist Portuguese values.
 
-## Batch-runner boundary
+## Member 1 batch-runner boundary
 
-The release runner should:
+Member 1's release runner will:
 
 1. Create one `run_id` and call `trace.start_run(run_id)` once.
 2. Construct the repository, model runner, six agents and `RuntimeServices`.
-   Also inject `LLMRouterAgent()` as `router_agent`.
+   It injects `LLMRouterAgent()` as `router_agent`.
 3. Pass each parsed input dictionary to `Coordinator.ainvoke_case`.
 4. Persist an output JSON only after the call succeeds.
 5. Finish the trace and write metadata after all 50 cases.
