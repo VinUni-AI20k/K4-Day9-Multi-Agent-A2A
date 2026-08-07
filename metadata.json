@@ -1,0 +1,29 @@
+{
+  "model": "Multi-Model Hybrid Pipeline",
+  "models_in_code": [
+    {
+      "agent": "Agent 1 (Coordinator Agent)",
+      "model_name": "llama-3.1-8b-instant",
+      "parameter_size": "8B",
+      "role": "Intent Classification & Routing"
+    },
+    {
+      "agent": "Agent 6 (Policy Agent)",
+      "model_name": "gemma2-9b-it",
+      "parameter_size": "9B",
+      "role": "Policy Evaluation & Confidence Calibration"
+    }
+  ],
+  "parameter_size": "llama-3.1-8b-instant: 8B, gemma2-9b-it: 9B (both <= 10B)",
+  "framework": "Multi-Agent Python + Pandas + Groq / OpenAI API",
+  "runtime": "CPython 3.11+",
+  "agents_overview": {
+    "Agent 1 - Coordinator": "LLM Intent Analysis (llama-3.1-8b-instant) + Supervisor Orchestration",
+    "Agent 2 - Customer": "Deterministic Order History & Identity Lookup (0B)",
+    "Agent 3 - Order & Product": "Deterministic Entities & Category Extraction (0B)",
+    "Agent 4 - Payment": "Deterministic Reconciler (0B)",
+    "Agent 5 - Delivery": "Deterministic Delivery & Handoff Variance Calculator (0B)",
+    "Agent 6 - Policy": "EC_POLICY_V2 Rule Engine + LLM Evaluation (gemma2-9b-it)"
+  },
+  "notes": "Uses 2 separate specialized models under 10B params: llama-3.1-8b-instant (8B) for Agent 1 and gemma2-9b-it (9B) for Agent 6, combined with deterministic pandas lookup."
+}
